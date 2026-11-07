@@ -340,31 +340,36 @@ function stepped(sectionTitle, title, notes, steps, draw, M) {
 
 // How we got here: three lines that run side by side to today, not eras that replace each other. The warehouse
 // line, the open lake line (Hadoop, then the table formats, then the open lakehouse), and the closed lakehouse,
-// which forks up off the open line where it reaches today. One era per click: the open lakehouse lands with the
-// caption, and the closed fork comes last. Units are 1/100 inch.
-const LANES = { wh: { y: 105, c: D.ink3 }, cl: { y: 250, c: D.noop }, op: { y: 420, c: D.accent } };
+// which forks down off the open line where it reaches today. The warehouse line also sends a branch into the open
+// lakehouse: warehouses now read and write Iceberg in a REST catalog. One era per click, the branches last, with the
+// caption. Mirrors the dashboard's Timeline tab. Units are 1/100 inch.
+const LANES = { wh: { y: 105, c: D.ink3 }, op: { y: 260, c: D.accent }, cl: { y: 420, c: D.noop } };
 const ERAS = [
   { k: 1, lane: "wh", x: 30, when: "1990s", title: "The warehouse", text: "Storage and compute in one product. The engine owns the data." },
   { k: 2, lane: "op", x: 220, when: "2006", title: "Big data: Hadoop", text: "Open files, but you need the cluster to read them." },
   { k: 3, lane: "wh", x: 420, when: "2010s", title: "The cloud warehouse", text: "Elastic compute, but the tables live inside one vendor." },
   { k: 4, lane: "op", x: 560, when: "2017", title: "Open table formats", w: 250, text: "Tables in object storage, but writing one needs a Java cluster." },
-  { k: 6, lane: "cl", x: 932, tx: 900, when: "", title: "The closed lakehouse", text: "An open table format, but no direct access to the storage." },
+  { k: 6, lane: "wh", x: 825, when: "2024", title: "The warehouse goes open", text: "Warehouses read and write Iceberg tables in a REST catalog." },
   { k: 5, lane: "op", x: 900, tx: 935, when: "Now", title: "The open lakehouse", now: true, text: "A REST catalog: any engine reads and writes, even a Python library." },
+  { k: 7, lane: "cl", x: 932, tx: 965, w: 250, when: "", title: "The closed lakehouse", text: "An open table format, but no direct access to the storage." },
 ];
-const TL_END = CW * 100, TL_FORK = { x1: 900, x2: 932 }, TL_CAPTION = 5, TL_LAST = 6;
+// The branches, each with the era it carries: the warehouse joins the open lakehouse, the closed one leaves it.
+const TL_BRANCHES = [{ k: 6, c: "wh", from: ["wh", 825], to: ["op", 900] }, { k: 7, c: "cl", from: ["op", 900], to: ["cl", 932] }];
+const TL_END = CW * 100, TL_CAPTION = 7, TL_LAST = 7;
 function timelineEls(k) {
   const els = [], lw = 8, d = 300;  // the line draws itself, then the era lands on it
-  const lane = (key, x0, from) => {
+  const lane = (key, x0, from, delay = 0) => {
     const L = LANES[key];
-    if (k >= from) els.push(Ln(x0, L.y, TL_END, L.y, { color: L.c, lw, arrow: true, fx: "wipe", z: 0 }));
+    if (k >= from) els.push(Ln(x0, L.y, TL_END, L.y, { color: L.c, lw, arrow: true, fx: "wipe", z: 0, delay }));
   };
   lane("wh", 30, 1);
   lane("op", 220, 2);
-  if (k >= 6) {  // the closed lakehouse forks off the open line, last
-    const { y: y1 } = LANES.op, { y: y2 } = LANES.cl, { x1, x2 } = TL_FORK, m = (x1 + x2) / 2;
-    els.push({ type: "curve", x1, y1, cx1: m, cy1: y1, cx2: m, cy2: y2, x2, y2, color: LANES.cl.c, lw, fx: "wipe", z: 0 });
-    els.push(Ln(x2, y2, TL_END, y2, { color: LANES.cl.c, lw, arrow: true, fx: "wipe", z: 0, delay: 200 }));
+  for (const b of TL_BRANCHES) {
+    if (k < b.k) continue;
+    const [[l1, x1], [l2, x2]] = [b.from, b.to], y1 = LANES[l1].y, y2 = LANES[l2].y, m = (x1 + x2) / 2;
+    els.push({ type: "curve", x1, y1, cx1: m, cy1: y1, cx2: m, cy2: y2, x2, y2, color: LANES[b.c].c, lw, fx: "wipe", z: 0 });
   }
+  lane("cl", 932, 7, 200);  // after its fork
   for (const e of ERAS) {
     if (k < e.k) continue;
     const { y, c } = LANES[e.lane], r = e.now ? 20 : 14;
@@ -375,7 +380,7 @@ function timelineEls(k) {
     els.push(Tx(tx, y - 60, e.text, { pt: 12, color: D.ink2, w: e.w ?? 320, h: 40, delay: d }));
   }
   if (k >= TL_CAPTION) {
-    els.push(CAP("Nothing replaced anything: three lines, all alive. This talk is about the bottom one."));
+    els.push(CAP("Nothing replaced anything: every line runs to today, and the warehouse now writes to the open lakehouse too."));
   }
   return els;
 }
@@ -795,7 +800,7 @@ pres.addSection({ title: "01 What changed since 2025" });
 section("02 Iceberg", "02", "Iceberg", "All engines are equal, as long as they speak the same spec.",
   "Not long ago your data lived inside an engine. Changing engine meant migrating.");
 stepped("02 Iceberg", "How we got here",
-  "Three lines, side by side, and none of them replaced another. The warehouse: 1990s, storage and compute in one product, the engine owns the data; 2010s, the cloud warehouse, elastic compute, but the tables live inside one vendor. It's still here. The lake: 2006, Hadoop, open files, but you need the cluster to read them, because in 2006 the network was the bottleneck; 2017, open table formats, Iceberg started at Netflix, tables in object storage, but writing one still needed a Java cluster. Then it splits. The closed lakehouse: an open table format, but no direct access to the storage; you go through the vendor. The open lakehouse: a REST catalog, and any engine reads and writes the same tables, even a library in a Python process. All three are still here. This talk is about the bottom one.",
+  "Three lines, side by side, and none of them replaced another. The warehouse: 1990s, storage and compute in one product, the engine owns the data; 2010s, the cloud warehouse, elastic compute, but the tables live inside one vendor. The lake: 2006, Hadoop, open files, but you need the cluster to read them, because in 2006 the network was the bottleneck; 2017, open table formats, Iceberg started at Netflix, tables in object storage, but writing one still needed a Java cluster. Now, the open lakehouse: a REST catalog, and any engine reads and writes the same tables, even a library in a Python process. And look what the warehouses did: they went open too. They read and write Iceberg tables in a REST catalog, so the warehouse is one more engine on the same tables. Then the other branch: the closed lakehouse, an open table format, but no direct access to the storage; you go through the vendor. Every line is still here. This talk is about the blue one.",
   [...Array(TL_LAST + 1).keys()], timelineEls, { x: MX, y: 1.45, s: 0.01, f: 1 });
 {
   // The analogy: US railroads before and after the 1886 gauge change. The South's 5 ft track gives way to the
