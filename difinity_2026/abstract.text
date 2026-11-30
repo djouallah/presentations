@@ -1,0 +1,10 @@
+Getting Started with Python Notebooks in Microsoft Fabric
+Python Notebooks have quickly become one of the most flexible building blocks in Microsoft Fabric. In this session we'll take a gentle look at what they bring to a modern Lakehouse: from familiar engines like PySpark for large-scale processing, to lightweight options such as DuckDB for fast in-memory analytics
+
+all working naturally with the open table formats that sit at the heart of a modern Lakehouse.
+
+We'll talk about how notebooks help bring consistency to data pipelines, how they fit alongside the rest of the Fabric experience, and where they sit next to the tools you already use. The goal isn't to compare or rank technologies, but to give you a clear, friendly starting point so you can decide what's worth exploring next in your own environment.
+
+Whether you're a Power BI user curious about code, or a data professional looking to broaden your toolkit, you'll leave with a practical sense of what Python Notebooks in Fabric can do , and where to go next.
+
+https://github.com/djouallah/fabric-medallion-dbt
