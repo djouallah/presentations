@@ -23,6 +23,12 @@ picture: where the data lives, where the logic lives, which engine runs it, what
 
 No biography, no live demo (animated slides). Cut anything that doesn't serve one of these.
 
+## New opening (supersedes the deck order below)
+1. Session title, then the **lakehouse animation** (`lakehouse-animation.html`, full screen in the browser; Space = next step): OneLake as the base,
+   compute docking onto it and being swapped, then a laptop outside Azure joining with a token. Ends on "Storage is not the engine."
+2. **Real demo notebook** (`../demo.ipynb`): attach the OneLake Iceberg catalog and show all tables with DuckDB and with Polars, on a real lakehouse
+   (run and saved with outputs). The old `stop-writing-code.pptx` was rejected and is not used for this part.
+
 ## Arc (≈40 min)
 
 1. **Fabric is a lakehouse (5 min)** — open with the architect line. Data sits once as open files in OneLake; you can read and
