@@ -29,6 +29,11 @@ No biography, no live demo (animated slides). Cut anything that doesn't serve on
 2. **Real demo notebook** (`../demo.ipynb`): attach the OneLake Iceberg catalog and show all tables with DuckDB and with Polars, on a real lakehouse
    (run and saved with outputs). The old `stop-writing-code.pptx` was rejected and is not used for this part.
 
+## Separate, last deck (not this session)
+Its own deck, shown last: "It is 2026. Stop writing code. Life is too short to write code, just learn SQL." Backed by the presenter's actual cost:
+`../fabric_cost.png` (Azure cost analysis, Microsoft Fabric, 14-30 Nov 2026: AU$14.74 in total). The title of the opening animation no longer carries the
+"stop writing code" line; it belongs to that deck.
+
 ## Arc (≈40 min)
 
 1. **Fabric is a lakehouse (5 min)** — open with the architect line. Data sits once as open files in OneLake; you can read and
