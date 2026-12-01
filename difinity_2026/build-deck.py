@@ -311,10 +311,9 @@ def workflow_slide():
 
 def engines_slide():
     s = titled("Pick your engine",
-               "Click 1: plenty of capacity, Spark or the Warehouse: it's supported, if it breaks you open a ticket. "
+               "Same SQL, same tests. Only the engine changes. Click 1: plenty of capacity, Spark or the Warehouse: it's supported, if it breaks you open a ticket. "
                "Click 2: small capacity, DuckDB, today. Click 3: Polars runs the demo today; give it a couple of months. "
                "Click 4: have PySpark code? Watch Sail.")
-    text(s, "sub", LEFT, 1.85, RIGHT - LEFT, 0.4, "Same SQL, same tests. Only the engine changes.", 16, "#6B7280")
     cards = [("PLENTY OF CAPACITY", "Fabric Spark or the Warehouse", "The safe choice", "#1D4ED8", "#F8FBFF", "#BFDBFE",
               "It's supported. If it breaks, you open a ticket."),
              ("SMALL CAPACITY", "DuckDB", "Today", "#15803D", "#F6FEF8", "#86EFAC",
