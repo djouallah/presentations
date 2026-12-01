@@ -4,19 +4,19 @@ stores:
     polars:
       type: polars
       catalog: onelake
-      schema: polars
+      schema: mart
       catalogs:
         - name: onelake            # where the models land: Delta tables in the demo lakehouse
           type: fabric
-          schema: polars
-          workspace: power
+          schema: mart
+          workspace: workshop
           lakehouse: demo
           default_table_format: delta
         - name: landing            # where the CSV is read: the demo lakehouse's Files
           type: azure
           schema: stores
           account_name: onelake
-          container: power
+          container: workshop
           prefix: demo.Lakehouse/Files
           credentials:
             storage_options:

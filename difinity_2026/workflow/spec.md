@@ -1,7 +1,7 @@
 # Spec: sales by city
 
 ## What I have
-A CSV in OneLake: `power/demo.Lakehouse/Files/stores/sales.csv`, the till export of a coffee chain with six stores in New Zealand.
+A CSV in OneLake: `workshop/demo.Lakehouse/Files/stores/sales.csv`, the till export of a coffee chain with six stores in New Zealand.
 One row per transaction: id, date, store, city, category, type, quantity, amount (NZ$).
 
 ## What I want

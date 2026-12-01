@@ -1,0 +1,2021 @@
+transaction_id,date,store_id,city,category,type,quantity,amount
+T100523,2026-09-24,S01,AUCKLAND,Drinks,Sale,4,18.28
+T100876,2026-10-09,S06,dunedin,Drinks,Sale,2,8.46
+T100486,2026-09-22,S03,wellington,Coffee,Sale,3,17.91
+T101182,2026-10-23,S06,dunedin,Coffee,Sale,3,21.09
+T101296,2026-10-28,S06,Dunedin,Sandwiches,Sale,3,33.45
+T101799,2026-11-20,S05,Hamilton,Bakery,Fulfilment,4,13.28
+T101388,2026-11-02,S02,AUCKLAND,Bakery,Sale,3,10.56
+T101848,2026-11-23,S02,Auckland,Bakery,Sale,2,15.08
+T101608,2026-11-12,S05,Hamilton,Drinks,Sale,2,8.46
+T100846,2026-10-08,S02,Auckland,Drinks,Sale,4,14.20
+T100717,2026-10-02,S04,Christchurch,Bakery,Sale,1,6.57
+T100671,2026-09-30,S05,Hamilton,Bakery,Sale,4,32.56
+T101333,2026-10-30,S03,Wellington,Bakery,Sale,1,8.73
+T101793,2026-11-20,S04,christchurch ,Coffee,Sale,4,26.48
+T100998,2026-10-15,S04,christchurch ,Bakery,Sale,3,13.74
+T101835,2026-11-22,S04,christchurch ,Sandwiches,Sale,3,38.55
+T101039,2026-10-17,S05,Hamilton,Sandwiches,Sale,3,31.35
+T100234,2026-09-11,S04,christchurch ,Sandwiches,Sale,4,38.56
+T100801,2026-10-06,S03,Wellington,Drinks,Sale,2,10.60
+T100954,2026-10-13,S03,Wellington,Sandwiches,Sale,4,41.52
+T101697,2026-11-16,S04,Christchurch,Coffee,Sale,1,5.21
+T101164,2026-10-23,S02,Auckland,Coffee,Sale,3,18.69
+T101402,2026-11-02,S06,dunedin,Bakery,Sale,2,11.02
+T101087,2026-10-19,S05,Hamilton,Sandwiches,Sale,3,34.17
+T100180,2026-09-09,S02,Auckland,Coffee,Sale,4,20.16
+T101785,2026-11-20,S01,Auckland,Sandwiches,Sale,3,29.52
+T100256,2026-09-12,S04,Christchurch,Bakery,Sale,4,13.48
+T100468,2026-09-21,S04,Christchurch,Bakery,Fulfilment,2,12.56
+T101401,2026-11-02,S06,dunedin,Bakery,Sale,4,17.04
+T101772,2026-11-19,S04,Christchurch,Sandwiches,Sale,2,30.22
+T100851,2026-10-08,S04,christchurch ,Coffee,Sale,4,18.80
+T101671,2026-11-15,S04,Christchurch,Sandwiches,Sale,2,31.54
+T100066,2026-09-04,S01,AUCKLAND,Bakery,Sale,3,19.32
+T100158,2026-09-08,S03,Wellington,Coffee,Sale,4,25.04
+T100751,2026-10-03,S06,Dunedin,Drinks,Sale,2,7.24
+T100802,2026-10-06,S03,Wellington,Coffee,Sale,2,14.12
+T100478,2026-09-21,-,-,Coffee,Sale,1,0.01
+T101082,2026-10-19,S04,Christchurch,Sandwiches,Fulfilment,1,14.39
+T100564,2026-09-25,S05,Hamilton,Sandwiches,Fulfilment,1,13.20
+T101984,2026-11-29,S03,Wellington,Drinks,Sale,1,3.81
+T101498,2026-11-08,S01,Auckland,Coffee,Sale,1,7.14
+T100472,2026-09-21,S04,christchurch ,Coffee,Sale,1,5.31
+T101879,2026-11-24,S02,Auckland,Coffee,Sale,4,28.92
+T102007,2026-11-30,S02,auckland ,Bakery,Sale,4,18.24
+T100744,2026-10-03,S04,Christchurch,Drinks,Sale,1,4.99
+T100941,2026-10-12,S05,Hamilton,Drinks,Sale,1,6.35
+T100360,2026-09-17,S01,AUCKLAND,Drinks,Sale,4,14.72
+T101501,2026-11-08,S02,AUCKLAND,Drinks,Sale,1,4.87
+T100224,2026-09-11,S01,Auckland,Bakery,Sale,4,34.92
+T101343,2026-10-30,S05,Hamilton,Sandwiches,Sale,2,31.92
+T100492,2026-09-22,S04,Christchurch,Coffee,Sale,1,7.01
+T101894,2026-11-25,S01,Auckland,Sandwiches,Sale,3,27.09
+T101676,2026-11-15,S06,Dunedin,Drinks,Sale,4,24.16
+T100308,2026-09-14,S05,Hamilton,Coffee,Sale,2,13.54
+T100908,2026-10-11,S02,AUCKLAND,Sandwiches,Sale,3,35.34
+T101093,2026-10-20,S01,AUCKLAND,Bakery,Sale,4,19.04
+T100960,2026-10-13,S04,Christchurch,Coffee,Sale,4,28.52
+T101267,2026-10-27,S04,Christchurch,Bakery,Sale,1,7.25
+T100820,2026-10-07,S02,auckland ,Bakery,Sale,1,6.59
+T100713,2026-10-02,S03,Wellington,Drinks,Sale,1,5.05
+T100313,2026-09-14,S06,Dunedin,Drinks,Sale,3,14.34
+T100986,2026-10-14,S06,Dunedin,Coffee,Sale,3,14.94
+T100178,2026-09-09,S01,Auckland,Coffee,Sale,4,27.04
+T100301,2026-09-14,S03,wellington,Bakery,Sale,4,21.32
+T101270,2026-10-27,S05,Hamilton,Bakery,Sale,3,20.79
+T100145,2026-09-07,S04,Christchurch,Bakery,Sale,2,11.94
+T100444,2026-09-20,S06,dunedin,Bakery,Sale,1,6.97
+T101510,2026-11-08,S03,Wellington,Sandwiches,Sale,3,32.49
+T100873,2026-10-09,S05,Hamilton,Coffee,Sale,3,13.77
+T100781,2026-10-05,S02,AUCKLAND,Bakery,Sale,2,8.12
+T100278,2026-09-13,S03,wellington,Bakery,Sale,3,13.08
+T100695,2026-10-01,S04,Christchurch,Bakery,Sale,3,9.48
+T101050,2026-10-18,S03,Wellington,Drinks,Sale,2,12.66
+T100816,2026-10-06,S06,Dunedin,Coffee,Sale,3,16.38
+T101914,2026-11-25,S05,Hamilton,Coffee,Sale,4,19.20
+T102017,2026-11-30,S05,Hamilton,Coffee,Sale,3,18.18
+T100479,2026-09-22,S01,Auckland,Bakery,Sale,1,3.08
+T101657,2026-11-14,S06,Dunedin,Bakery,Sale,1,3.55
+T100453,2026-09-21,S01,AUCKLAND,Sandwiches,Sale,2,21.98
+T100014,2026-09-01,S04,Christchurch,Drinks,Sale,4,18.32
+T101550,2026-11-10,S02,auckland ,Coffee,Sale,3,19.86
+T101777,2026-11-19,S05,Hamilton,Sandwiches,Sale,2,20.42
+T100457,2026-09-21,S02,Auckland,Drinks,Fulfilment,3,14.55
+T100943,2026-10-12,S05,Hamilton,Bakery,Sale,2,9.78
+T101301,2026-10-29,S01,Auckland,Sandwiches,Fulfilment,1,14.35
+T101089,2026-10-19,S06,dunedin,Coffee,Sale,2,12.70
+T101851,2026-11-23,S02,Auckland,Coffee,Sale,4,29.44
+T100907,2026-10-11,S02,Auckland,Sandwiches,Sale,2,26.00
+T101153,2026-10-22,S05,Hamilton,Drinks,Sale,4,23.76
+T100403,2026-09-19,S02,Auckland,Coffee,Sale,3,15.36
+T100154,2026-09-08,S02,auckland ,Sandwiches,Sale,1,15.81
+T101585,2026-11-11,S05,Hamilton,Coffee,Sale,4,19.80
+T101967,2026-11-28,S03,wellington,Bakery,Sale,2,8.88
+T101742,2026-11-18,S03,Wellington,Drinks,Sale,1,5.55
+T100061,2026-09-03,S06,Dunedin,Bakery,Sale,3,15.18
+T100091,2026-09-05,S01,Auckland,Coffee,Sale,2,10.98
+T101214,2026-10-25,S04,Christchurch,Drinks,Sale,4,19.24
+T100654,2026-09-29,S06,dunedin,Bakery,Sale,4,13.32
+T100109,2026-09-05,S06,dunedin,Sandwiches,Sale,2,25.20
+T101323,2026-10-30,S01,auckland ,Bakery,Sale,2,14.22
+T101444,2026-11-05,S03,Wellington,Drinks,Sale,1,6.42
+T101721,2026-11-17,S04,christchurch ,Drinks,Sale,2,11.40
+T101469,2026-11-06,S05,Hamilton,Bakery,Sale,2,6.62
+T101218,2026-10-25,S04,Christchurch,Bakery,Sale,4,33.56
+T101624,2026-11-13,S03,wellington,Bakery,Sale,2,7.70
+T101000,2026-10-15,S05,Hamilton,Sandwiches,Sale,2,26.12
+T100635,2026-09-29,S01,Auckland,Drinks,Sale,2,9.94
+T100906,2026-10-11,S02,auckland ,Coffee,Sale,4,25.12
+T100532,2026-09-24,S03,Wellington,Coffee,Sale,3,14.40
+T101652,2026-11-14,S05,Hamilton,Drinks,Sale,3,16.92
+T100448,2026-09-21,S01,auckland ,Drinks,Sale,1,4.31
+T100227,2026-09-11,S02,AUCKLAND,Drinks,Sale,2,7.54
+T101829,2026-11-22,S01,Auckland,Sandwiches,Sale,3,44.85
+T100508,2026-09-23,S03,Wellington,Sandwiches,Sale,1,12.21
+T101922,2026-11-26,S02,Auckland,Coffee,Sale,2,12.84
+T101201,2026-10-24,S05,Hamilton,Bakery,Sale,4,35.56
+T100503,2026-09-23,S02,Auckland,Coffee,Sale,2,-
+T101681,2026-11-16,S01,auckland ,Coffee,Sale,3,20.22
+T100747,2026-10-03,S05,Hamilton,Coffee,Sale,3,16.68
+T100054,2026-09-03,S04,Christchurch,Bakery,Sale,4,27.92
+T100040,2026-09-02,S04,christchurch ,Sandwiches,Sale,2,25.98
+T101579,2026-11-11,S03,Wellington,Bakery,Fulfilment,3,15.75
+T101858,2026-11-23,S04,christchurch ,Drinks,Sale,2,9.62
+T101590,2026-11-11,S06,Dunedin,Sandwiches,Sale,2,24.60
+T101165,2026-10-23,S03,Wellington,Coffee,Sale,1,6.88
+T101923,2026-11-26,S03,Wellington,Coffee,Sale,1,5.78
+T101252,2026-10-27,S01,Auckland,Coffee,Sale,4,27.72
+T101008,2026-10-16,S01,Auckland,Drinks,Sale,1,4.30
+T100426,2026-09-20,S02,auckland ,Bakery,Sale,3,15.30
+T100690,2026-10-01,S03,Wellington,Bakery,Sale,3,15.00
+T100610,2026-09-27,S05,Hamilton,Drinks,Sale,1,4.94
+T100693,2026-10-01,S03,Wellington,Drinks,Sale,3,14.73
+T100831,2026-10-07,S04,Christchurch,Coffee,Fulfilment,2,13.36
+T100368,2026-09-17,S04,Christchurch,Sandwiches,Sale,1,15.90
+T100745,2026-10-03,S04,Christchurch,Drinks,Fulfilment,1,4.99
+T100078,2026-09-04,S04,Christchurch,Drinks,Sale,4,17.76
+T101875,2026-11-24,S02,Auckland,Drinks,Sale,4,20.80
+T100264,2026-09-12,S06,dunedin,Bakery,Sale,1,6.16
+T100015,2026-09-01,S04,Christchurch,Drinks,Sale,4,20.68
+T100965,2026-10-13,S05,Hamilton,Bakery,Sale,3,25.83
+T100473,2026-09-21,S05,Hamilton,Coffee,Sale,2,10.00
+T100678,2026-10-01,S01,Auckland,Bakery,Sale,3,15.45
+T101569,2026-11-11,S01,Auckland,Drinks,Sale,1,5.78
+T101217,2026-10-25,S04,Christchurch,Drinks,Sale,1,4.30
+T101117,2026-10-21,S01,Auckland,Bakery,Fulfilment,1,8.63
+T101437,2026-11-05,S01,auckland ,Sandwiches,Sale,1,14.06
+T101820,2026-11-21,S05,Hamilton,Bakery,Sale,3,18.93
+T101932,2026-11-26,S06,Dunedin,Drinks,Sale,3,16.47
+T100013,2026-09-01,S03,Wellington,Drinks,Fulfilment,4,19.20
+T100771,2026-10-04,S04,christchurch ,Bakery,Sale,2,9.80
+T101457,2026-11-06,S01,AUCKLAND,Drinks,Sale,4,17.88
+T100603,2026-09-27,S04,Christchurch,Bakery,Sale,2,12.98
+T100888,2026-10-10,S02,auckland ,Bakery,Sale,4,13.24
+T101209,2026-10-25,S01,Auckland,Sandwiches,Sale,2,22.16
+T100036,2026-09-02,S04,Christchurch,Sandwiches,Sale,1,-
+T101138,2026-10-21,-,-,Coffee,Sale,1,0.01
+T101950,2026-11-27,S04,Christchurch,Sandwiches,Sale,4,56.36
+T100974,2026-10-14,S02,Auckland,Bakery,Sale,4,32.00
+T100925,2026-10-12,S01,Auckland,Drinks,Sale,3,17.07
+T101764,2026-11-19,S02,AUCKLAND,Sandwiches,Sale,2,21.74
+T101276,2026-10-28,S01,Auckland,Drinks,Sale,3,13.83
+T101254,2026-10-27,S01,Auckland,Sandwiches,Sale,3,44.37
+T101912,2026-11-25,S05,Hamilton,Sandwiches,Sale,4,44.80
+T101515,2026-11-08,S05,Hamilton,Sandwiches,Sale,4,60.36
+T101113,2026-10-21,S01,AUCKLAND,Sandwiches,Sale,4,40.96
+T101504,2026-11-08,S02,auckland ,Sandwiches,Sale,2,19.84
+T100409,2026-09-19,S03,Wellington,Drinks,Sale,4,14.44
+T100542,2026-09-24,S06,Dunedin,Coffee,Sale,1,5.77
+T100028,2026-09-02,S02,Auckland,Drinks,Sale,3,14.64
+T100780,2026-10-05,S02,Auckland,Coffee,Sale,2,10.16
+T101807,2026-11-21,S01,AUCKLAND,Sandwiches,Sale,4,36.16
+T100031,2026-09-02,S03,wellington,Coffee,Sale,4,28.40
+T100412,2026-09-19,S04,christchurch ,Drinks,Sale,2,10.00
+T102001,2026-11-30,S01,Auckland,Bakery,Sale,4,24.48
+T101285,2026-10-28,S04,Christchurch,Coffee,Sale,4,18.80
+T100788,2026-10-05,S04,Christchurch,Bakery,Sale,3,21.45
+T101801,2026-11-20,S06,Dunedin,Drinks,Sale,2,9.92
+T101250,2026-10-27,S01,AUCKLAND,Sandwiches,Sale,4,54.00
+T100634,2026-09-28,S06,Dunedin,Bakery,Sale,1,8.60
+T101521,2026-11-08,S06,dunedin,Coffee,Sale,1,6.55
+T100566,2026-09-25,S06,Dunedin,Sandwiches,Sale,4,38.32
+T101160,2026-10-23,S01,Auckland,Coffee,Fulfilment,3,13.74
+T101308,2026-10-29,S02,auckland ,Drinks,Sale,2,7.38
+T100148,2026-09-07,S05,Hamilton,Sandwiches,Sale,4,43.80
+T100057,2026-09-03,S04,Christchurch,Drinks,Sale,4,17.16
+T101747,2026-11-18,S04,christchurch ,Sandwiches,Sale,2,28.08
+T100266,2026-09-12,S06,dunedin,Bakery,Sale,2,17.34
+T101791,2026-11-20,S03,wellington,Sandwiches,Sale,3,37.20
+T100475,2026-09-21,S05,Hamilton,Bakery,Sale,2,16.26
+T101241,2026-10-26,S04,Christchurch,Bakery,Sale,1,4.86
+T101416,2026-11-03,S05,Hamilton,Sandwiches,Sale,2,22.74
+T101112,2026-10-20,S06,Dunedin,Coffee,Sale,3,19.77
+T100032,2026-09-02,S03,Wellington,Coffee,Sale,2,12.88
+T101827,2026-11-22,S01,Auckland,Coffee,Sale,4,29.24
+T101005,2026-10-16,S01,AUCKLAND,Bakery,Sale,3,13.59
+T101010,2026-10-16,S02,Auckland,Coffee,Sale,3,20.22
+T101963,2026-11-28,S01,Auckland,Coffee,Sale,2,9.70
+T100911,2026-10-11,S04,Christchurch,Coffee,Sale,2,14.22
+T101763,2026-11-19,S02,AUCKLAND,Drinks,Sale,3,14.40
+T100094,2026-09-05,S02,AUCKLAND,Sandwiches,Sale,3,34.29
+T100983,2026-10-14,S05,Hamilton,Drinks,Sale,2,12.18
+T100782,2026-10-05,S02,Auckland,Sandwiches,Sale,4,52.72
+T101133,2026-10-21,S05,Hamilton,Bakery,Sale,3,14.37
+T101567,2026-11-10,-,-,Coffee,Sale,1,0.01
+T100131,2026-09-07,S01,Auckland,Drinks,Sale,1,5.00
+T100022,2026-09-01,S06,Dunedin,Sandwiches,Sale,1,11.92
+T100895,2026-10-10,S04,Christchurch,Drinks,Sale,3,19.41
+T100750,2026-10-03,S06,dunedin,Drinks,Sale,4,25.00
+T100347,2026-09-16,S05,Hamilton,Bakery,Sale,4,27.68
+T101513,2026-11-08,S04,Christchurch,Bakery,Sale,1,5.18
+T100618,2026-09-28,S02,auckland ,Drinks,Sale,3,12.33
+T100279,2026-09-13,S03,wellington,Sandwiches,Sale,1,13.16
+T100126,2026-09-06,S06,Dunedin,Sandwiches,Sale,2,18.38
+T101618,2026-11-13,S02,Auckland,Bakery,Fulfilment,4,28.96
+T101086,2026-10-19,S05,Hamilton,Coffee,Sale,3,19.17
+T100300,2026-09-14,S03,Wellington,Bakery,Sale,4,16.28
+T100980,2026-10-14,S04,Christchurch,Drinks,Sale,3,13.32
+T100469,2026-09-21,S04,Christchurch,Coffee,Sale,1,5.25
+T101116,2026-10-21,S01,auckland ,Bakery,Sale,1,8.63
+T100216,2026-09-10,S04,christchurch ,Sandwiches,Sale,1,10.77
+T101291,2026-10-28,S05,Hamilton,Coffee,Sale,3,15.72
+T101489,2026-11-07,S04,Christchurch,Sandwiches,Sale,1,15.92
+T101376,2026-11-01,S04,Christchurch,Bakery,Sale,4,31.40
+T101595,2026-11-12,S01,AUCKLAND,Bakery,Sale,1,5.62
+T100940,2026-10-12,S05,Hamilton,Coffee,Sale,2,11.08
+T101131,2026-10-21,S05,Hamilton,Bakery,Sale,1,5.40
+T100996,2026-10-15,S04,Christchurch,Coffee,Sale,4,27.04
+T100548,2026-09-25,S02,Auckland,Bakery,Sale,2,6.34
+T101427,2026-11-04,S03,Wellington,Bakery,Sale,3,9.21
+T101394,2026-11-02,S04,Christchurch,Drinks,Fulfilment,1,4.51
+T100343,2026-09-16,S03,Wellington,Coffee,Sale,2,11.22
+T101027,2026-10-17,S02,Auckland,Bakery,Sale,2,13.90
+T100902,2026-10-11,S01,auckland ,Drinks,Sale,3,18.36
+T101077,2026-10-19,S03,Wellington,Sandwiches,Sale,1,11.98
+T101955,2026-11-27,S05,Hamilton,Sandwiches,Sale,4,53.20
+T100926,2026-10-12,S01,Auckland,Sandwiches,Sale,3,45.00
+T100245,2026-09-12,S01,Auckland,Coffee,Sale,3,17.58
+T101212,2026-10-25,S03,Wellington,Sandwiches,Sale,1,10.95
+T100456,2026-09-21,S02,AUCKLAND,Drinks,Sale,3,14.55
+T100800,2026-10-06,S02,auckland ,Bakery,Sale,3,18.90
+T101085,2026-10-19,S04,Christchurch,Sandwiches,Sale,3,38.49
+T101990,2026-11-29,S05,Hamilton,Sandwiches,Sale,3,35.55
+T101351,2026-10-31,S02,AUCKLAND,Bakery,Sale,1,6.23
+T101589,2026-11-11,S06,Dunedin,Bakery,Sale,4,14.40
+T100796,2026-10-05,S06,dunedin,Coffee,Sale,3,13.92
+T100880,2026-10-09,S06,Dunedin,Bakery,Sale,4,20.40
+T101310,2026-10-29,S03,wellington,Sandwiches,Sale,3,37.32
+T100273,2026-09-13,S02,Auckland,Drinks,Sale,1,3.56
+T101221,2026-10-25,S06,dunedin,Sandwiches,Sale,2,27.76
+T100485,2026-09-22,S02,auckland ,Coffee,Sale,4,24.60
+T101668,2026-11-15,S04,christchurch ,Bakery,Sale,2,16.38
+T101346,2026-10-30,S06,Dunedin,Coffee,Sale,4,24.44
+T101960,2026-11-27,S06,Dunedin,Coffee,Sale,2,14.92
+T101261,2026-10-27,S03,Wellington,Drinks,Sale,2,9.16
+T101902,2026-11-25,S03,Wellington,Drinks,Sale,1,5.16
+T101939,2026-11-27,S01,AUCKLAND,Bakery,Sale,1,3.74
+T101935,2026-11-26,S06,dunedin,Bakery,Sale,4,18.00
+T101946,2026-11-27,S03,wellington,Coffee,Sale,1,5.62
+T100021,2026-09-01,S06,Dunedin,Drinks,Sale,2,10.28
+T100854,2026-10-08,S05,Hamilton,Coffee,Sale,3,15.27
+T101065,2026-10-18,S06,Dunedin,Coffee,Sale,2,-
+T101311,2026-10-29,S03,Wellington,Drinks,Sale,3,12.03
+T100376,2026-09-17,S06,Dunedin,Coffee,Sale,3,19.77
+T100657,2026-09-30,S01,AUCKLAND,Sandwiches,Sale,2,26.12
+T101843,2026-11-22,S06,dunedin,Sandwiches,Sale,3,45.69
+T100333,2026-09-16,S01,Auckland,Sandwiches,Fulfilment,2,26.66
+T100335,2026-09-16,S01,Auckland,Bakery,Sale,1,6.30
+T101670,2026-11-15,S04,Christchurch,Drinks,Sale,3,11.64
+T100955,2026-10-13,S03,Wellington,Coffee,Sale,1,6.42
+T101194,2026-10-24,S03,Wellington,Coffee,Sale,4,28.80
+T100682,2026-10-01,S01,Auckland,Drinks,Sale,3,11.13
+T100068,2026-09-04,S02,auckland ,Bakery,Sale,2,16.78
+T101833,2026-11-22,S03,wellington,Drinks,Sale,4,21.92
+T100891,2026-10-10,S03,Wellington,Sandwiches,Sale,3,34.95
+T101583,2026-11-11,S05,Hamilton,Coffee,Sale,2,9.16
+T101341,2026-10-30,S05,Hamilton,Sandwiches,Sale,2,29.12
+T100325,2026-09-15,S04,christchurch ,Sandwiches,Sale,4,36.92
+T100556,2026-09-25,S04,Christchurch,Sandwiches,Fulfilment,3,34.05
+T100644,2026-09-29,S03,Wellington,Bakery,Sale,3,23.16
+T100533,2026-09-24,S04,Christchurch,Bakery,Sale,4,23.64
+T100842,2026-10-08,S01,Auckland,Bakery,Sale,3,20.49
+T101480,2026-11-07,S02,Auckland,Coffee,Sale,3,15.39
+T100210,2026-09-10,S03,Wellington,Sandwiches,Sale,1,15.92
+T101745,2026-11-18,S04,Christchurch,Sandwiches,Sale,3,42.63
+T101226,2026-10-25,S06,Dunedin,Sandwiches,Fulfilment,3,34.29
+T100481,2026-09-22,S01,Auckland,Sandwiches,Sale,3,30.00
+T101530,2026-11-09,S04,Christchurch,Drinks,Sale,2,11.06
+T100088,2026-09-05,S01,Auckland,Coffee,Sale,3,16.44
+T101541,2026-11-09,S06,dunedin,Bakery,Sale,3,10.29
+T101971,2026-11-28,S04,Christchurch,Sandwiches,Sale,2,28.66
+T101366,2026-10-31,S06,dunedin,Sandwiches,Sale,4,46.92
+T101871,2026-11-24,S01,Auckland,Drinks,Sale,1,4.24
+T101389,2026-11-02,S02,Auckland,Coffee,Sale,1,5.69
+T100790,2026-10-05,S05,Hamilton,Coffee,Sale,3,19.62
+T100710,2026-10-02,S02,AUCKLAND,Drinks,Sale,1,3.64
+T101224,2026-10-25,S06,Dunedin,Drinks,Sale,4,18.64
+T101273,2026-10-27,S06,Dunedin,Drinks,Sale,1,4.76
+T100973,2026-10-14,S01,Auckland,Drinks,Sale,2,12.68
+T101020,2026-10-16,S05,Hamilton,Coffee,Sale,4,27.44
+T101329,2026-10-30,S02,AUCKLAND,Bakery,Sale,1,7.03
+T100868,2026-10-09,S03,Wellington,Sandwiches,Fulfilment,2,31.44
+T101836,2026-11-22,S04,Christchurch,Sandwiches,Fulfilment,3,38.55
+T100840,2026-10-08,S01,Auckland,Sandwiches,Sale,1,11.69
+T100137,2026-09-07,S02,Auckland,Coffee,Fulfilment,4,22.80
+T101264,2026-10-27,S04,Christchurch,Sandwiches,Fulfilment,4,37.80
+T101135,2026-10-21,S05,Hamilton,Coffee,Sale,3,16.29
+T100589,2026-09-26,S06,Dunedin,Drinks,Sale,4,22.32
+T101889,2026-11-24,S06,Dunedin,Drinks,Sale,1,4.82
+T101239,2026-10-26,S03,wellington,Bakery,Sale,2,9.06
+T101368,2026-10-31,-,-,Coffee,Sale,1,0.01
+T102000,2026-11-30,S01,auckland ,Coffee,Sale,1,7.22
+T100275,2026-09-13,S03,Wellington,Sandwiches,Sale,3,27.72
+T101588,2026-11-11,S06,Dunedin,Coffee,Sale,2,11.16
+T101441,2026-11-05,S02,Auckland,Sandwiches,Sale,3,44.31
+T101898,2026-11-25,S02,Auckland,Coffee,Sale,4,29.68
+T100732,2026-10-03,S01,auckland ,Bakery,Sale,2,15.70
+T101944,2026-11-27,S02,Auckland,Sandwiches,Fulfilment,2,19.24
+T100720,2026-10-02,S05,Hamilton,Sandwiches,Sale,4,47.24
+T100139,2026-09-07,S02,Auckland,Coffee,Sale,2,13.24
+T101347,2026-10-30,S06,Dunedin,Sandwiches,Sale,1,11.36
+T100504,2026-09-23,S02,auckland ,Bakery,Sale,4,18.44
+T100471,2026-09-21,S04,Christchurch,Drinks,Sale,3,16.80
+T100665,2026-09-30,S03,Wellington,Drinks,Fulfilment,2,12.44
+T101095,2026-10-20,S02,AUCKLAND,Drinks,Sale,2,8.16
+T101321,2026-10-29,S06,dunedin,Drinks,Sale,2,8.24
+T100956,2026-10-13,S03,Wellington,Coffee,Sale,3,20.28
+T101228,2026-10-26,S01,auckland ,Drinks,Sale,2,7.30
+T100590,2026-09-26,S06,dunedin,Coffee,Sale,2,13.20
+T101855,2026-11-23,S03,Wellington,Sandwiches,Sale,2,27.14
+T100055,2026-09-03,S04,Christchurch,Bakery,Fulfilment,4,27.92
+T100259,2026-09-12,S05,Hamilton,Sandwiches,Sale,3,38.43
+T101582,2026-11-11,S04,Christchurch,Drinks,Sale,2,10.68
+T100643,2026-09-29,S03,wellington,Sandwiches,Sale,3,28.83
+T101104,2026-10-20,S03,wellington,Sandwiches,Sale,2,30.50
+T100512,2026-09-23,S04,Christchurch,Sandwiches,Sale,3,32.73
+T100181,2026-09-09,S02,Auckland,Bakery,Sale,4,14.60
+T100115,2026-09-06,S02,Auckland,Bakery,Sale,4,17.12
+T100712,2026-10-02,S03,Wellington,Bakery,Sale,1,4.15
+T100716,2026-10-02,S04,christchurch ,Sandwiches,Sale,4,40.00
+T101647,2026-11-14,S04,Christchurch,Coffee,Sale,2,9.96
+T100881,2026-10-10,S01,AUCKLAND,Bakery,Sale,1,4.02
+T100637,2026-09-29,S01,Auckland,Drinks,Sale,4,21.24
+T101196,2026-10-24,S04,christchurch ,Bakery,Sale,1,6.65
+T100006,2026-09-01,S02,AUCKLAND,Sandwiches,Sale,4,47.84
+T101407,2026-11-03,S02,Auckland,Bakery,Sale,3,15.45
+T101694,2026-11-16,S03,Wellington,Drinks,Sale,4,14.72
+T100630,2026-09-28,S05,Hamilton,Drinks,Sale,2,11.80
+T100741,2026-10-03,S03,Wellington,Coffee,Fulfilment,1,5.70
+T100211,2026-09-10,S03,Wellington,Sandwiches,Sale,4,53.80
+T101803,2026-11-20,S06,Dunedin,Sandwiches,Sale,4,40.48
+T100026,2026-09-02,S01,auckland ,Coffee,Sale,1,6.03
+T101257,2026-10-27,S02,Auckland,Drinks,Sale,3,13.59
+T101752,2026-11-18,S05,Hamilton,Bakery,Fulfilment,3,21.33
+T100101,2026-09-05,S04,Christchurch,Coffee,Sale,2,9.18
+T100011,2026-09-01,S03,Wellington,Sandwiches,Sale,4,54.76
+T102005,2026-11-30,S02,AUCKLAND,Coffee,Sale,3,17.43
+T100188,2026-09-09,S04,christchurch ,Sandwiches,Sale,3,42.30
+T100310,2026-09-14,S05,Hamilton,Drinks,Sale,1,6.33
+T101462,2026-11-06,S03,Wellington,Coffee,Sale,3,15.93
+T100740,2026-10-03,S03,wellington,Coffee,Sale,1,5.70
+T101886,2026-11-24,S05,Hamilton,Bakery,Sale,2,8.16
+T100251,2026-09-12,S03,Wellington,Bakery,Sale,4,35.12
+T101837,2026-11-22,S04,christchurch ,Drinks,Sale,3,15.99
+T100517,2026-09-23,S05,Hamilton,Coffee,Sale,3,22.05
+T100803,2026-10-06,S03,wellington,Sandwiches,Sale,4,60.32
+T101938,2026-11-27,S01,Auckland,Sandwiches,Fulfilment,2,30.02
+T101917,2026-11-25,S06,Dunedin,Bakery,Sale,3,9.06
+T101640,2026-11-14,S02,Auckland,Drinks,Sale,4,25.48
+T101733,2026-11-18,S01,Auckland,Bakery,Sale,4,29.36
+T101442,2026-11-05,S02,Auckland,Bakery,Sale,3,10.26
+T101181,2026-10-23,S06,Dunedin,Sandwiches,Sale,3,36.00
+T100784,2026-10-05,S03,Wellington,Bakery,Fulfilment,2,14.80
+T100839,2026-10-07,S06,dunedin,Coffee,Sale,1,5.37
+T102020,2026-11-30,-,-,Coffee,Sale,1,0.01
+T101309,2026-10-29,S03,wellington,Sandwiches,Sale,1,9.05
+T101831,2026-11-22,S02,auckland ,Drinks,Sale,3,10.65
+T101646,2026-11-14,S04,Christchurch,Bakery,Sale,1,4.03
+T100737,2026-10-03,S02,Auckland,Sandwiches,Sale,2,27.52
+T101070,2026-10-19,S01,auckland ,Bakery,Sale,3,16.65
+T101404,2026-11-03,S01,auckland ,Drinks,Sale,2,8.20
+T100153,2026-09-08,S01,AUCKLAND,Coffee,Sale,3,15.63
+T101627,2026-11-13,S04,Christchurch,Bakery,Sale,4,22.92
+T101447,2026-11-05,S04,christchurch ,Sandwiches,Sale,3,42.69
+T100759,2026-10-04,S02,auckland ,Sandwiches,Sale,1,9.15
+T101553,2026-11-10,S03,wellington,Drinks,Sale,3,19.32
+T101604,2026-11-12,S04,Christchurch,Coffee,Sale,1,7.10
+T100577,2026-09-26,S03,Wellington,Sandwiches,Sale,4,59.96
+T100261,2026-09-12,S05,Hamilton,Bakery,Sale,3,19.47
+T101507,2026-11-08,S03,Wellington,Bakery,Sale,1,8.07
+T101237,2026-10-26,S03,Wellington,Bakery,Sale,4,21.56
+T101516,2026-11-08,S05,Hamilton,Bakery,Sale,4,16.80
+T100093,2026-09-05,S02,Auckland,Drinks,Sale,1,4.06
+T100731,2026-10-03,S01,Auckland,Sandwiches,Sale,2,18.28
+T100649,2026-09-29,S05,Hamilton,Coffee,Sale,1,7.41
+T100341,2026-09-16,S03,Wellington,Bakery,Sale,3,12.27
+T100631,2026-09-28,S05,Hamilton,Bakery,Sale,2,17.86
+T100327,2026-09-15,S05,Hamilton,Sandwiches,Sale,1,15.80
+T100090,2026-09-05,S01,Auckland,Sandwiches,Fulfilment,1,12.89
+T100048,2026-09-03,S01,Auckland,Coffee,Sale,4,21.80
+T101197,2026-10-24,S04,christchurch ,Coffee,Sale,4,25.36
+T100067,2026-09-04,S01,AUCKLAND,Bakery,Sale,1,3.51
+T101743,2026-11-18,S03,Wellington,Drinks,Sale,3,11.58
+T101623,2026-11-13,S03,wellington,Coffee,Sale,3,17.19
+T101941,2026-11-27,S02,Auckland,Drinks,Sale,2,12.06
+T100339,2026-09-16,S02,auckland ,Sandwiches,Sale,1,11.33
+T101335,2026-10-30,S04,Christchurch,Bakery,Sale,1,3.20
+T100306,2026-09-14,S04,christchurch ,Sandwiches,Sale,2,28.16
+T101449,2026-11-05,S05,Hamilton,Drinks,Sale,1,3.84
+T101900,2026-11-25,S02,Auckland,Coffee,Sale,4,29.44
+T101287,2026-10-28,S04,christchurch ,Drinks,Sale,4,14.12
+T100374,2026-09-17,S05,Hamilton,Drinks,Sale,3,12.06
+T101256,2026-10-27,S02,Auckland,Sandwiches,Fulfilment,2,26.56
+T101144,2026-10-22,S03,Wellington,Coffee,Sale,4,25.84
+T100118,2026-09-06,S03,Wellington,Sandwiches,Sale,2,19.62
+T101547,2026-11-10,S01,AUCKLAND,Drinks,Sale,1,4.50
+T100855,2026-10-08,S05,Hamilton,Bakery,Sale,2,9.64
+T101594,2026-11-12,S01,AUCKLAND,Bakery,Sale,1,6.88
+T101328,2026-10-30,S02,Auckland,Sandwiches,Sale,4,55.00
+T101523,2026-11-09,S01,Auckland,Drinks,Sale,3,18.51
+T100871,2026-10-09,S05,Hamilton,Drinks,Sale,2,-
+T101824,2026-11-21,S06,dunedin,Drinks,Sale,1,4.86
+T101143,2026-10-22,S02,AUCKLAND,Bakery,Sale,3,25.92
+T101682,2026-11-16,S01,Auckland,Sandwiches,Sale,1,9.02
+T100736,2026-10-03,S02,Auckland,Bakery,Sale,3,26.19
+T100560,2026-09-25,S05,Hamilton,Drinks,Sale,3,10.95
+T101492,2026-11-07,S05,Hamilton,Drinks,Fulfilment,4,24.88
+T101258,2026-10-27,S03,wellington,Bakery,Sale,2,8.36
+T101488,2026-11-07,S04,Christchurch,Bakery,Sale,2,12.58
+T101476,2026-11-07,S01,auckland ,Coffee,Sale,1,7.41
+T100176,2026-09-08,S06,dunedin,Coffee,Sale,2,14.24
+T100923,2026-10-11,-,-,Coffee,Sale,1,0.01
+T101822,2026-11-21,S05,Hamilton,Sandwiches,Sale,3,31.14
+T100858,2026-10-08,S06,dunedin,Drinks,Sale,2,12.04
+T100330,2026-09-15,S06,Dunedin,Coffee,Sale,1,6.23
+T100446,2026-09-20,S06,Dunedin,Sandwiches,Sale,3,29.67
+T100915,2026-10-11,S05,Hamilton,Bakery,Sale,2,15.18
+T100936,2026-10-12,S04,Christchurch,Bakery,Sale,1,3.98
+T101491,2026-11-07,S05,Hamilton,Drinks,Sale,4,24.88
+T101129,2026-10-21,S04,Christchurch,Sandwiches,Sale,2,26.06
+T100385,2026-09-18,S03,Wellington,Drinks,Sale,3,18.30
+T101322,2026-10-29,S06,Dunedin,Bakery,Sale,1,3.63
+T100272,2026-09-13,S01,Auckland,Drinks,Sale,1,4.02
+T101921,2026-11-26,S02,Auckland,Sandwiches,Sale,1,12.42
+T101222,2026-10-25,S06,Dunedin,Sandwiches,Sale,2,26.18
+T100069,2026-09-04,S02,Auckland,Drinks,Sale,2,12.86
+T101838,2026-11-22,S05,Hamilton,Bakery,Sale,2,10.42
+T101430,2026-11-04,S04,Christchurch,Coffee,Sale,3,21.15
+T100966,2026-10-13,S06,Dunedin,Coffee,Sale,4,24.28
+T101638,2026-11-14,S02,AUCKLAND,Sandwiches,Sale,3,42.21
+T100498,2026-09-22,S06,Dunedin,Sandwiches,Sale,2,18.60
+T100415,2026-09-19,S05,Hamilton,Bakery,Sale,2,10.66
+T101198,2026-10-24,S04,christchurch ,Sandwiches,Sale,4,45.96
+T100077,2026-09-04,S04,Christchurch,Sandwiches,Sale,2,20.36
+T100017,2026-09-01,S05,Hamilton,Drinks,Sale,4,25.28
+T101079,2026-10-19,S03,Wellington,Drinks,Sale,2,9.56
+T101047,2026-10-18,S01,Auckland,Coffee,Sale,3,14.79
+T100429,2026-09-20,S02,AUCKLAND,Drinks,Sale,4,25.36
+T101708,2026-11-17,S01,AUCKLAND,Drinks,Sale,1,6.32
+T101316,2026-10-29,S04,christchurch ,Drinks,Sale,2,9.48
+T100733,2026-10-03,S01,Auckland,Bakery,Fulfilment,2,15.70
+T100348,2026-09-16,S05,Hamilton,Sandwiches,Sale,1,12.64
+T101910,2026-11-25,S05,Hamilton,Drinks,Sale,1,4.75
+T100194,2026-09-09,S05,Hamilton,Coffee,Sale,2,10.06
+T101717,2026-11-17,S03,wellington,Drinks,Sale,2,8.32
+T100410,2026-09-19,S04,Christchurch,Drinks,Sale,1,6.32
+T100215,2026-09-10,S04,Christchurch,Bakery,Sale,1,3.18
+T101559,2026-11-10,S05,Hamilton,Sandwiches,Sale,2,22.58
+T100002,2026-09-01,S01,Auckland,Drinks,Sale,4,16.88
+T100110,2026-09-05,S06,Dunedin,Drinks,Sale,2,12.40
+T101326,2026-10-30,S01,Auckland,Drinks,Sale,3,13.35
+T101355,2026-10-31,S02,Auckland,Sandwiches,Sale,4,54.08
+T100364,2026-09-17,S02,auckland ,Sandwiches,Sale,4,45.56
+T100518,2026-09-23,S06,Dunedin,Bakery,Sale,4,32.68
+T100072,2026-09-04,S03,Wellington,Coffee,Sale,3,14.07
+T101720,2026-11-17,S04,Christchurch,Sandwiches,Sale,2,27.92
+T100515,2026-09-23,S05,Hamilton,Sandwiches,Sale,4,43.60
+T100435,2026-09-20,S03,Wellington,Sandwiches,Sale,1,9.31
+T101011,2026-10-16,S02,Auckland,Bakery,Sale,4,30.36
+T100079,2026-09-04,S04,christchurch ,Sandwiches,Sale,3,35.61
+T100860,2026-10-09,S01,auckland ,Drinks,Sale,2,7.52
+T100735,2026-10-03,S02,Auckland,Bakery,Sale,2,6.18
+T101729,2026-11-17,S06,Dunedin,Bakery,Sale,3,26.85
+T101691,2026-11-16,S03,Wellington,Bakery,Sale,2,7.18
+T101466,2026-11-06,S04,Christchurch,Sandwiches,Sale,3,34.02
+T101265,2026-10-27,S04,Christchurch,Drinks,Sale,3,12.51
+T101560,2026-11-10,S05,Hamilton,Coffee,Sale,4,20.20
+T100166,2026-09-08,S05,Hamilton,Bakery,Sale,4,35.68
+T100319,2026-09-15,S02,Auckland,Bakery,Sale,4,32.04
+T101379,2026-11-01,S05,Hamilton,Coffee,Sale,3,16.83
+T100687,2026-10-01,S02,Auckland,Drinks,Sale,3,15.48
+T101315,2026-10-29,S04,Christchurch,Bakery,Sale,1,8.50
+T101185,2026-10-24,S01,AUCKLAND,Sandwiches,Sale,2,23.34
+T100246,2026-09-12,S01,Auckland,Drinks,Sale,4,22.32
+T100438,2026-09-20,S04,Christchurch,Sandwiches,Sale,3,27.30
+T100010,2026-09-01,S03,wellington,Coffee,Sale,4,26.08
+T100033,2026-09-02,S03,Wellington,Bakery,Sale,2,13.94
+T101800,2026-11-20,S06,Dunedin,Coffee,Sale,3,22.47
+T100957,2026-10-13,S04,Christchurch,Sandwiches,Sale,4,46.80
+T101891,2026-11-24,S06,Dunedin,Sandwiches,Sale,3,46.53
+T100850,2026-10-08,S04,christchurch ,Drinks,Sale,3,12.45
+T100242,2026-09-11,S06,Dunedin,Coffee,Sale,4,18.60
+T101952,2026-11-27,S04,Christchurch,Bakery,Sale,4,23.60
+T100133,2026-09-07,S01,auckland ,Drinks,Sale,2,8.76
+T100159,2026-09-08,S03,Wellington,Coffee,Sale,4,29.44
+T101184,2026-10-24,S01,auckland ,Sandwiches,Sale,3,28.53
+T100439,2026-09-20,S04,Christchurch,Drinks,Sale,1,4.93
+T101200,2026-10-24,S05,Hamilton,Drinks,Sale,3,11.19
+T100371,2026-09-17,S04,Christchurch,Sandwiches,Sale,4,41.48
+T101057,2026-10-18,S04,christchurch ,Coffee,Sale,3,16.50
+T100280,2026-09-13,S04,Christchurch,Coffee,Sale,3,15.78
+T101071,2026-10-19,S02,AUCKLAND,Sandwiches,Sale,2,20.12
+T101483,2026-11-07,S03,wellington,Bakery,Sale,1,8.37
+T101538,2026-11-09,S06,Dunedin,Drinks,Sale,3,16.20
+T101531,2026-11-09,S04,Christchurch,Bakery,Sale,2,10.68
+T100168,2026-09-08,S05,Hamilton,Sandwiches,Sale,3,44.46
+T101187,2026-10-24,S01,AUCKLAND,Bakery,Sale,2,8.14
+T101780,2026-11-19,S06,Dunedin,Bakery,Sale,1,5.32
+T101701,2026-11-16,S04,christchurch ,Drinks,Sale,3,12.90
+T101152,2026-10-22,S05,Hamilton,Coffee,Fulfilment,2,12.60
+T100575,2026-09-26,S02,AUCKLAND,Bakery,Sale,2,17.16
+T101474,2026-11-06,S06,Dunedin,Bakery,Sale,1,8.61
+T100431,2026-09-20,S02,Auckland,Drinks,Fulfilment,4,18.72
+T100108,2026-09-05,S06,Dunedin,Bakery,Sale,4,27.40
+T101947,2026-11-27,S03,Wellington,Coffee,Sale,2,12.08
+T101183,2026-10-23,S06,Dunedin,Sandwiches,Sale,2,27.88
+T100942,2026-10-12,S05,Hamilton,Drinks,Sale,2,9.16
+T101119,2026-10-21,S02,Auckland,Bakery,Sale,1,5.60
+T101438,2026-11-05,S01,auckland ,Drinks,Sale,3,14.88
+T101981,2026-11-29,S02,Auckland,Coffee,Fulfilment,4,20.56
+T100381,2026-09-18,S02,Auckland,Bakery,Sale,4,31.44
+T100384,2026-09-18,S03,Wellington,Bakery,Fulfilment,1,3.11
+T101882,2026-11-24,S03,wellington,Sandwiches,Sale,4,40.12
+T100212,2026-09-10,S04,Christchurch,Drinks,Sale,1,4.12
+T101496,2026-11-07,S06,Dunedin,Sandwiches,Fulfilment,1,11.47
+T100361,2026-09-17,S02,AUCKLAND,Bakery,Sale,3,22.98
+T100726,2026-10-02,S06,Dunedin,Sandwiches,Sale,3,31.29
+T100694,2026-10-01,S04,Christchurch,Bakery,Sale,2,16.10
+T100085,2026-09-04,S06,dunedin,Bakery,Sale,1,4.60
+T100436,2026-09-20,S03,wellington,Sandwiches,Sale,1,12.48
+T101727,2026-11-17,S06,Dunedin,Drinks,Sale,3,16.59
+T101022,2026-10-16,S06,Dunedin,Drinks,Fulfilment,3,15.03
+T101596,2026-11-12,S02,AUCKLAND,Bakery,Sale,2,13.78
+T100221,2026-09-10,S06,Dunedin,Drinks,Fulfilment,4,25.20
+T101525,2026-11-09,S02,Auckland,Coffee,Sale,1,6.18
+T101395,2026-11-02,S04,Christchurch,Sandwiches,Sale,3,30.06
+T101847,2026-11-23,S01,AUCKLAND,Coffee,Sale,4,23.52
+T100622,2026-09-28,S03,Wellington,Coffee,Sale,4,29.76
+T101786,2026-11-20,S01,AUCKLAND,Bakery,Sale,1,8.21
+T101107,2026-10-20,S05,Hamilton,Coffee,Sale,4,29.56
+T100100,2026-09-05,S04,christchurch ,Bakery,Sale,3,26.34
+T101289,2026-10-28,S04,Christchurch,Drinks,Fulfilment,1,3.74
+T100834,2026-10-07,S05,Hamilton,Coffee,Sale,1,5.93
+T101288,2026-10-28,S04,Christchurch,Drinks,Sale,1,3.74
+T101999,2026-11-30,S01,Auckland,Coffee,Sale,4,18.88
+T100238,2026-09-11,S04,Christchurch,Coffee,Sale,2,10.60
+T100135,2026-09-07,S02,AUCKLAND,Bakery,Sale,1,6.33
+T101411,2026-11-03,S03,wellington,Sandwiches,Sale,3,27.75
+T101367,2026-10-31,S06,dunedin,Coffee,Sale,1,4.71
+T101269,2026-10-27,S05,Hamilton,Sandwiches,Sale,2,25.00
+T101210,2026-10-25,S02,Auckland,Bakery,Sale,4,19.00
+T100089,2026-09-05,S01,Auckland,Sandwiches,Sale,1,12.89
+T100919,2026-10-11,S06,Dunedin,Drinks,Sale,4,19.00
+T100086,2026-09-04,S06,Dunedin,Drinks,Sale,4,24.20
+T100883,2026-10-10,S01,Auckland,Bakery,Sale,2,16.46
+T100084,2026-09-04,S06,Dunedin,Bakery,Sale,4,20.44
+T100730,2026-10-03,S01,AUCKLAND,Drinks,Sale,2,9.74
+T101896,2026-11-25,S01,Auckland,Drinks,Sale,2,9.94
+T100629,2026-09-28,S05,Hamilton,Bakery,Sale,2,10.18
+T101524,2026-11-09,S01,Auckland,Bakery,Sale,3,12.69
+T100975,2026-10-14,S02,AUCKLAND,Coffee,Sale,3,13.59
+T101625,2026-11-13,S03,wellington,Drinks,Sale,1,4.85
+T100276,2026-09-13,S03,Wellington,Coffee,Sale,1,6.69
+T101751,2026-11-18,S05,Hamilton,Bakery,Sale,3,21.33
+T100427,2026-09-20,S02,AUCKLAND,Sandwiches,Sale,1,12.08
+T101490,2026-11-07,S05,Hamilton,Drinks,Sale,2,12.06
+T101771,2026-11-19,S04,Christchurch,Coffee,Sale,4,25.40
+T101911,2026-11-25,S05,Hamilton,Drinks,Sale,3,10.77
+T101584,2026-11-11,S05,Hamilton,Sandwiches,Sale,1,11.90
+T100170,2026-09-08,S05,Hamilton,Bakery,Sale,4,20.56
+T100594,2026-09-27,S02,auckland ,Bakery,Sale,2,8.24
+T100554,2026-09-25,S03,Wellington,Bakery,Sale,1,7.77
+T100971,2026-10-14,S01,Auckland,Bakery,Sale,3,24.21
+T101191,2026-10-24,S02,Auckland,Sandwiches,Sale,4,44.76
+T101679,2026-11-15,S06,dunedin,Drinks,Sale,1,3.58
+T101930,2026-11-26,S05,Hamilton,Sandwiches,Sale,2,22.44
+T101997,2026-11-29,S06,dunedin,Drinks,Sale,2,7.58
+T101933,2026-11-26,S06,Dunedin,Sandwiches,Sale,4,36.92
+T101003,2026-10-15,S06,Dunedin,Bakery,Sale,3,12.12
+T100003,2026-09-01,S02,Auckland,Coffee,Sale,4,26.16
+T101435,2026-11-04,S06,dunedin,Drinks,Sale,2,12.94
+T101136,2026-10-21,S06,Dunedin,Drinks,Sale,2,10.38
+T101163,2026-10-23,S02,auckland ,Coffee,Sale,2,10.48
+T101540,2026-11-09,S06,Dunedin,Sandwiches,Sale,2,28.56
+T100593,2026-09-27,S02,Auckland,Coffee,Sale,1,6.45
+T101770,2026-11-19,S03,Wellington,Bakery,Sale,1,8.09
+T100540,2026-09-24,S06,Dunedin,Bakery,Sale,3,13.35
+T101385,2026-11-02,S02,Auckland,Sandwiches,Fulfilment,2,26.52
+T101776,2026-11-19,S05,Hamilton,Sandwiches,Sale,3,39.57
+T100604,2026-09-27,S04,Christchurch,Bakery,Fulfilment,2,12.98
+T101342,2026-10-30,S05,Hamilton,Bakery,Sale,1,8.31
+T101986,2026-11-29,S03,Wellington,Coffee,Sale,3,20.25
+T100613,2026-09-27,S06,Dunedin,Drinks,Sale,3,15.69
+T100260,2026-09-12,S05,Hamilton,Bakery,Sale,3,10.74
+T101473,2026-11-06,S06,Dunedin,Drinks,Sale,4,22.84
+T100155,2026-09-08,S02,AUCKLAND,Drinks,Sale,1,4.23
+T101860,2026-11-23,S05,Hamilton,Sandwiches,Sale,1,15.41
+T101570,2026-11-11,S01,Auckland,Drinks,Fulfilment,1,5.78
+T100122,2026-09-06,S04,christchurch ,Sandwiches,Sale,4,46.56
+T100899,2026-10-10,S06,Dunedin,Bakery,Sale,2,12.66
+T100192,2026-09-09,S05,Hamilton,Coffee,Sale,3,18.36
+T100549,2026-09-25,S02,AUCKLAND,Coffee,Sale,3,13.95
+T100130,2026-09-07,S01,Auckland,Bakery,Sale,4,16.52
+T100921,2026-10-11,S06,dunedin,Coffee,Sale,4,18.44
+T101073,2026-10-19,S02,Auckland,Drinks,Fulfilment,2,7.00
+T101063,2026-10-18,S05,Hamilton,Drinks,Sale,4,21.08
+T100918,2026-10-11,S06,dunedin,Bakery,Sale,1,5.15
+T101574,2026-11-11,S02,Auckland,Drinks,Sale,2,11.88
+T100042,2026-09-02,S05,Hamilton,Sandwiches,Fulfilment,1,15.68
+T100127,2026-09-06,S06,dunedin,Sandwiches,Sale,1,15.80
+T100734,2026-10-03,S01,Auckland,Sandwiches,Sale,1,12.47
+T101883,2026-11-24,S04,christchurch ,Sandwiches,Sale,3,44.85
+T100930,2026-10-12,S02,auckland ,Bakery,Sale,2,15.90
+T100667,2026-09-30,S04,Christchurch,Coffee,Sale,4,26.44
+T101925,2026-11-26,S04,Christchurch,Bakery,Sale,4,18.40
+T101460,2026-11-06,S02,Auckland,Drinks,Sale,1,4.72
+T100016,2026-09-01,S04,christchurch ,Coffee,Sale,4,26.28
+T101813,2026-11-21,S03,wellington,Sandwiches,Sale,1,13.49
+T100539,2026-09-24,S06,Dunedin,Sandwiches,Sale,3,43.14
+T100621,2026-09-28,S02,Auckland,Sandwiches,Sale,1,9.92
+T100927,2026-10-12,S01,Auckland,Sandwiches,Sale,3,43.29
+T100742,2026-10-03,S03,Wellington,Bakery,Sale,4,18.60
+T101029,2026-10-17,S02,Auckland,Bakery,Sale,4,30.08
+T101484,2026-11-07,S03,wellington,Bakery,Sale,1,6.10
+T100058,2026-09-03,S05,Hamilton,Bakery,Sale,1,6.90
+T101281,2026-10-28,S03,wellington,Bakery,Sale,1,5.34
+T101561,2026-11-10,S05,Hamilton,Coffee,Fulfilment,4,20.20
+T100991,2026-10-15,S02,AUCKLAND,Sandwiches,Sale,3,35.88
+T101949,2026-11-27,S04,Christchurch,Drinks,Sale,2,9.36
+T100416,2026-09-19,S05,Hamilton,Bakery,Sale,4,28.12
+T101972,2026-11-28,S05,Hamilton,Bakery,Sale,2,9.48
+T100592,2026-09-27,S01,auckland ,Coffee,Sale,3,20.79
+T101539,2026-11-09,S06,dunedin,Bakery,Sale,2,7.68
+T100628,2026-09-28,S04,Christchurch,Drinks,Sale,2,8.68
+T100832,2026-10-07,S05,Hamilton,Coffee,Sale,3,17.55
+T100420,2026-09-19,S06,dunedin,Bakery,Sale,2,7.18
+T100700,2026-10-01,S05,Hamilton,Sandwiches,Sale,3,33.18
+T100789,2026-10-05,S04,Christchurch,Coffee,Sale,1,4.84
+T101926,2026-11-26,S04,Christchurch,Coffee,Sale,4,24.12
+T100877,2026-10-09,S06,Dunedin,Drinks,Sale,4,19.44
+T100182,2026-09-09,S03,wellington,Sandwiches,Sale,4,58.00
+T101904,2026-11-25,S04,Christchurch,Coffee,Sale,1,6.13
+T100500,2026-09-23,S01,AUCKLAND,Coffee,Sale,1,5.86
+T101672,2026-11-15,S04,Christchurch,Drinks,Sale,1,3.71
+T100812,2026-10-06,S06,Dunedin,Coffee,Sale,1,7.30
+T101641,2026-11-14,S03,Wellington,Drinks,Sale,3,17.01
+T101230,2026-10-26,S01,Auckland,Sandwiches,Sale,1,10.82
+T101397,2026-11-02,S04,Christchurch,Sandwiches,Sale,4,38.92
+T101041,2026-10-17,S05,Hamilton,Sandwiches,Sale,4,48.04
+T101159,2026-10-23,S01,AUCKLAND,Coffee,Sale,3,13.74
+T101179,2026-10-23,S05,Hamilton,Bakery,Sale,3,14.91
+T101897,2026-11-25,S01,Auckland,Bakery,Sale,2,12.24
+T100407,2026-09-19,S03,wellington,Drinks,Sale,1,4.59
+T100901,2026-10-10,S06,Dunedin,Sandwiches,Sale,4,55.48
+T101157,2026-10-22,S06,Dunedin,Bakery,Sale,2,7.44
+T100961,2026-10-13,S04,Christchurch,Coffee,Sale,1,5.10
+T100964,2026-10-13,S05,Hamilton,Drinks,Sale,4,19.08
+T100081,2026-09-04,S05,Hamilton,Drinks,Sale,3,11.82
+T101980,2026-11-29,S02,auckland ,Coffee,Sale,4,20.56
+T101942,2026-11-27,S02,AUCKLAND,Drinks,Sale,4,16.84
+T101030,2026-10-17,S02,Auckland,Drinks,Sale,3,18.09
+T101170,2026-10-23,S03,Wellington,Coffee,Sale,3,19.26
+T100470,2026-09-21,S04,Christchurch,Coffee,Fulfilment,1,5.25
+T100449,2026-09-21,S01,AUCKLAND,Drinks,Sale,2,11.76
+T101292,2026-10-28,S05,Hamilton,Coffee,Sale,3,20.52
+T101453,2026-11-05,S06,Dunedin,Coffee,Sale,3,21.12
+T100813,2026-10-06,S06,dunedin,Bakery,Sale,3,13.98
+T101798,2026-11-20,S05,Hamilton,Bakery,Sale,4,13.28
+T100866,2026-10-09,S03,Wellington,Coffee,Sale,2,14.44
+T101817,2026-11-21,S04,Christchurch,Drinks,Sale,1,3.96
+T100190,2026-09-09,S05,Hamilton,Drinks,Sale,3,15.63
+T100294,2026-09-14,S01,Auckland,Drinks,Fulfilment,1,4.17
+T100757,2026-10-04,S01,auckland ,Coffee,Sale,1,6.12
+T100818,2026-10-07,S01,auckland ,Coffee,Sale,3,22.02
+T101080,2026-10-19,S04,christchurch ,Bakery,Sale,1,7.75
+T101486,2026-11-07,S03,wellington,Coffee,Sale,4,22.32
+T101787,2026-11-20,S02,auckland ,Bakery,Sale,1,3.09
+T100337,2026-09-16,S01,AUCKLAND,Bakery,Sale,4,27.48
+T101634,2026-11-14,S01,Auckland,Sandwiches,Sale,1,9.24
+T101151,2026-10-22,S05,Hamilton,Coffee,Sale,2,12.60
+T101810,2026-11-21,S02,auckland ,Coffee,Sale,4,27.08
+T100298,2026-09-14,S02,Auckland,Drinks,Fulfilment,2,9.34
+T100792,2026-10-05,S06,Dunedin,Coffee,Sale,3,15.36
+T100773,2026-10-04,S05,Hamilton,Sandwiches,Sale,2,28.84
+T100931,2026-10-12,S02,Auckland,Sandwiches,Sale,3,30.84
+T101600,2026-11-12,S02,Auckland,Bakery,Fulfilment,1,6.32
+T101509,2026-11-08,S03,Wellington,Coffee,Fulfilment,1,5.09
+T100222,2026-09-10,S06,dunedin,Bakery,Sale,4,21.68
+T101735,2026-11-18,S02,auckland ,Sandwiches,Sale,4,62.48
+T101044,2026-10-17,S06,Dunedin,Sandwiches,Sale,3,31.65
+T100489,2026-09-22,S03,Wellington,Coffee,Sale,4,18.28
+T101828,2026-11-22,S01,auckland ,Drinks,Sale,2,9.14
+T101102,2026-10-20,S03,wellington,Bakery,Sale,3,26.07
+T101006,2026-10-16,S01,Auckland,Sandwiches,Sale,4,62.96
+T101754,2026-11-18,S05,Hamilton,Coffee,Sale,4,28.56
+T101662,2026-11-15,S02,auckland ,Drinks,Sale,4,25.84
+T100207,2026-09-10,S02,Auckland,Bakery,Sale,4,25.40
+T100787,2026-10-05,S04,Christchurch,Bakery,Sale,4,32.28
+T101178,2026-10-23,S05,Hamilton,Coffee,Sale,1,5.54
+T101713,2026-11-17,S02,Auckland,Sandwiches,Sale,4,37.56
+T100163,2026-09-08,S04,Christchurch,Bakery,Sale,4,15.08
+T101352,2026-10-31,S02,Auckland,Drinks,Sale,3,10.89
+T101227,2026-10-26,S01,Auckland,Drinks,Sale,1,3.85
+T100295,2026-09-14,S02,AUCKLAND,Sandwiches,Sale,1,10.99
+T100793,2026-10-05,S06,Dunedin,Sandwiches,Sale,4,43.48
+T101534,2026-11-09,S04,Christchurch,Sandwiches,Sale,3,44.22
+T101331,2026-10-30,S03,wellington,Bakery,Sale,1,7.83
+T100668,2026-09-30,S04,Christchurch,Coffee,Fulfilment,4,26.44
+T100524,2026-09-24,S01,Auckland,Drinks,Sale,4,20.24
+T100746,2026-10-03,S04,Christchurch,Sandwiches,Sale,4,49.68
+T100019,2026-09-01,S05,Hamilton,Coffee,Sale,2,10.48
+T100269,2026-09-13,S01,Auckland,Coffee,Sale,2,10.38
+T101710,2026-11-17,S02,Auckland,Bakery,Sale,1,3.88
+T100619,2026-09-28,S02,Auckland,Bakery,Sale,4,-
+T101203,2026-10-24,S06,Dunedin,Sandwiches,Sale,2,21.94
+T100185,2026-09-09,S03,wellington,Bakery,Sale,4,18.08
+T101334,2026-10-30,S04,Christchurch,Bakery,Sale,1,3.66
+T100513,2026-09-23,S05,Hamilton,Sandwiches,Sale,1,12.44
+T100114,2026-09-06,S01,AUCKLAND,Bakery,Sale,1,5.54
+T100882,2026-10-10,S01,AUCKLAND,Drinks,Sale,2,9.24
+T101471,2026-11-06,S06,Dunedin,Coffee,Sale,1,4.59
+T101705,2026-11-16,S06,Dunedin,Sandwiches,Sale,4,39.40
+T100402,2026-09-19,S02,Auckland,Bakery,Sale,4,19.08
+T101390,2026-11-02,S03,wellington,Coffee,Sale,1,6.50
+T100324,2026-09-15,S04,Christchurch,Drinks,Sale,3,13.32
+T100596,2026-09-27,S02,auckland ,Coffee,Sale,2,9.04
+T100152,2026-09-08,S01,auckland ,Drinks,Sale,4,22.04
+T100049,2026-09-03,S02,auckland ,Sandwiches,Sale,3,35.16
+T101415,2026-11-03,S04,Christchurch,Coffee,Sale,2,9.14
+T100311,2026-09-14,S06,dunedin,Sandwiches,Sale,2,31.84
+T100718,2026-10-02,S04,Christchurch,Sandwiches,Sale,3,37.29
+T100967,2026-10-13,S06,dunedin,Bakery,Sale,2,8.78
+T100615,2026-09-28,S01,Auckland,Drinks,Fulfilment,1,4.01
+T100937,2026-10-12,S04,Christchurch,Drinks,Sale,1,3.78
+T101526,2026-11-09,S02,AUCKLAND,Bakery,Sale,2,12.38
+T101834,2026-11-22,S03,Wellington,Sandwiches,Sale,4,46.84
+T101699,2026-11-16,S04,Christchurch,Sandwiches,Fulfilment,1,15.37
+T101649,2026-11-14,S04,Christchurch,Coffee,Sale,2,14.68
+T101045,2026-10-17,S06,Dunedin,Bakery,Sale,1,7.22
+T100544,2026-09-25,S01,AUCKLAND,Coffee,Sale,2,9.18
+T101204,2026-10-25,S01,Auckland,Drinks,Sale,2,10.52
+T100612,2026-09-27,S06,Dunedin,Drinks,Sale,2,9.08
+T101007,2026-10-16,S01,Auckland,Bakery,Sale,1,8.00
+T100396,2026-09-18,S06,dunedin,Bakery,Sale,4,17.08
+T100953,2026-10-13,S03,wellington,Coffee,Sale,1,6.50
+T101259,2026-10-27,S03,Wellington,Sandwiches,Sale,4,38.44
+T101948,2026-11-27,S03,wellington,Coffee,Sale,3,16.23
+T101244,2026-10-26,S05,Hamilton,Drinks,Sale,4,22.92
+T100440,2026-09-20,S04,christchurch ,Bakery,Sale,3,10.98
+T100632,2026-09-28,S06,Dunedin,Coffee,Sale,3,18.78
+T101274,2026-10-27,S06,dunedin,Drinks,Sale,2,10.62
+T101392,2026-11-02,S03,Wellington,Coffee,Fulfilment,2,12.30
+T101881,2026-11-24,S03,wellington,Coffee,Sale,4,21.20
+T100506,2026-09-23,S03,Wellington,Coffee,Sale,2,10.06
+T100867,2026-10-09,S03,wellington,Sandwiches,Sale,2,31.44
+T101064,2026-10-18,S06,Dunedin,Coffee,Sale,1,-
+T100530,2026-09-24,S03,wellington,Sandwiches,Sale,2,26.46
+T100661,2026-09-30,S02,auckland ,Coffee,Sale,2,11.80
+T101906,2026-11-25,S04,Christchurch,Coffee,Fulfilment,3,22.17
+T101951,2026-11-27,S04,christchurch ,Sandwiches,Sale,3,37.26
+T101110,2026-10-20,S06,dunedin,Drinks,Sale,4,23.56
+T100499,2026-09-22,S06,Dunedin,Coffee,Sale,3,19.71
+T101452,2026-11-05,S06,Dunedin,Coffee,Sale,1,5.12
+T101750,2026-11-18,S05,Hamilton,Sandwiches,Sale,2,18.54
+T100639,2026-09-29,S02,Auckland,Drinks,Fulfilment,2,9.02
+T101339,2026-10-30,S05,Hamilton,Drinks,Fulfilment,2,11.00
+T100845,2026-10-08,S02,AUCKLAND,Coffee,Sale,2,14.64
+T100496,2026-09-22,S05,Hamilton,Drinks,Sale,4,14.28
+T101873,2026-11-24,S01,AUCKLAND,Coffee,Sale,2,13.18
+T100821,2026-10-07,S02,auckland ,Drinks,Sale,3,18.96
+T101520,2026-11-08,S06,Dunedin,Coffee,Sale,2,10.24
+T100666,2026-09-30,S04,Christchurch,Drinks,Sale,1,6.39
+T100043,2026-09-02,S05,Hamilton,Sandwiches,Sale,2,27.04
+T101741,2026-11-18,S03,Wellington,Sandwiches,Fulfilment,3,41.61
+T101775,2026-11-19,S04,christchurch ,Coffee,Sale,3,21.12
+T101796,2026-11-20,S05,Hamilton,Bakery,Sale,3,18.99
+T101242,2026-10-26,S04,Christchurch,Drinks,Sale,1,4.25
+T101546,2026-11-10,S01,Auckland,Sandwiches,Sale,2,18.24
+T101009,2026-10-16,S02,AUCKLAND,Drinks,Sale,2,8.16
+T100582,2026-09-26,S04,christchurch ,Coffee,Sale,4,25.96
+T100550,2026-09-25,S03,Wellington,Coffee,Sale,4,29.36
+T100853,2026-10-08,S05,Hamilton,Coffee,Sale,1,7.38
+T100753,2026-10-04,S01,Auckland,Bakery,Sale,4,12.16
+T101724,2026-11-17,S05,Hamilton,Sandwiches,Sale,3,33.06
+T100445,2026-09-20,S06,Dunedin,Drinks,Sale,3,13.53
+T100338,2026-09-16,S02,auckland ,Drinks,Sale,3,18.54
+T101758,2026-11-19,S01,Auckland,Sandwiches,Sale,4,49.84
+T100814,2026-10-06,S06,Dunedin,Bakery,Fulfilment,3,13.98
+T100624,2026-09-28,S04,Christchurch,Drinks,Sale,3,18.12
+T100477,2026-09-21,S06,Dunedin,Coffee,Sale,3,15.72
+T100640,2026-09-29,S02,auckland ,Drinks,Sale,2,12.14
+T100304,2026-09-14,S04,Christchurch,Bakery,Sale,1,6.97
+T101413,2026-11-03,S03,Wellington,Sandwiches,Sale,4,60.48
+T100375,2026-09-17,S05,Hamilton,Bakery,Sale,1,8.74
+T100080,2026-09-04,S05,Hamilton,Drinks,Sale,3,13.47
+T100443,2026-09-20,S05,Hamilton,Drinks,Sale,1,4.69
+T100605,2026-09-27,S04,Christchurch,Sandwiches,Sale,3,41.31
+T101695,2026-11-16,S03,Wellington,Bakery,Sale,3,14.67
+T101251,2026-10-27,S01,Auckland,Bakery,Sale,2,16.18
+T100200,2026-09-10,S01,AUCKLAND,Drinks,Sale,1,3.71
+T100285,2026-09-13,S05,Hamilton,Bakery,Sale,2,17.90
+T101870,2026-11-24,S01,AUCKLAND,Sandwiches,Sale,4,53.04
+T101989,2026-11-29,S04,Christchurch,Bakery,Sale,1,6.15
+T100579,2026-09-26,S04,Christchurch,Bakery,Sale,1,3.69
+T101548,2026-11-10,S02,Auckland,Bakery,Sale,3,20.01
+T100581,2026-09-26,S04,Christchurch,Coffee,Sale,3,17.85
+T101715,2026-11-17,S03,Wellington,Drinks,Sale,3,11.88
+T100864,2026-10-09,S03,Wellington,Coffee,Sale,1,5.35
+T101885,2026-11-24,S04,Christchurch,Sandwiches,Sale,4,54.04
+T101877,2026-11-24,S02,Auckland,Coffee,Fulfilment,2,13.50
+T101872,2026-11-24,S01,auckland ,Sandwiches,Sale,2,19.54
+T101043,2026-10-17,S06,Dunedin,Drinks,Sale,1,4.60
+T100673,2026-09-30,S05,Hamilton,Sandwiches,Sale,4,47.00
+T101105,2026-10-20,S04,Christchurch,Bakery,Sale,1,8.68
+T101797,2026-11-20,S05,Hamilton,Bakery,Sale,1,3.60
+T101313,2026-10-29,S04,christchurch ,Sandwiches,Sale,3,47.88
+T101499,2026-11-08,S01,auckland ,Coffee,Sale,1,5.75
+T101067,2026-10-18,S06,Dunedin,Coffee,Sale,1,5.78
+T101193,2026-10-24,S03,wellington,Sandwiches,Sale,3,44.43
+T101236,2026-10-26,S03,Wellington,Drinks,Sale,4,21.24
+T100904,2026-10-11,S01,auckland ,Drinks,Sale,2,7.14
+T100786,2026-10-05,S04,Christchurch,Coffee,Sale,3,19.29
+T101749,2026-11-18,S04,Christchurch,Coffee,Fulfilment,2,10.32
+T101362,2026-10-31,S05,Hamilton,Sandwiches,Sale,1,14.53
+T101575,2026-11-11,S02,Auckland,Drinks,Sale,2,9.04
+T101996,2026-11-29,S06,Dunedin,Drinks,Sale,2,7.22
+T101578,2026-11-11,S03,Wellington,Bakery,Sale,3,-
+T100291,2026-09-14,S01,AUCKLAND,Coffee,Sale,2,12.68
+T100547,2026-09-25,S02,auckland ,Sandwiches,Sale,1,9.30
+T101156,2026-10-22,S06,dunedin,Drinks,Sale,3,17.31
+T101294,2026-10-28,S06,Dunedin,Bakery,Sale,1,5.50
+T101557,2026-11-10,S04,Christchurch,Drinks,Sale,4,23.68
+T100370,2026-09-17,S04,christchurch ,Drinks,Sale,4,19.76
+T100776,2026-10-04,S06,Dunedin,Sandwiches,Sale,4,50.88
+T100201,2026-09-10,S01,Auckland,Bakery,Sale,1,4.72
+T101190,2026-10-24,S02,AUCKLAND,Sandwiches,Sale,2,27.60
+T101330,2026-10-30,S03,Wellington,Drinks,Sale,4,17.40
+T101072,2026-10-19,S02,auckland ,Drinks,Sale,2,7.00
+T100829,2026-10-07,S04,christchurch ,Sandwiches,Sale,2,24.92
+T101766,2026-11-19,S03,Wellington,Drinks,Sale,4,22.32
+T100658,2026-09-30,S01,Auckland,Bakery,Sale,4,22.16
+T101686,2026-11-16,S02,Auckland,Sandwiches,Sale,2,27.92
+T100836,2026-10-07,S05,Hamilton,Bakery,Sale,2,7.26
+T100001,2026-09-01,S01,AUCKLAND,Sandwiches,Sale,1,15.19
+T100721,2026-10-02,S05,Hamilton,Sandwiches,Fulfilment,4,47.24
+T100098,2026-09-05,S03,wellington,Sandwiches,Sale,4,53.24
+T100600,2026-09-27,S03,wellington,Bakery,Sale,4,23.44
+T100981,2026-10-14,S05,Hamilton,Sandwiches,Sale,1,15.33
+T100817,2026-10-07,S01,Auckland,Bakery,Sale,3,15.36
+T100702,2026-10-01,S06,Dunedin,Coffee,Sale,1,7.23
+T100290,2026-09-14,S01,AUCKLAND,Sandwiches,Sale,2,21.58
+T100064,2026-09-04,S01,Auckland,Sandwiches,Sale,2,28.00
+T101312,2026-10-29,S03,Wellington,Drinks,Fulfilment,3,12.03
+T101711,2026-11-17,S02,Auckland,Sandwiches,Sale,1,12.91
+T101661,2026-11-15,S02,Auckland,Bakery,Sale,4,14.96
+T100922,2026-10-11,S06,dunedin,Coffee,Sale,2,11.20
+T100811,2026-10-06,S05,Hamilton,Sandwiches,Sale,1,14.38
+T100494,2026-09-22,S05,Hamilton,Sandwiches,Sale,4,-
+T101552,2026-11-10,S03,Wellington,Sandwiches,Sale,1,13.95
+T100865,2026-10-09,S03,Wellington,Coffee,Sale,2,9.10
+T101718,2026-11-17,S03,Wellington,Drinks,Fulfilment,2,8.32
+T101002,2026-10-15,S06,dunedin,Coffee,Sale,3,15.21
+T100167,2026-09-08,S05,Hamilton,Coffee,Sale,3,18.57
+T101344,2026-10-30,S06,dunedin,Bakery,Sale,4,32.16
+T100516,2026-09-23,S05,Hamilton,Coffee,Sale,4,22.04
+T100999,2026-10-15,S05,Hamilton,Sandwiches,Sale,2,29.20
+T101927,2026-11-26,S04,christchurch ,Bakery,Sale,4,20.56
+T100142,2026-09-07,S03,Wellington,Bakery,Sale,4,13.12
+T100688,2026-10-01,S02,auckland ,Drinks,Sale,2,10.76
+T100455,2026-09-21,S02,AUCKLAND,Coffee,Sale,2,14.20
+T101075,2026-10-19,S02,auckland ,Sandwiches,Sale,3,42.81
+T100502,2026-09-23,S02,Auckland,Sandwiches,Sale,2,25.96
+T100684,2026-10-01,S02,auckland ,Sandwiches,Sale,1,14.70
+T101234,2026-10-26,S02,AUCKLAND,Drinks,Sale,4,15.68
+T101141,2026-10-22,S02,Auckland,Drinks,Sale,4,17.76
+T101736,2026-11-18,S02,Auckland,Drinks,Sale,1,5.00
+T100917,2026-10-11,S05,Hamilton,Sandwiches,Sale,1,13.62
+T101361,2026-10-31,S05,Hamilton,Sandwiches,Sale,2,19.12
+T101481,2026-11-07,S02,AUCKLAND,Drinks,Sale,2,10.10
+T101300,2026-10-29,S01,Auckland,Sandwiches,Sale,1,14.35
+T100401,2026-09-19,S01,Auckland,Bakery,Sale,4,23.20
+T100442,2026-09-20,S05,Hamilton,Drinks,Fulfilment,4,23.88
+T101088,2026-10-19,S05,Hamilton,Sandwiches,Sale,3,33.03
+T100878,2026-10-09,S06,Dunedin,Sandwiches,Sale,4,45.00
+T100806,2026-10-06,S04,Christchurch,Sandwiches,Sale,2,22.12
+T100752,2026-10-03,S06,Dunedin,Drinks,Sale,1,5.55
+T101685,2026-11-16,S01,Auckland,Coffee,Sale,4,21.28
+T101527,2026-11-09,S02,Auckland,Bakery,Sale,3,17.04
+T101033,2026-10-17,S03,wellington,Coffee,Sale,2,10.18
+T100096,2026-09-05,S03,wellington,Drinks,Sale,2,9.20
+T100281,2026-09-13,S04,Christchurch,Coffee,Fulfilment,3,15.78
+T100020,2026-09-01,S06,dunedin,Bakery,Sale,1,4.88
+T101019,2026-10-16,S05,Hamilton,Coffee,Sale,1,6.41
+T101607,2026-11-12,S05,Hamilton,Coffee,Sale,3,20.82
+T101275,2026-10-28,S01,auckland ,Bakery,Sale,1,7.58
+T100677,2026-09-30,S06,Dunedin,Bakery,Sale,3,10.71
+T100465,2026-09-21,S03,wellington,Coffee,Sale,2,9.50
+T101142,2026-10-22,S02,auckland ,Coffee,Sale,2,12.30
+T101429,2026-11-04,S03,wellington,Drinks,Sale,4,25.36
+T100236,2026-09-11,S04,Christchurch,Bakery,Sale,3,20.04
+T101306,2026-10-29,S02,Auckland,Drinks,Fulfilment,2,7.92
+T101192,2026-10-24,S03,wellington,Sandwiches,Sale,1,15.96
+T101060,2026-10-18,S05,Hamilton,Bakery,Sale,2,15.54
+T101440,2026-11-05,S02,Auckland,Coffee,Sale,3,16.53
+T100505,2026-09-23,S02,AUCKLAND,Drinks,Sale,3,16.20
+T101970,2026-11-28,S04,Christchurch,Coffee,Sale,3,14.76
+T100606,2026-09-27,S04,Christchurch,Sandwiches,Sale,3,32.28
+T100623,2026-09-28,S03,wellington,Drinks,Sale,2,12.76
+T100099,2026-09-05,S04,Christchurch,Sandwiches,Sale,3,34.56
+T101669,2026-11-15,S04,Christchurch,Drinks,Sale,2,9.44
+T101956,2026-11-27,S05,Hamilton,Sandwiches,Sale,4,51.56
+T100248,2026-09-12,S02,Auckland,Coffee,Sale,2,9.18
+T100934,2026-10-12,S04,Christchurch,Bakery,Sale,3,17.04
+T100916,2026-10-11,S05,Hamilton,Bakery,Sale,2,11.52
+T101693,2026-11-16,S03,wellington,Coffee,Sale,1,7.36
+T101035,2026-10-17,S04,Christchurch,Sandwiches,Sale,3,29.49
+T101592,2026-11-12,S01,Auckland,Coffee,Sale,1,6.45
+T100645,2026-09-29,S03,Wellington,Bakery,Sale,3,14.28
+T100995,2026-10-15,S04,christchurch ,Coffee,Sale,1,4.83
+T100124,2026-09-06,S05,Hamilton,Sandwiches,Sale,3,27.78
+T100553,2026-09-25,S03,Wellington,Sandwiches,Sale,2,31.08
+T100243,2026-09-11,S06,dunedin,Coffee,Sale,2,13.52
+T101974,2026-11-28,S05,Hamilton,Coffee,Sale,3,13.98
+T100642,2026-09-29,S03,Wellington,Drinks,Sale,2,7.86
+T100119,2026-09-06,S03,Wellington,Drinks,Sale,1,5.14
+T101479,2026-11-07,S02,AUCKLAND,Sandwiches,Sale,4,42.24
+T101598,2026-11-12,S02,AUCKLAND,Drinks,Sale,2,10.42
+T100377,2026-09-17,S06,Dunedin,Sandwiches,Sale,1,14.47
+T101419,2026-11-03,S06,Dunedin,Bakery,Sale,2,6.76
+T101648,2026-11-14,S04,Christchurch,Bakery,Sale,1,4.59
+T100060,2026-09-03,S06,Dunedin,Bakery,Sale,2,17.12
+T100833,2026-10-07,S05,Hamilton,Coffee,Sale,1,5.15
+T100728,2026-10-02,S06,Dunedin,Bakery,Fulfilment,2,6.48
+T100383,2026-09-18,S03,wellington,Bakery,Sale,1,3.11
+T100147,2026-09-07,S05,Hamilton,Drinks,Sale,2,8.02
+T101759,2026-11-19,S01,AUCKLAND,Coffee,Sale,1,5.09
+T100707,2026-10-02,S01,Auckland,Coffee,Sale,1,6.39
+T101076,2026-10-19,S02,auckland ,Coffee,Sale,3,15.21
+T100894,2026-10-10,S04,Christchurch,Drinks,Fulfilment,2,8.32
+T101263,2026-10-27,S04,Christchurch,Sandwiches,Sale,4,37.80
+T100037,2026-09-02,S04,christchurch ,Drinks,Sale,3,14.16
+T100247,2026-09-12,S01,auckland ,Drinks,Sale,1,6.19
+T100169,2026-09-08,S05,Hamilton,Coffee,Sale,4,24.32
+T100123,2026-09-06,S04,Christchurch,Sandwiches,Sale,3,47.31
+T101283,2026-10-28,S03,wellington,Sandwiches,Sale,3,40.38
+T101586,2026-11-11,S05,Hamilton,Drinks,Sale,1,4.87
+T101659,2026-11-15,S01,Auckland,Sandwiches,Sale,4,60.68
+T101805,2026-11-20,-,-,Coffee,Sale,1,0.01
+T101605,2026-11-12,S04,Christchurch,Sandwiches,Sale,2,29.40
+T100183,2026-09-09,S03,Wellington,Coffee,Sale,4,28.52
+T100557,2026-09-25,S04,christchurch ,Bakery,Sale,1,4.62
+T101816,2026-11-21,S04,christchurch ,Bakery,Sale,3,26.97
+T101132,2026-10-21,S05,Hamilton,Sandwiches,Sale,1,13.82
+T101391,2026-11-02,S03,Wellington,Coffee,Sale,2,12.30
+T100421,2026-09-19,S06,Dunedin,Bakery,Fulfilment,2,7.18
+T100129,2026-09-07,S01,auckland ,Bakery,Sale,4,17.72
+T101784,2026-11-20,S01,AUCKLAND,Bakery,Sale,1,7.81
+T101278,2026-10-28,S02,Auckland,Drinks,Sale,3,13.41
+T100418,2026-09-19,S05,Hamilton,Bakery,Sale,2,11.50
+T100447,2026-09-20,S06,Dunedin,Coffee,Sale,3,22.26
+T100460,2026-09-21,S03,Wellington,Drinks,Sale,1,3.88
+T101757,2026-11-18,S06,Dunedin,Sandwiches,Sale,4,45.80
+T100522,2026-09-24,S01,AUCKLAND,Drinks,Sale,3,18.78
+T101124,2026-10-21,S03,Wellington,Drinks,Fulfilment,3,13.23
+T100351,2026-09-16,S05,Hamilton,Sandwiches,Sale,3,42.33
+T101180,2026-10-23,S05,Hamilton,Bakery,Fulfilment,3,14.91
+T101175,2026-10-23,S04,Christchurch,Drinks,Sale,4,21.52
+T100314,2026-09-14,S06,Dunedin,Bakery,Sale,1,5.59
+T100463,2026-09-21,S03,Wellington,Sandwiches,Sale,2,20.64
+T101475,2026-11-07,S01,auckland ,Drinks,Sale,4,25.72
+T100342,2026-09-16,S03,Wellington,Coffee,Sale,4,26.48
+T101818,2026-11-21,S05,Hamilton,Drinks,Sale,4,17.48
+T100217,2026-09-10,S05,Hamilton,Coffee,Sale,3,21.09
+T101477,2026-11-07,S01,AUCKLAND,Sandwiches,Sale,1,9.89
+T101913,2026-11-25,S05,Hamilton,Bakery,Sale,2,9.60
+T101614,2026-11-13,S01,Auckland,Drinks,Sale,4,18.12
+T101454,2026-11-05,S06,dunedin,Bakery,Sale,2,13.06
+T101370,2026-11-01,S01,Auckland,Sandwiches,Sale,1,9.27
+T100595,2026-09-27,S02,auckland ,Coffee,Sale,3,15.84
+T101223,2026-10-25,S06,Dunedin,Bakery,Sale,4,28.68
+T101305,2026-10-29,S02,Auckland,Drinks,Sale,2,7.92
+T101869,2026-11-24,S01,Auckland,Sandwiches,Sale,2,26.16
+T100382,2026-09-18,S02,auckland ,Drinks,Sale,3,17.16
+T101448,2026-11-05,S05,Hamilton,Drinks,Sale,1,5.35
+T101505,2026-11-08,S02,Auckland,Sandwiches,Fulfilment,2,19.84
+T101755,2026-11-18,S05,Hamilton,Drinks,Sale,3,18.54
+T100958,2026-10-13,S04,Christchurch,Sandwiches,Sale,3,47.58
+T100389,2026-09-18,S04,Christchurch,Bakery,Sale,2,8.84
+T102013,2026-11-30,S04,christchurch ,Sandwiches,Sale,3,45.57
+T101928,2026-11-26,S05,Hamilton,Bakery,Sale,1,6.26
+T100655,2026-09-30,S01,auckland ,Bakery,Sale,3,11.07
+T101380,2026-11-01,S06,Dunedin,Bakery,Sale,1,5.57
+T101172,2026-10-23,S04,Christchurch,Sandwiches,Sale,4,43.20
+T100332,2026-09-16,S01,Auckland,Sandwiches,Sale,2,26.66
+T100320,2026-09-15,S03,Wellington,Bakery,Sale,3,22.38
+T100562,2026-09-25,S05,Hamilton,Sandwiches,Sale,4,52.36
+T100905,2026-10-11,S02,Auckland,Drinks,Sale,3,16.08
+T100387,2026-09-18,S04,Christchurch,Bakery,Fulfilment,3,18.39
+T101231,2026-10-26,S01,Auckland,Sandwiches,Fulfilment,1,10.82
+T101421,2026-11-04,S01,Auckland,Coffee,Sale,2,12.74
+T100543,2026-09-24,S06,Dunedin,Sandwiches,Sale,4,44.72
+T101420,2026-11-04,S01,AUCKLAND,Drinks,Sale,2,8.18
+T101702,2026-11-16,S05,Hamilton,Bakery,Sale,2,7.02
+T101081,2026-10-19,S04,christchurch ,Sandwiches,Sale,1,14.39
+T100393,2026-09-18,S05,Hamilton,Sandwiches,Fulfilment,3,37.47
+T100138,2026-09-07,S02,Auckland,Bakery,Sale,3,25.41
+T100367,2026-09-17,S03,Wellington,Bakery,Sale,2,7.68
+T100189,2026-09-09,S04,christchurch ,Drinks,Sale,4,21.32
+T100969,2026-10-13,S06,Dunedin,Bakery,Fulfilment,1,3.79
+T101055,2026-10-18,S04,Christchurch,Sandwiches,Sale,3,36.81
+T100739,2026-10-03,S02,auckland ,Drinks,Sale,2,11.84
+T101863,2026-11-23,S05,Hamilton,Bakery,Sale,1,4.92
+T100493,2026-09-22,S04,Christchurch,Coffee,Fulfilment,1,7.01
+T100408,2026-09-19,S03,Wellington,Sandwiches,Sale,2,25.28
+T101675,2026-11-15,S06,dunedin,Bakery,Sale,1,7.00
+T101517,2026-11-08,S06,Dunedin,Coffee,Sale,1,4.95
+T100501,2026-09-23,S01,auckland ,Bakery,Sale,3,22.23
+T101631,2026-11-13,S05,Hamilton,Drinks,Sale,1,5.03
+T100679,2026-10-01,S01,Auckland,Drinks,Sale,3,10.68
+T100041,2026-09-02,S05,Hamilton,Sandwiches,Sale,1,15.68
+T100186,2026-09-09,S04,christchurch ,Drinks,Sale,3,12.36
+T100984,2026-10-14,S05,Hamilton,Drinks,Sale,2,8.82
+T100452,2026-09-21,S01,Auckland,Bakery,Fulfilment,1,8.48
+T101957,2026-11-27,S05,Hamilton,Bakery,Sale,4,16.52
+T100474,2026-09-21,S05,Hamilton,Bakery,Sale,2,11.70
+T101319,2026-10-29,S05,Hamilton,Coffee,Sale,3,15.33
+T101617,2026-11-13,S02,AUCKLAND,Bakery,Sale,4,28.96
+T100175,2026-09-08,S06,Dunedin,Coffee,Sale,3,19.44
+T101052,2026-10-18,S03,Wellington,Sandwiches,Fulfilment,1,9.45
+T100686,2026-10-01,S02,Auckland,Drinks,Sale,2,11.48
+T100708,2026-10-02,S01,Auckland,Bakery,Sale,1,6.77
+T101211,2026-10-25,S02,Auckland,Drinks,Sale,1,5.35
+T100869,2026-10-09,S04,Christchurch,Coffee,Sale,2,14.32
+T100701,2026-10-01,S06,Dunedin,Drinks,Sale,2,7.52
+T101731,2026-11-18,S01,Auckland,Drinks,Sale,3,13.47
+T101233,2026-10-26,S02,AUCKLAND,Coffee,Sale,3,13.86
+T100774,2026-10-04,S06,dunedin,Bakery,Sale,3,9.84
+T100903,2026-10-11,S01,Auckland,Sandwiches,Sale,2,23.74
+T101606,2026-11-12,S04,Christchurch,Coffee,Sale,1,4.76
+T101229,2026-10-26,S01,Auckland,Coffee,Sale,3,17.91
+T101842,2026-11-22,S06,Dunedin,Bakery,Sale,3,9.81
+T101867,2026-11-23,S06,dunedin,Drinks,Sale,3,15.69
+T100422,2026-09-19,S06,dunedin,Sandwiches,Sale,1,13.67
+T100450,2026-09-21,S01,Auckland,Sandwiches,Sale,4,50.40
+T101127,2026-10-21,S04,christchurch ,Bakery,Sale,4,28.40
+T100075,2026-09-04,S04,christchurch ,Coffee,Sale,2,13.98
+T101620,2026-11-13,S02,Auckland,Drinks,Sale,2,12.22
+T101446,2026-11-05,S04,christchurch ,Coffee,Sale,2,9.26
+T100951,2026-10-13,S02,Auckland,Sandwiches,Sale,4,59.60
+T101150,2026-10-22,S05,Hamilton,Sandwiches,Fulfilment,2,28.20
+T100704,2026-10-01,S06,Dunedin,Drinks,Sale,3,13.77
+T101993,2026-11-29,S05,Hamilton,Bakery,Sale,2,9.80
+T100525,2026-09-24,S02,Auckland,Sandwiches,Sale,3,35.22
+T101266,2026-10-27,S04,Christchurch,Drinks,Sale,4,17.60
+T101512,2026-11-08,S04,Christchurch,Sandwiches,Sale,1,-
+T101134,2026-10-21,S05,Hamilton,Bakery,Sale,2,11.38
+T101171,2026-10-23,S03,Wellington,Coffee,Fulfilment,3,19.26
+T100082,2026-09-04,S05,Hamilton,Coffee,Sale,3,16.14
+T101208,2026-10-25,S01,Auckland,Coffee,Fulfilment,3,14.28
+T101880,2026-11-24,S02,Auckland,Coffee,Fulfilment,4,28.92
+T101099,2026-10-20,S02,Auckland,Sandwiches,Sale,1,12.25
+T100111,2026-09-05,S06,Dunedin,Drinks,Fulfilment,2,12.40
+T101975,2026-11-28,S05,Hamilton,Coffee,Fulfilment,3,13.98
+T101314,2026-10-29,S04,Christchurch,Drinks,Sale,1,6.35
+T100795,2026-10-05,S06,dunedin,Coffee,Sale,3,15.45
+T101719,2026-11-17,S04,Christchurch,Sandwiches,Sale,2,31.32
+T101120,2026-10-21,S02,AUCKLAND,Sandwiches,Sale,2,21.96
+T100195,2026-09-09,S06,Dunedin,Coffee,Sale,1,5.37
+T101320,2026-10-29,S05,Hamilton,Sandwiches,Sale,3,46.20
+T100611,2026-09-27,S05,Hamilton,Coffee,Sale,3,16.92
+T100258,2026-09-12,S04,Christchurch,Coffee,Sale,3,22.38
+T100913,2026-10-11,S05,Hamilton,Bakery,Sale,2,11.24
+T100149,2026-09-07,S05,Hamilton,Sandwiches,Fulfilment,4,43.80
+T101768,2026-11-19,S03,Wellington,Sandwiches,Sale,2,19.86
+T100334,2026-09-16,S01,Auckland,Bakery,Sale,3,14.22
+T101304,2026-10-29,S02,AUCKLAND,Bakery,Sale,3,16.62
+T101677,2026-11-15,S06,Dunedin,Drinks,Sale,3,14.37
+T102010,2026-11-30,S03,Wellington,Bakery,Sale,1,6.48
+T101756,2026-11-18,S06,dunedin,Sandwiches,Sale,3,31.41
+T100872,2026-10-09,S05,Hamilton,Coffee,Sale,2,14.08
+T101425,2026-11-04,S03,Wellington,Bakery,Sale,2,17.88
+T101890,2026-11-24,S06,Dunedin,Bakery,Sale,3,25.65
+T101118,2026-10-21,S02,AUCKLAND,Coffee,Sale,4,29.80
+T101356,2026-10-31,S03,Wellington,Drinks,Sale,1,4.21
+T101597,2026-11-12,S02,auckland ,Sandwiches,Sale,3,37.62
+T100510,2026-09-23,S03,Wellington,Bakery,Sale,3,23.76
+T100893,2026-10-10,S04,Christchurch,Drinks,Sale,2,8.32
+T100537,2026-09-24,S05,Hamilton,Sandwiches,Sale,4,43.48
+T100172,2026-09-08,S06,Dunedin,Coffee,Sale,1,7.45
+T101455,2026-11-05,S06,Dunedin,Bakery,Fulfilment,2,13.06
+T100490,2026-09-22,S04,Christchurch,Coffee,Sale,3,21.15
+T100165,2026-09-08,S04,christchurch ,Bakery,Sale,3,9.66
+T101414,2026-11-03,S04,Christchurch,Sandwiches,Sale,1,11.60
+T100749,2026-10-03,S06,Dunedin,Bakery,Sale,2,12.86
+T101723,2026-11-17,S04,Christchurch,Sandwiches,Sale,3,45.27
+T100309,2026-09-14,S05,Hamilton,Coffee,Fulfilment,2,13.54
+T101303,2026-10-29,S01,AUCKLAND,Coffee,Sale,3,19.23
+T101622,2026-11-13,S03,Wellington,Coffee,Fulfilment,2,12.70
+T100783,2026-10-05,S03,Wellington,Bakery,Sale,2,14.80
+T101985,2026-11-29,S03,Wellington,Sandwiches,Sale,3,33.18
+T101788,2026-11-20,S02,Auckland,Bakery,Sale,3,15.42
+T101369,2026-11-01,S01,Auckland,Sandwiches,Sale,4,62.52
+T101856,2026-11-23,S03,wellington,Sandwiches,Sale,3,47.52
+T100358,2026-09-17,S01,AUCKLAND,Sandwiches,Sale,3,37.29
+T101572,2026-11-11,S01,auckland ,Drinks,Sale,2,8.70
+T101502,2026-11-08,S02,AUCKLAND,Bakery,Sale,4,23.16
+T101470,2026-11-06,S05,Hamilton,Drinks,Sale,1,3.63
+T100230,2026-09-11,S03,Wellington,Bakery,Sale,3,20.19
+T100231,2026-09-11,S03,Wellington,Bakery,Fulfilment,3,20.19
+T101849,2026-11-23,S02,Auckland,Bakery,Fulfilment,2,15.08
+T100288,2026-09-13,S06,dunedin,Bakery,Sale,4,16.92
+T101628,2026-11-13,S04,Christchurch,Coffee,Sale,2,14.54
+T101219,2026-10-25,S05,Hamilton,Bakery,Sale,3,15.84
+T101149,2026-10-22,S05,Hamilton,Sandwiches,Sale,2,28.20
+T101965,2026-11-28,S02,Auckland,Sandwiches,Sale,2,23.90
+T101061,2026-10-18,S05,Hamilton,Sandwiches,Sale,2,18.08
+T100898,2026-10-10,S06,Dunedin,Bakery,Sale,4,31.72
+T102019,2026-11-30,S06,Dunedin,Coffee,Sale,3,15.66
+T100896,2026-10-10,S05,Hamilton,Bakery,Sale,1,6.14
+T101969,2026-11-28,S03,Wellington,Coffee,Sale,1,7.42
+T101378,2026-11-01,S05,Hamilton,Drinks,Sale,1,5.60
+T101864,2026-11-23,S06,dunedin,Bakery,Sale,2,6.56
+T101626,2026-11-13,S04,christchurch ,Drinks,Sale,1,5.56
+T100199,2026-09-09,S06,Dunedin,Bakery,Sale,1,5.49
+T101639,2026-11-14,S02,auckland ,Coffee,Sale,3,16.02
+T101774,2026-11-19,S04,Christchurch,Bakery,Sale,3,21.03
+T101025,2026-10-17,S01,auckland ,Coffee,Sale,1,6.53
+T101353,2026-10-31,S02,AUCKLAND,Coffee,Sale,1,7.46
+T100012,2026-09-01,S03,Wellington,Drinks,Sale,4,19.20
+T101767,2026-11-19,S03,Wellington,Bakery,Sale,4,27.64
+T100009,2026-09-01,S03,Wellington,Coffee,Sale,4,23.64
+T100143,2026-09-07,S03,Wellington,Bakery,Fulfilment,4,13.12
+T102015,2026-11-30,S04,christchurch ,Bakery,Sale,1,8.19
+T101249,2026-10-26,S06,Dunedin,Sandwiches,Fulfilment,4,62.84
+T101551,2026-11-10,S03,wellington,Coffee,Sale,3,14.61
+T101555,2026-11-10,S04,Christchurch,Bakery,Sale,4,29.60
+T101959,2026-11-27,S06,Dunedin,Sandwiches,Sale,3,40.62
+T100952,2026-10-13,S03,wellington,Bakery,Sale,4,20.72
+T101417,2026-11-03,S05,Hamilton,Bakery,Sale,2,13.04
+T101272,2026-10-27,S05,Hamilton,Bakery,Sale,3,21.09
+T100588,2026-09-26,S05,Hamilton,Drinks,Fulfilment,4,21.04
+T100989,2026-10-15,S01,Auckland,Bakery,Sale,4,26.36
+T101874,2026-11-24,S02,Auckland,Drinks,Sale,2,8.04
+T101284,2026-10-28,S04,christchurch ,Sandwiches,Sale,1,10.91
+T100282,2026-09-13,S04,Christchurch,Coffee,Sale,2,10.06
+T100491,2026-09-22,S04,Christchurch,Coffee,Sale,3,19.59
+T100302,2026-09-14,S04,christchurch ,Drinks,Sale,3,11.22
+T101901,2026-11-25,S02,auckland ,Bakery,Sale,3,11.70
+T100336,2026-09-16,S01,Auckland,Bakery,Sale,1,7.74
+T101399,2026-11-02,S05,Hamilton,Coffee,Sale,2,11.40
+T100106,2026-09-05,S05,Hamilton,Sandwiches,Sale,3,29.70
+T100350,2026-09-16,S05,Hamilton,Bakery,Sale,1,8.85
+T101451,2026-11-05,S06,Dunedin,Bakery,Sale,1,4.67
+T100992,2026-10-15,S02,Auckland,Sandwiches,Sale,1,10.44
+T100177,2026-09-09,S01,Auckland,Coffee,Sale,1,5.54
+T101148,2026-10-22,S04,christchurch ,Drinks,Sale,4,22.56
+T100616,2026-09-28,S01,auckland ,Sandwiches,Sale,3,32.43
+T101514,2026-11-08,S05,Hamilton,Coffee,Sale,4,25.76
+T101111,2026-10-20,S06,Dunedin,Sandwiches,Sale,3,37.50
+T101905,2026-11-25,S04,Christchurch,Coffee,Sale,3,22.17
+T102002,2026-11-30,S02,Auckland,Coffee,Sale,1,7.29
+T101013,2026-10-16,S03,wellington,Sandwiches,Sale,1,15.86
+T100232,2026-09-11,S03,wellington,Sandwiches,Sale,3,41.58
+T100025,2026-09-02,S01,Auckland,Coffee,Sale,4,28.64
+T100709,2026-10-02,S02,AUCKLAND,Sandwiches,Sale,4,39.04
+T100770,2026-10-04,S04,Christchurch,Coffee,Sale,4,18.20
+T100297,2026-09-14,S02,AUCKLAND,Drinks,Sale,2,9.34
+T101753,2026-11-18,S05,Hamilton,Coffee,Sale,2,11.42
+T100799,2026-10-06,S02,Auckland,Bakery,Sale,1,7.25
+T100990,2026-10-15,S01,auckland ,Sandwiches,Sale,1,10.31
+T101495,2026-11-07,S06,Dunedin,Sandwiches,Sale,1,11.47
+T101125,2026-10-21,S03,wellington,Coffee,Sale,2,13.10
+T101062,2026-10-18,S05,Hamilton,Drinks,Sale,4,19.48
+T101255,2026-10-27,S02,Auckland,Sandwiches,Sale,2,26.56
+T101101,2026-10-20,S03,Wellington,Drinks,Fulfilment,3,10.86
+T100053,2026-09-03,S04,Christchurch,Sandwiches,Sale,1,11.97
+T100627,2026-09-28,S04,christchurch ,Sandwiches,Sale,3,37.05
+T101658,2026-11-14,S06,Dunedin,Bakery,Sale,3,20.85
+T100390,2026-09-18,S05,Hamilton,Coffee,Sale,4,19.36
+T100527,2026-09-24,S02,AUCKLAND,Drinks,Sale,1,4.21
+T101667,2026-11-15,S03,wellington,Drinks,Sale,1,4.07
+T101853,2026-11-23,S03,Wellington,Bakery,Sale,3,9.60
+T101375,2026-11-01,S03,wellington,Bakery,Sale,4,28.96
+T101140,2026-10-22,S01,AUCKLAND,Drinks,Sale,3,12.72
+T100777,2026-10-04,S06,Dunedin,Drinks,Sale,1,4.58
+T101854,2026-11-23,S03,Wellington,Sandwiches,Sale,3,33.18
+T101350,2026-10-31,S01,AUCKLAND,Sandwiches,Sale,1,11.11
+T100430,2026-09-20,S02,AUCKLAND,Drinks,Sale,4,18.72
+T100071,2026-09-04,S03,wellington,Bakery,Sale,1,8.32
+T101091,2026-10-19,S06,Dunedin,Bakery,Sale,3,9.06
+T100815,2026-10-06,S06,dunedin,Sandwiches,Sale,2,22.46
+T100912,2026-10-11,S04,Christchurch,Bakery,Sale,2,10.44
+T101740,2026-11-18,S03,Wellington,Sandwiches,Sale,3,41.61
+T100944,2026-10-12,S06,Dunedin,Coffee,Sale,4,23.24
+T100322,2026-09-15,S04,christchurch ,Drinks,Sale,3,14.97
+T101299,2026-10-29,S01,AUCKLAND,Drinks,Sale,2,9.52
+T100193,2026-09-09,S05,Hamilton,Sandwiches,Sale,4,-
+T100464,2026-09-21,S03,Wellington,Sandwiches,Fulfilment,2,20.64
+T100296,2026-09-14,S02,auckland ,Drinks,Sale,1,4.51
+T101205,2026-10-25,S01,auckland ,Bakery,Sale,3,24.99
+T101994,2026-11-29,S05,Hamilton,Coffee,Sale,4,22.56
+T100249,2026-09-12,S02,Auckland,Coffee,Fulfilment,2,9.18
+T100705,2026-10-01,S06,Dunedin,Coffee,Sale,1,4.75
+T100997,2026-10-15,S04,Christchurch,Coffee,Fulfilment,4,27.04
+T100874,2026-10-09,S05,Hamilton,Coffee,Sale,1,6.99
+T100307,2026-09-14,S04,christchurch ,Coffee,Sale,1,6.84
+T100797,2026-10-06,S01,auckland ,Sandwiches,Sale,4,58.64
+T100546,2026-09-25,S01,Auckland,Drinks,Sale,1,5.83
+T101137,2026-10-21,S06,Dunedin,Bakery,Sale,4,32.24
+T101602,2026-11-12,S03,Wellington,Drinks,Sale,2,12.30
+T100095,2026-09-05,S03,Wellington,Coffee,Sale,4,19.60
+T100391,2026-09-18,S05,Hamilton,Sandwiches,Sale,2,30.22
+T100044,2026-09-02,S06,Dunedin,Sandwiches,Sale,3,30.39
+T101537,2026-11-09,S05,Hamilton,Coffee,Sale,2,14.70
+T100156,2026-09-08,S02,Auckland,Drinks,Sale,1,3.70
+T101478,2026-11-07,S01,Auckland,Sandwiches,Sale,3,42.72
+T100509,2026-09-23,S03,Wellington,Bakery,Sale,1,7.34
+T101937,2026-11-27,S01,Auckland,Sandwiches,Sale,2,30.02
+T101934,2026-11-26,S06,Dunedin,Sandwiches,Fulfilment,4,36.92
+T100529,2026-09-24,S02,auckland ,Sandwiches,Sale,4,50.80
+T101739,2026-11-18,S02,Auckland,Sandwiches,Sale,3,42.00
+T100617,2026-09-28,S02,AUCKLAND,Coffee,Sale,1,5.80
+T100570,2026-09-26,S01,Auckland,Drinks,Sale,1,6.45
+T101794,2026-11-20,S04,Christchurch,Drinks,Sale,4,19.32
+T101056,2026-10-18,S04,Christchurch,Drinks,Sale,2,9.18
+T101621,2026-11-13,S03,Wellington,Coffee,Sale,2,12.70
+T100428,2026-09-20,S02,Auckland,Coffee,Sale,1,7.34
+T101825,2026-11-22,S01,AUCKLAND,Sandwiches,Sale,1,12.45
+T101782,2026-11-20,S01,auckland ,Coffee,Sale,2,10.84
+T100196,2026-09-09,S06,Dunedin,Coffee,Sale,1,6.88
+T100843,2026-10-08,S01,AUCKLAND,Bakery,Sale,4,20.56
+T101059,2026-10-18,S04,christchurch ,Bakery,Sale,1,7.14
+T100255,2026-09-12,S03,wellington,Bakery,Sale,2,8.44
+T101645,2026-11-14,S04,christchurch ,Sandwiches,Sale,2,20.86
+T101048,2026-10-18,S02,Auckland,Sandwiches,Sale,2,23.16
+T100414,2026-09-19,S04,Christchurch,Coffee,Fulfilment,4,26.84
+T101069,2026-10-19,S01,Auckland,Bakery,Sale,1,8.65
+T101852,2026-11-23,S02,Auckland,Coffee,Sale,3,17.37
+T101364,2026-10-31,S06,Dunedin,Bakery,Fulfilment,1,6.60
+T101732,2026-11-18,S01,Auckland,Drinks,Sale,4,14.52
+T101844,2026-11-23,S01,Auckland,Coffee,Sale,2,12.50
+T101643,2026-11-14,S03,Wellington,Drinks,Fulfilment,4,14.48
+T101325,2026-10-30,S01,Auckland,Drinks,Fulfilment,2,7.94
+T101571,2026-11-11,S01,auckland ,Drinks,Sale,1,4.24
+T100073,2026-09-04,S03,Wellington,Bakery,Sale,2,7.28
+T100056,2026-09-03,S04,Christchurch,Drinks,Sale,3,17.58
+T101819,2026-11-21,S05,Hamilton,Sandwiches,Sale,3,30.84
+T101247,2026-10-26,S06,Dunedin,Drinks,Sale,2,11.74
+T100141,2026-09-07,S03,Wellington,Sandwiches,Fulfilment,4,59.56
+T101271,2026-10-27,S05,Hamilton,Drinks,Sale,2,12.04
+T101616,2026-11-13,S02,AUCKLAND,Drinks,Sale,4,25.72
+T101773,2026-11-19,S04,Christchurch,Drinks,Sale,3,13.50
+T101748,2026-11-18,S04,christchurch ,Coffee,Sale,2,-
+T101908,2026-11-25,S04,christchurch ,Drinks,Sale,1,6.12
+T100487,2026-09-22,S03,wellington,Coffee,Sale,2,13.48
+T100458,2026-09-21,S02,Auckland,Coffee,Sale,1,6.01
+T100932,2026-10-12,S03,Wellington,Sandwiches,Sale,3,31.44
+T100857,2026-10-08,S06,dunedin,Drinks,Sale,2,11.92
+T101467,2026-11-06,S04,Christchurch,Drinks,Sale,1,5.20
+T101439,2026-11-05,S01,AUCKLAND,Drinks,Sale,1,4.31
+T100978,2026-10-14,S03,Wellington,Coffee,Sale,4,21.40
+T100241,2026-09-11,S05,Hamilton,Coffee,Sale,1,7.44
+T101893,2026-11-24,S06,Dunedin,Drinks,Sale,1,3.82
+T100602,2026-09-27,S03,Wellington,Coffee,Sale,4,27.52
+T100206,2026-09-10,S02,Auckland,Sandwiches,Fulfilment,3,28.95
+T100656,2026-09-30,S01,AUCKLAND,Bakery,Sale,4,18.40
+T100573,2026-09-26,S01,Auckland,Bakery,Sale,3,23.43
+T101566,2026-11-10,S06,dunedin,Bakery,Sale,1,6.58
+T100328,2026-09-15,S05,Hamilton,Sandwiches,Sale,4,37.20
+T100572,2026-09-26,S01,AUCKLAND,Coffee,Sale,2,10.08
+T100277,2026-09-13,S03,Wellington,Drinks,Sale,1,5.67
+T101038,2026-10-17,S05,Hamilton,Sandwiches,Sale,1,10.24
+T100761,2026-10-04,S02,AUCKLAND,Drinks,Sale,2,8.74
+T100848,2026-10-08,S03,Wellington,Drinks,Sale,1,6.40
+T100950,2026-10-13,S02,auckland ,Coffee,Sale,3,16.41
+T100209,2026-09-10,S03,wellington,Bakery,Sale,3,17.52
+T101434,2026-11-04,S05,Hamilton,Drinks,Sale,1,6.11
+T101295,2026-10-28,S06,Dunedin,Sandwiches,Sale,4,46.88
+T101789,2026-11-20,S03,wellington,Sandwiches,Sale,1,11.97
+T100369,2026-09-17,S04,Christchurch,Coffee,Sale,3,18.69
+T100756,2026-10-04,S01,auckland ,Drinks,Sale,4,14.44
+T101279,2026-10-28,S02,Auckland,Drinks,Sale,1,4.02
+T100569,2026-09-26,S01,Auckland,Coffee,Sale,3,14.04
+T100394,2026-09-18,S05,Hamilton,Sandwiches,Sale,3,40.05
+T101846,2026-11-23,S01,AUCKLAND,Drinks,Sale,4,22.48
+T101619,2026-11-13,S02,Auckland,Drinks,Sale,2,7.52
+T102009,2026-11-30,S03,Wellington,Coffee,Fulfilment,4,28.44
+T101613,2026-11-12,S06,dunedin,Sandwiches,Sale,2,23.92
+T101293,2026-10-28,S05,Hamilton,Coffee,Sale,1,5.58
+T100884,2026-10-10,S01,Auckland,Bakery,Fulfilment,2,16.46
+T101920,2026-11-26,S02,Auckland,Sandwiches,Sale,3,46.92
+T101365,2026-10-31,S06,Dunedin,Drinks,Sale,4,20.48
+T101173,2026-10-23,S04,christchurch ,Drinks,Sale,1,3.56
+T101577,2026-11-11,S03,Wellington,Bakery,Sale,2,15.02
+T100798,2026-10-06,S01,Auckland,Drinks,Sale,2,7.60
+T101899,2026-11-25,S02,Auckland,Bakery,Sale,2,8.02
+T101536,2026-11-09,S05,Hamilton,Sandwiches,Sale,1,15.94
+T100104,2026-09-05,S05,Hamilton,Bakery,Sale,2,14.74
+T100405,2026-09-19,S02,Auckland,Sandwiches,Sale,1,15.74
+T101865,2026-11-23,S06,Dunedin,Bakery,Sale,4,23.80
+T100766,2026-10-04,S03,wellington,Drinks,Sale,3,11.10
+T101703,2026-11-16,S05,Hamilton,Bakery,Sale,2,15.76
+T100425,2026-09-20,S01,AUCKLAND,Coffee,Sale,4,20.76
+T100312,2026-09-14,S06,Dunedin,Bakery,Sale,3,24.39
+T101730,2026-11-18,S01,auckland ,Bakery,Sale,3,16.05
+T100885,2026-10-10,S01,AUCKLAND,Bakery,Sale,4,12.80
+T101830,2026-11-22,S02,auckland ,Drinks,Sale,4,15.40
+T101336,2026-10-30,S04,christchurch ,Drinks,Sale,3,17.88
+T101706,2026-11-16,S06,Dunedin,Sandwiches,Fulfilment,4,39.40
+T101918,2026-11-26,S01,Auckland,Sandwiches,Sale,4,39.36
+T100641,2026-09-29,S02,Auckland,Drinks,Sale,1,6.09
+T101348,2026-10-31,S01,auckland ,Bakery,Sale,3,13.05
+T101497,2026-11-07,S06,dunedin,Drinks,Sale,4,20.68
+T100909,2026-10-11,S03,Wellington,Bakery,Sale,1,8.65
+T101297,2026-10-28,S06,Dunedin,Drinks,Sale,1,4.74
+T101493,2026-11-07,S06,Dunedin,Coffee,Sale,3,19.56
+T101982,2026-11-29,S02,auckland ,Sandwiches,Sale,2,19.18
+T100340,2026-09-16,S03,Wellington,Sandwiches,Sale,3,37.95
+T100203,2026-09-10,S02,AUCKLAND,Coffee,Sale,1,5.08
+T101206,2026-10-25,S01,AUCKLAND,Coffee,Sale,3,14.43
+T100366,2026-09-17,S03,Wellington,Coffee,Sale,1,7.43
+T100404,2026-09-19,S02,auckland ,Drinks,Sale,2,9.44
+T101714,2026-11-17,S02,Auckland,Drinks,Sale,2,10.56
+T100681,2026-10-01,S01,AUCKLAND,Sandwiches,Sale,3,45.69
+T100689,2026-10-01,S03,Wellington,Coffee,Sale,2,14.66
+T101978,2026-11-29,S01,Auckland,Coffee,Sale,2,12.58
+T100270,2026-09-13,S01,Auckland,Sandwiches,Sale,4,56.44
+T100711,2026-10-02,S03,Wellington,Bakery,Sale,3,14.64
+T101688,2026-11-16,S02,AUCKLAND,Bakery,Sale,3,18.72
+T100987,2026-10-14,S06,dunedin,Drinks,Sale,1,5.89
+T101360,2026-10-31,S04,Christchurch,Coffee,Sale,2,14.06
+T100223,2026-09-11,S01,Auckland,Sandwiches,Sale,1,10.70
+T101357,2026-10-31,S03,Wellington,Bakery,Sale,2,-
+T100809,2026-10-06,S05,Hamilton,Coffee,Sale,4,19.44
+T101995,2026-11-29,S06,dunedin,Drinks,Sale,4,14.52
+T101673,2026-11-15,S05,Hamilton,Coffee,Sale,2,12.40
+T101792,2026-11-20,S03,Wellington,Sandwiches,Sale,2,23.76
+T100214,2026-09-10,S04,Christchurch,Coffee,Sale,1,5.37
+T100585,2026-09-26,S05,Hamilton,Coffee,Sale,3,16.23
+T101700,2026-11-16,S04,Christchurch,Drinks,Sale,1,5.20
+T101962,2026-11-28,S01,auckland ,Sandwiches,Sale,3,39.06
+T101660,2026-11-15,S01,auckland ,Sandwiches,Sale,4,40.84
+T100356,2026-09-17,S01,AUCKLAND,Coffee,Sale,4,22.56
+T100208,2026-09-10,S03,wellington,Coffee,Sale,4,21.00
+T101556,2026-11-10,S04,Christchurch,Bakery,Sale,4,17.12
+T100875,2026-10-09,S05,Hamilton,Sandwiches,Sale,2,28.42
+T101146,2026-10-22,S04,Christchurch,Sandwiches,Sale,1,9.18
+T101769,2026-11-19,S03,Wellington,Sandwiches,Fulfilment,2,19.86
+T100636,2026-09-29,S01,Auckland,Sandwiches,Sale,4,57.32
+T101386,2026-11-02,S02,AUCKLAND,Sandwiches,Sale,4,51.80
+T100574,2026-09-26,S02,AUCKLAND,Drinks,Sale,1,5.25
+T101633,2026-11-13,S06,Dunedin,Coffee,Sale,2,13.04
+T100107,2026-09-05,S05,Hamilton,Sandwiches,Fulfilment,3,29.70
+T101542,2026-11-09,S06,Dunedin,Coffee,Sale,1,7.09
+T101016,2026-10-16,S03,Wellington,Coffee,Sale,3,19.23
+T101734,2026-11-18,S01,AUCKLAND,Sandwiches,Sale,2,22.78
+T101139,2026-10-22,S01,Auckland,Coffee,Sale,3,21.15
+T100591,2026-09-27,S01,AUCKLAND,Coffee,Sale,4,20.72
+T101779,2026-11-19,S06,Dunedin,Bakery,Sale,3,19.68
+T101954,2026-11-27,S05,Hamilton,Drinks,Sale,2,10.42
+T100087,2026-09-04,S06,Dunedin,Drinks,Fulfilment,4,24.20
+T101983,2026-11-29,S02,Auckland,Coffee,Sale,2,11.70
+T100441,2026-09-20,S05,Hamilton,Drinks,Sale,4,23.88
+T100134,2026-09-07,S01,Auckland,Coffee,Sale,3,18.93
+T101565,2026-11-10,S06,dunedin,Coffee,Sale,1,6.89
+T100662,2026-09-30,S03,Wellington,Drinks,Sale,1,6.40
+T101097,2026-10-20,S02,Auckland,Bakery,Sale,3,20.07
+T101545,2026-11-10,S01,auckland ,Bakery,Sale,3,25.44
+T100228,2026-09-11,S02,Auckland,Drinks,Sale,3,17.46
+T100252,2026-09-12,S03,Wellington,Sandwiches,Sale,2,29.40
+T101031,2026-10-17,S03,Wellington,Sandwiches,Sale,3,30.96
+T100714,2026-10-02,S03,Wellington,Drinks,Fulfilment,1,5.05
+T101277,2026-10-28,S01,Auckland,Coffee,Sale,2,13.02
+T101337,2026-10-30,S04,Christchurch,Coffee,Sale,2,11.90
+T100433,2026-09-20,S03,wellington,Sandwiches,Sale,1,13.33
+T100697,2026-10-01,S05,Hamilton,Sandwiches,Sale,2,22.32
+T100939,2026-10-12,S05,Hamilton,Bakery,Sale,3,9.15
+T100461,2026-09-21,S03,Wellington,Drinks,Sale,2,7.22
+T101683,2026-11-16,S01,Auckland,Sandwiches,Sale,2,25.16
+T101698,2026-11-16,S04,Christchurch,Sandwiches,Sale,1,15.37
+T101931,2026-11-26,S06,dunedin,Bakery,Sale,4,28.16
+T101168,2026-10-23,S03,Wellington,Sandwiches,Fulfilment,4,60.52
+T101814,2026-11-21,S03,Wellington,Drinks,Sale,2,10.38
+T100754,2026-10-04,S01,Auckland,Sandwiches,Sale,2,19.24
+T100947,2026-10-13,S01,AUCKLAND,Coffee,Sale,1,6.27
+T101036,2026-10-17,S04,Christchurch,Drinks,Sale,4,22.84
+T101428,2026-11-04,S03,wellington,Drinks,Sale,3,14.70
+T100213,2026-09-10,S04,Christchurch,Drinks,Sale,1,4.94
+T100935,2026-10-12,S04,christchurch ,Drinks,Sale,2,8.50
+T100724,2026-10-02,S06,Dunedin,Coffee,Sale,4,29.88
+T101373,2026-11-01,S03,Wellington,Bakery,Sale,4,33.76
+T101781,2026-11-19,S06,Dunedin,Sandwiches,Sale,2,21.14
+T101562,2026-11-10,S05,Hamilton,Coffee,Sale,4,26.16
+T100650,2026-09-29,S05,Hamilton,Drinks,Sale,1,3.77
+T100758,2026-10-04,S01,Auckland,Coffee,Fulfilment,1,6.12
+T101083,2026-10-19,S04,christchurch ,Sandwiches,Sale,4,40.64
+T101680,2026-11-15,S06,Dunedin,Drinks,Fulfilment,1,3.58
+T101653,2026-11-14,S05,Hamilton,Drinks,Sale,4,14.20
+T100331,2026-09-15,S06,Dunedin,Sandwiches,Sale,3,34.95
+T101554,2026-11-10,S04,Christchurch,Sandwiches,Sale,4,-
+T101709,2026-11-17,S01,auckland ,Sandwiches,Sale,3,41.28
+T101726,2026-11-17,S06,Dunedin,Bakery,Sale,2,14.22
+T101815,2026-11-21,S03,Wellington,Drinks,Sale,1,4.91
+T100985,2026-10-14,S06,dunedin,Coffee,Sale,1,7.19
+T101722,2026-11-17,S04,Christchurch,Drinks,Sale,2,11.54
+T100365,2026-09-17,S02,auckland ,Drinks,Sale,4,20.08
+T100531,2026-09-24,S03,Wellington,Bakery,Sale,2,7.68
+T101074,2026-10-19,S02,Auckland,Sandwiches,Sale,3,46.41
+T100578,2026-09-26,S03,wellington,Sandwiches,Sale,1,12.47
+T100274,2026-09-13,S02,Auckland,Drinks,Sale,3,12.33
+T101248,2026-10-26,S06,Dunedin,Sandwiches,Sale,4,62.84
+T101654,2026-11-14,S06,dunedin,Drinks,Sale,2,8.96
+T101014,2026-10-16,S03,Wellington,Bakery,Sale,3,18.00
+T100400,2026-09-19,S01,Auckland,Coffee,Sale,4,20.32
+T101924,2026-11-26,S03,Wellington,Sandwiches,Sale,4,38.36
+T101580,2026-11-11,S04,christchurch ,Coffee,Sale,1,5.67
+T101042,2026-10-17,S06,dunedin,Coffee,Sale,4,23.00
+T100380,2026-09-18,S01,auckland ,Drinks,Sale,2,9.36
+T100672,2026-09-30,S05,Hamilton,Bakery,Sale,2,11.84
+T100219,2026-09-10,S05,Hamilton,Sandwiches,Sale,3,43.74
+T101821,2026-11-21,S05,Hamilton,Sandwiches,Sale,1,11.13
+T100552,2026-09-25,S03,wellington,Sandwiches,Sale,3,32.19
+T101199,2026-10-24,S05,Hamilton,Drinks,Sale,2,10.10
+T101054,2026-10-18,S03,Wellington,Bakery,Sale,1,3.86
+T100284,2026-09-13,S05,Hamilton,Bakery,Sale,3,23.79
+T100844,2026-10-08,S02,Auckland,Drinks,Sale,3,15.30
+T100263,2026-09-12,S06,Dunedin,Drinks,Sale,2,10.10
+T101808,2026-11-21,S02,AUCKLAND,Drinks,Sale,1,5.85
+T100413,2026-09-19,S04,christchurch ,Coffee,Sale,4,26.84
+T100963,2026-10-13,S05,Hamilton,Drinks,Sale,1,6.34
+T100830,2026-10-07,S04,Christchurch,Coffee,Sale,2,13.36
+T101663,2026-11-15,S02,AUCKLAND,Drinks,Sale,2,8.34
+T101568,2026-11-11,S01,Auckland,Coffee,Sale,3,15.36
+T101716,2026-11-17,S03,wellington,Sandwiches,Sale,2,19.06
+T100972,2026-10-14,S01,Auckland,Sandwiches,Sale,2,25.26
+T100587,2026-09-26,S05,Hamilton,Drinks,Sale,4,21.04
+T100265,2026-09-12,S06,Dunedin,Sandwiches,Sale,2,26.84
+T101826,2026-11-22,S01,Auckland,Drinks,Sale,1,6.45
+T100497,2026-09-22,S06,Dunedin,Coffee,Sale,1,4.84
+T100608,2026-09-27,S05,Hamilton,Coffee,Sale,2,14.62
+T101665,2026-11-15,S03,wellington,Coffee,Sale,3,15.75
+T101084,2026-10-19,S04,Christchurch,Bakery,Sale,4,15.64
+T101465,2026-11-06,S04,Christchurch,Bakery,Sale,2,15.66
+T100691,2026-10-01,S03,wellington,Drinks,Sale,1,4.34
+T100484,2026-09-22,S02,Auckland,Drinks,Sale,1,3.72
+T100059,2026-09-03,S05,Hamilton,Sandwiches,Sale,1,13.61
+T101235,2026-10-26,S02,AUCKLAND,Drinks,Sale,3,16.56
+T101765,2026-11-19,S03,wellington,Drinks,Sale,3,11.52
+T100225,2026-09-11,S02,Auckland,Sandwiches,Sale,2,23.52
+T101563,2026-11-10,S05,Hamilton,Drinks,Sale,4,22.56
+T100379,2026-09-18,S01,Auckland,Sandwiches,Sale,2,23.54
+T101189,2026-10-24,S02,Auckland,Coffee,Sale,2,11.10
+T101916,2026-11-25,S06,dunedin,Bakery,Sale,2,13.98
+T100424,2026-09-20,S01,Auckland,Sandwiches,Sale,3,41.58
+T101387,2026-11-02,S02,Auckland,Sandwiches,Sale,2,29.98
+T101412,2026-11-03,S03,wellington,Coffee,Sale,3,20.73
+T101121,2026-10-21,S03,wellington,Drinks,Sale,2,8.20
+T101268,2026-10-27,S05,Hamilton,Drinks,Sale,1,4.33
+T101282,2026-10-28,S03,Wellington,Drinks,Sale,3,13.74
+T100994,2026-10-15,S03,Wellington,Drinks,Sale,4,19.64
+T101674,2026-11-15,S05,Hamilton,Sandwiches,Sale,2,24.08
+T100362,2026-09-17,S02,Auckland,Bakery,Sale,4,27.20
+T101398,2026-11-02,S05,Hamilton,Drinks,Sale,4,17.96
+T100254,2026-09-12,S03,Wellington,Drinks,Sale,4,14.24
+T101302,2026-10-29,S01,Auckland,Coffee,Sale,2,13.92
+T101114,2026-10-21,S01,Auckland,Sandwiches,Sale,4,47.40
+T101612,2026-11-12,S06,dunedin,Bakery,Sale,3,26.16
+T100150,2026-09-07,S06,Dunedin,Bakery,Sale,2,15.88
+T100299,2026-09-14,S02,AUCKLAND,Drinks,Sale,3,12.78
+T100663,2026-09-30,S03,Wellington,Coffee,Sale,3,21.48
+T101738,2026-11-18,S02,Auckland,Coffee,Fulfilment,1,5.61
+T101126,2026-10-21,S03,Wellington,Drinks,Sale,2,8.10
+T100852,2026-10-08,S04,christchurch ,Sandwiches,Sale,1,15.65
+T100620,2026-09-28,S02,Auckland,Bakery,Sale,1,8.95
+T101405,2026-11-03,S01,AUCKLAND,Sandwiches,Sale,2,29.54
+T100406,2026-09-19,S03,Wellington,Drinks,Sale,4,19.36
+T100558,2026-09-25,S04,Christchurch,Coffee,Sale,1,6.74
+T101601,2026-11-12,S03,Wellington,Sandwiches,Sale,4,53.28
+T101884,2026-11-24,S04,Christchurch,Bakery,Sale,2,14.86
+T100748,2026-10-03,S05,Hamilton,Bakery,Sale,3,16.32
+T100392,2026-09-18,S05,Hamilton,Sandwiches,Sale,3,37.47
+T101630,2026-11-13,S05,Hamilton,Bakery,Sale,4,24.68
+T100626,2026-09-28,S04,Christchurch,Sandwiches,Sale,1,13.66
+T101213,2026-10-25,S03,wellington,Coffee,Sale,2,13.66
+T101744,2026-11-18,S03,Wellington,Drinks,Sale,3,15.84
+T100827,2026-10-07,S04,Christchurch,Sandwiches,Sale,1,13.44
+T100233,2026-09-11,S03,Wellington,Drinks,Sale,3,16.77
+T101243,2026-10-26,S05,Hamilton,Coffee,Sale,1,6.97
+T101689,2026-11-16,S02,auckland ,Coffee,Sale,2,9.90
+T100132,2026-09-07,S01,Auckland,Drinks,Fulfilment,1,5.00
+T101371,2026-11-01,S02,Auckland,Bakery,Sale,3,18.57
+T101381,2026-11-01,S06,Dunedin,Coffee,Sale,3,17.70
+T100945,2026-10-12,S06,Dunedin,Bakery,Sale,1,5.17
+T101026,2026-10-17,S01,Auckland,Drinks,Sale,2,9.70
+T100476,2026-09-21,S06,Dunedin,Bakery,Sale,3,22.44
+T101340,2026-10-30,S05,Hamilton,Drinks,Sale,4,16.08
+T100046,2026-09-02,S06,Dunedin,Sandwiches,Fulfilment,4,63.04
+T100765,2026-10-04,S03,wellington,Sandwiches,Sale,1,13.94
+T100437,2026-09-20,S04,christchurch ,Sandwiches,Sale,1,11.13
+T101728,2026-11-17,S06,dunedin,Drinks,Sale,2,9.04
+T101903,2026-11-25,S03,Wellington,Coffee,Sale,4,18.76
+T101040,2026-10-17,S05,Hamilton,Drinks,Sale,3,12.03
+T100125,2026-09-06,S05,Hamilton,Coffee,Sale,4,27.60
+T101058,2026-10-18,S04,christchurch ,Drinks,Sale,1,3.98
+T100808,2026-10-06,S05,Hamilton,Drinks,Sale,1,3.96
+T101487,2026-11-07,S03,wellington,Sandwiches,Sale,4,55.64
+T100144,2026-09-07,S04,Christchurch,Coffee,Sale,3,19.05
+T101246,2026-10-26,S06,Dunedin,Bakery,Sale,4,32.64
+T100289,2026-09-13,S06,Dunedin,Sandwiches,Sale,1,11.52
+T100240,2026-09-11,S05,Hamilton,Sandwiches,Fulfilment,4,57.16
+T100715,2026-10-02,S04,Christchurch,Coffee,Sale,4,24.64
+T100112,2026-09-06,S01,auckland ,Coffee,Sale,1,5.56
+T100286,2026-09-13,S05,Hamilton,Bakery,Fulfilment,2,17.90
+T101762,2026-11-19,S02,auckland ,Sandwiches,Sale,2,21.36
+T100459,2026-09-21,S02,auckland ,Coffee,Sale,2,9.36
+T100528,2026-09-24,S02,Auckland,Coffee,Sale,1,7.15
+T101436,2026-11-04,S06,Dunedin,Coffee,Sale,3,16.62
+T100785,2026-10-05,S03,wellington,Drinks,Sale,3,19.38
+T100810,2026-10-06,S05,Hamilton,Coffee,Sale,2,12.24
+T100847,2026-10-08,S03,wellington,Drinks,Sale,1,4.83
+T101790,2026-11-20,S03,Wellington,Bakery,Sale,1,8.18
+T101809,2026-11-21,S02,AUCKLAND,Drinks,Sale,3,10.56
+T100514,2026-09-23,S05,Hamilton,Sandwiches,Sale,1,11.52
+T100863,2026-10-09,S02,Auckland,Sandwiches,Fulfilment,1,15.71
+T101078,2026-10-19,S03,Wellington,Drinks,Sale,4,18.92
+T101053,2026-10-18,S03,Wellington,Bakery,Sale,1,5.34
+T100696,2026-10-01,S04,christchurch ,Bakery,Sale,4,17.76
+T101961,2026-11-27,S06,Dunedin,Drinks,Sale,4,17.68
+T101424,2026-11-04,S02,Auckland,Sandwiches,Sale,1,9.99
+T101533,2026-11-09,S04,christchurch ,Drinks,Sale,3,13.29
+T101655,2026-11-14,S06,Dunedin,Drinks,Fulfilment,2,8.96
+T100076,2026-09-04,S04,Christchurch,Sandwiches,Sale,1,9.48
+T100762,2026-10-04,S03,wellington,Sandwiches,Sale,4,54.56
+T101964,2026-11-28,S01,Auckland,Drinks,Sale,1,3.84
+T100038,2026-09-02,S04,Christchurch,Drinks,Fulfilment,3,14.16
+T100253,2026-09-12,S03,wellington,Bakery,Sale,4,22.56
+T100982,2026-10-14,S05,Hamilton,Sandwiches,Sale,3,33.78
+T101240,2026-10-26,S03,Wellington,Drinks,Sale,4,21.20
+T101324,2026-10-30,S01,AUCKLAND,Drinks,Sale,2,7.94
+T100597,2026-09-27,S02,Auckland,Sandwiches,Sale,2,20.24
+T100184,2026-09-09,S03,wellington,Sandwiches,Sale,4,60.00
+T100198,2026-09-09,S06,dunedin,Sandwiches,Sale,4,61.84
+T101632,2026-11-13,S06,Dunedin,Coffee,Sale,1,6.27
+T100660,2026-09-30,S02,Auckland,Sandwiches,Sale,4,50.68
+T101426,2026-11-04,S03,Wellington,Coffee,Sale,4,25.64
+T100317,2026-09-15,S01,Auckland,Bakery,Sale,1,6.19
+T100584,2026-09-26,S05,Hamilton,Coffee,Fulfilment,2,10.52
+T101034,2026-10-17,S03,Wellington,Drinks,Sale,1,4.50
+T101637,2026-11-14,S02,Auckland,Drinks,Sale,4,17.64
+T100321,2026-09-15,S03,Wellington,Bakery,Sale,3,11.70
+T101888,2026-11-24,S05,Hamilton,Drinks,Sale,3,13.14
+T101154,2026-10-22,S05,Hamilton,Coffee,Sale,3,21.78
+T100646,2026-09-29,S04,Christchurch,Sandwiches,Sale,2,20.44
+T102018,2026-11-30,S06,dunedin,Bakery,Sale,1,8.93
+T100113,2026-09-06,S01,Auckland,Coffee,Fulfilment,1,5.56
+T100353,2026-09-16,S06,Dunedin,Drinks,Sale,4,17.56
+T101431,2026-11-04,S04,christchurch ,Coffee,Sale,2,14.60
+T101202,2026-10-24,S06,dunedin,Coffee,Sale,1,7.07
+T100466,2026-09-21,S04,christchurch ,Coffee,Sale,2,14.02
+T100047,2026-09-03,S01,AUCKLAND,Coffee,Sale,3,16.32
+T100561,2026-09-25,S05,Hamilton,Drinks,Sale,3,19.29
+T100755,2026-10-04,S01,Auckland,Bakery,Sale,2,15.00
+T100683,2026-10-01,S01,Auckland,Coffee,Sale,1,6.00
+T101506,2026-11-08,S03,Wellington,Sandwiches,Sale,4,45.48
+T101737,2026-11-18,S02,Auckland,Coffee,Sale,1,5.61
+T100910,2026-10-11,S03,Wellington,Sandwiches,Sale,3,43.98
+T101024,2026-10-16,S06,Dunedin,Bakery,Sale,1,7.34
+T101839,2026-11-22,S05,Hamilton,Sandwiches,Sale,2,30.36
+T101892,2026-11-24,S06,dunedin,Drinks,Sale,3,18.81
+T100034,2026-09-02,S03,Wellington,Drinks,Sale,1,4.65
+T100507,2026-09-23,S03,Wellington,Drinks,Sale,3,18.54
+T101028,2026-10-17,S02,AUCKLAND,Drinks,Sale,2,7.84
+T101746,2026-11-18,S04,Christchurch,Sandwiches,Sale,2,24.34
+T101977,2026-11-28,S06,Dunedin,Coffee,Sale,4,19.60
+T100764,2026-10-04,S03,Wellington,Drinks,Sale,1,5.00
+T100117,2026-09-06,S02,Auckland,Drinks,Sale,4,15.12
+T101358,2026-10-31,S04,christchurch ,Coffee,Sale,2,13.60
+T100835,2026-10-07,S05,Hamilton,Coffee,Sale,1,6.40
+T100692,2026-10-01,S03,wellington,Bakery,Sale,4,35.64
+T101761,2026-11-19,S02,Auckland,Drinks,Sale,3,10.56
+T100976,2026-10-14,S02,Auckland,Sandwiches,Sale,2,28.28
+T100202,2026-09-10,S01,Auckland,Sandwiches,Sale,4,50.68
+T100220,2026-09-10,S06,Dunedin,Drinks,Sale,4,25.20
+T101359,2026-10-31,S04,christchurch ,Coffee,Sale,3,20.46
+T100685,2026-10-01,S02,AUCKLAND,Sandwiches,Sale,3,30.06
+T101887,2026-11-24,S05,Hamilton,Coffee,Sale,4,21.96
+T101161,2026-10-23,S01,Auckland,Bakery,Sale,4,16.16
+T102011,2026-11-30,S03,Wellington,Bakery,Sale,1,6.79
+T102003,2026-11-30,S02,Auckland,Coffee,Fulfilment,1,7.29
+T101532,2026-11-09,S04,Christchurch,Drinks,Sale,4,23.08
+T100051,2026-09-03,S03,Wellington,Sandwiches,Sale,4,44.92
+T100354,2026-09-16,S06,Dunedin,Coffee,Sale,2,12.00
+T101298,2026-10-28,S06,dunedin,Sandwiches,Sale,2,19.46
+T100121,2026-09-06,S04,Christchurch,Sandwiches,Sale,4,63.56
+T100979,2026-10-14,S04,christchurch ,Sandwiches,Sale,1,15.18
+T100239,2026-09-11,S05,Hamilton,Sandwiches,Sale,4,57.16
+T101018,2026-10-16,S04,Christchurch,Drinks,Sale,4,21.24
+T101188,2026-10-24,S02,Auckland,Drinks,Sale,4,23.64
+T100870,2026-10-09,S04,Christchurch,Sandwiches,Sale,2,25.16
+T100804,2026-10-06,S03,wellington,Sandwiches,Sale,3,35.07
+T100545,2026-09-25,S01,Auckland,Coffee,Fulfilment,2,9.18
+T100226,2026-09-11,S02,AUCKLAND,Sandwiches,Sale,2,22.30
+T101804,2026-11-20,S06,Dunedin,Sandwiches,Fulfilment,4,40.48
+T101968,2026-11-28,S03,Wellington,Coffee,Sale,3,17.97
+T101096,2026-10-20,S02,AUCKLAND,Sandwiches,Sale,4,60.44
+T100670,2026-09-30,S05,Hamilton,Coffee,Sale,2,10.72
+T100352,2026-09-16,S06,Dunedin,Drinks,Sale,4,20.36
+T100451,2026-09-21,S01,auckland ,Bakery,Sale,1,8.48
+T101377,2026-11-01,S04,Christchurch,Coffee,Sale,3,21.93
+T100928,2026-10-12,S01,auckland ,Sandwiches,Sale,2,30.68
+T100039,2026-09-02,S04,christchurch ,Bakery,Sale,3,19.11
+T100417,2026-09-19,S05,Hamilton,Drinks,Sale,3,11.40
+T100760,2026-10-04,S02,AUCKLAND,Bakery,Sale,2,14.82
+T101966,2026-11-28,S02,AUCKLAND,Coffee,Sale,2,10.40
+T101037,2026-10-17,S05,Hamilton,Sandwiches,Sale,3,42.57
+T100571,2026-09-26,S01,AUCKLAND,Coffee,Sale,3,20.34
+T101317,2026-10-29,S05,Hamilton,Sandwiches,Sale,3,40.74
+T101712,2026-11-17,S02,auckland ,Drinks,Sale,1,3.52
+T100959,2026-10-13,S04,Christchurch,Sandwiches,Sale,4,43.32
+T100511,2026-09-23,S04,christchurch ,Coffee,Sale,1,6.97
+T100262,2026-09-12,S05,Hamilton,Bakery,Sale,3,11.13
+T101850,2026-11-23,S02,Auckland,Drinks,Sale,1,3.96
+T101535,2026-11-09,S05,Hamilton,Sandwiches,Sale,1,11.91
+T101795,2026-11-20,S05,Hamilton,Bakery,Sale,4,24.56
+T101094,2026-10-20,S01,Auckland,Coffee,Sale,2,10.18
+T100767,2026-10-04,S04,christchurch ,Coffee,Sale,1,5.04
+T101461,2026-11-06,S03,Wellington,Drinks,Sale,4,21.44
+T100035,2026-09-02,S04,Christchurch,Drinks,Sale,3,14.70
+T101482,2026-11-07,S02,auckland ,Bakery,Sale,4,29.20
+T100179,2026-09-09,S01,Auckland,Drinks,Sale,1,4.83
+T101032,2026-10-17,S03,wellington,Sandwiches,Sale,4,-
+T101092,2026-10-19,S06,Dunedin,Bakery,Fulfilment,3,9.06
+T101186,2026-10-24,S01,Auckland,Sandwiches,Fulfilment,2,23.34
+T101610,2026-11-12,S05,Hamilton,Bakery,Sale,3,15.15
+T100828,2026-10-07,S04,Christchurch,Drinks,Sale,3,12.39
+T100599,2026-09-27,S03,wellington,Bakery,Sale,2,13.58
+T100567,2026-09-25,S06,dunedin,Coffee,Sale,2,9.84
+T101012,2026-10-16,S02,Auckland,Drinks,Sale,1,5.61
+T101599,2026-11-12,S02,Auckland,Bakery,Sale,1,6.32
+T101109,2026-10-20,S06,Dunedin,Coffee,Sale,1,6.55
+T101253,2026-10-27,S01,Auckland,Drinks,Sale,4,15.12
+T101664,2026-11-15,S02,Auckland,Sandwiches,Sale,1,11.09
+T100897,2026-10-10,S05,Hamilton,Bakery,Sale,2,16.32
+T101290,2026-10-28,S05,Hamilton,Coffee,Sale,2,9.30
+T101591,2026-11-11,S06,Dunedin,Sandwiches,Sale,1,9.58
+T102008,2026-11-30,S03,Wellington,Coffee,Sale,4,28.44
+T100102,2026-09-05,S04,Christchurch,Bakery,Sale,2,15.50
+T100794,2026-10-05,S06,Dunedin,Coffee,Sale,3,17.10
+T100769,2026-10-04,S04,Christchurch,Drinks,Sale,2,9.58
+T100160,2026-09-08,S03,wellington,Sandwiches,Sale,3,36.36
+T101280,2026-10-28,S03,wellington,Drinks,Sale,2,12.02
+T101494,2026-11-07,S06,dunedin,Sandwiches,Sale,2,21.14
+T101503,2026-11-08,S02,Auckland,Bakery,Sale,3,18.21
+T101998,2026-11-29,S06,dunedin,Drinks,Sale,4,23.88
+T100235,2026-09-11,S04,Christchurch,Coffee,Sale,2,10.48
+T101687,2026-11-16,S02,auckland ,Drinks,Sale,4,24.88
+T100826,2026-10-07,S03,wellington,Coffee,Sale,1,4.93
+T101958,2026-11-27,S05,Hamilton,Bakery,Sale,3,16.83
+T101976,2026-11-28,S06,dunedin,Bakery,Sale,2,10.10
+T100205,2026-09-10,S02,Auckland,Sandwiches,Sale,3,28.95
+T100411,2026-09-19,S04,Christchurch,Drinks,Sale,4,25.64
+T100738,2026-10-03,S02,Auckland,Drinks,Sale,3,11.73
+T100271,2026-09-13,S01,Auckland,Bakery,Sale,4,21.52
+T100890,2026-10-10,S03,Wellington,Coffee,Sale,1,6.09
+T100929,2026-10-12,S02,Auckland,Bakery,Sale,1,7.66
+T101468,2026-11-06,S05,Hamilton,Drinks,Sale,4,15.52
+T101876,2026-11-24,S02,auckland ,Coffee,Sale,2,13.50
+T100535,2026-09-24,S05,Hamilton,Bakery,Sale,3,21.72
+T101868,2026-11-23,S06,Dunedin,Sandwiches,Sale,4,43.56
+T100229,2026-09-11,S02,auckland ,Sandwiches,Sale,1,14.99
+T101195,2026-10-24,S03,wellington,Coffee,Sale,1,4.76
+T100886,2026-10-10,S02,Auckland,Sandwiches,Sale,2,27.74
+T101158,2026-10-23,S01,AUCKLAND,Sandwiches,Sale,2,27.28
+T100648,2026-09-29,S04,Christchurch,Bakery,Sale,3,19.65
+T102014,2026-11-30,S04,christchurch ,Bakery,Sale,3,17.16
+T100824,2026-10-07,S02,Auckland,Drinks,Sale,2,11.02
+T100703,2026-10-01,S06,Dunedin,Bakery,Sale,2,18.00
+T101522,2026-11-09,S01,Auckland,Sandwiches,Sale,3,41.46
+T101587,2026-11-11,S05,Hamilton,Coffee,Sale,4,25.04
+T100315,2026-09-15,S01,auckland ,Coffee,Sale,3,14.34
+T101629,2026-11-13,S04,christchurch ,Bakery,Sale,2,13.30
+T100007,2026-09-01,S02,AUCKLAND,Coffee,Sale,4,24.08
+T100268,2026-09-13,S01,Auckland,Coffee,Sale,3,14.61
+T101128,2026-10-21,S04,Christchurch,Sandwiches,Sale,4,54.92
+T100027,2026-09-02,S02,Auckland,Drinks,Sale,4,20.84
+T101286,2026-10-28,S04,Christchurch,Coffee,Sale,2,14.60
+T100116,2026-09-06,S02,Auckland,Drinks,Sale,4,24.28
+T101642,2026-11-14,S03,wellington,Drinks,Sale,4,14.48
+T101400,2026-11-02,S06,Dunedin,Bakery,Sale,3,14.70
+T100092,2026-09-05,S02,Auckland,Sandwiches,Sale,1,12.97
+T100326,2026-09-15,S05,Hamilton,Sandwiches,Sale,1,9.20
+T100563,2026-09-25,S05,Hamilton,Sandwiches,Sale,1,13.20
+T100187,2026-09-09,S04,christchurch ,Sandwiches,Sale,3,33.54
+T101432,2026-11-04,S04,Christchurch,Bakery,Sale,3,16.59
+T100520,2026-09-24,S01,auckland ,Bakery,Sale,1,4.25
+T101878,2026-11-24,S02,auckland ,Coffee,Sale,4,29.76
+T100763,2026-10-04,S03,Wellington,Coffee,Sale,1,5.57
+T100063,2026-09-04,S01,Auckland,Sandwiches,Sale,4,58.28
+T100050,2026-09-03,S02,auckland ,Coffee,Sale,3,19.77
+T100197,2026-09-09,S06,dunedin,Drinks,Sale,1,3.91
+T100419,2026-09-19,S06,Dunedin,Coffee,Sale,3,15.81
+T101707,2026-11-16,S06,Dunedin,Sandwiches,Sale,3,41.22
+T100825,2026-10-07,S03,wellington,Drinks,Sale,3,11.67
+T100140,2026-09-07,S03,wellington,Sandwiches,Sale,4,59.56
+T100647,2026-09-29,S04,christchurch ,Sandwiches,Sale,4,58.04
+T100680,2026-10-01,S01,Auckland,Drinks,Fulfilment,3,10.68
+T100120,2026-09-06,S04,Christchurch,Sandwiches,Sale,3,35.37
+T101529,2026-11-09,S03,Wellington,Bakery,Sale,1,4.63
+T101811,2026-11-21,S02,Auckland,Sandwiches,Sale,3,29.88
+T100345,2026-09-16,S04,Christchurch,Sandwiches,Sale,2,21.44
+T100719,2026-10-02,S05,Hamilton,Sandwiches,Sale,4,37.64
+T101232,2026-10-26,S01,AUCKLAND,Bakery,Sale,4,32.72
+T101806,2026-11-21,S01,AUCKLAND,Drinks,Sale,4,23.60
+T100949,2026-10-13,S02,Auckland,Sandwiches,Sale,1,12.13
+T100346,2026-09-16,S04,Christchurch,Sandwiches,Sale,2,27.70
+T102004,2026-11-30,S02,Auckland,Sandwiches,Sale,4,53.44
+T100859,2026-10-09,S01,Auckland,Drinks,Sale,4,23.44
+T100598,2026-09-27,S03,Wellington,Sandwiches,Sale,2,29.62
+T100454,2026-09-21,S01,Auckland,Sandwiches,Fulfilment,2,21.98
+T101021,2026-10-16,S06,Dunedin,Drinks,Sale,3,-
+T100879,2026-10-09,S06,dunedin,Coffee,Sale,1,5.76
+T100536,2026-09-24,S05,Hamilton,Drinks,Sale,2,12.54
+T101338,2026-10-30,S05,Hamilton,Drinks,Sale,2,11.00
+T100164,2026-09-08,S04,Christchurch,Sandwiches,Sale,4,55.44
+T100669,2026-09-30,S05,Hamilton,Sandwiches,Sale,3,33.99
+T101103,2026-10-20,S03,Wellington,Bakery,Sale,4,28.48
+T101841,2026-11-22,S06,Dunedin,Bakery,Sale,1,7.42
+T100768,2026-10-04,S04,Christchurch,Drinks,Sale,1,5.96
+T101422,2026-11-04,S01,Auckland,Drinks,Sale,3,10.86
+T100344,2026-09-16,S03,Wellington,Sandwiches,Sale,2,23.80
+T100946,2026-10-13,S01,AUCKLAND,Sandwiches,Sale,3,34.02
+T101458,2026-11-06,S01,AUCKLAND,Drinks,Sale,1,3.84
+T101678,2026-11-15,S06,Dunedin,Coffee,Sale,2,9.92
+T100323,2026-09-15,S04,Christchurch,Drinks,Sale,2,8.78
+T100029,2026-09-02,S02,Auckland,Drinks,Fulfilment,3,14.64
+T100706,2026-10-01,-,-,Coffee,Sale,1,0.01
+T101049,2026-10-18,S02,AUCKLAND,Bakery,Sale,1,7.45
+T101636,2026-11-14,S01,AUCKLAND,Drinks,Sale,2,9.54
+T100398,2026-09-19,S01,AUCKLAND,Coffee,Sale,2,13.64
+T101023,2026-10-16,S06,dunedin,Sandwiches,Sale,1,9.70
+T100920,2026-10-11,S06,dunedin,Sandwiches,Sale,4,58.60
+T101383,2026-11-02,S01,auckland ,Coffee,Sale,3,19.53
+T101100,2026-10-20,S03,Wellington,Drinks,Sale,3,10.86
+T100244,2026-09-11,-,-,Coffee,Sale,1,0.01
+T100889,2026-10-10,S02,Auckland,Bakery,Fulfilment,4,13.24
+T101635,2026-11-14,S01,Auckland,Bakery,Sale,4,27.12
+T100103,2026-09-05,S04,christchurch ,Bakery,Sale,3,15.54
+T100316,2026-09-15,S01,AUCKLAND,Sandwiches,Sale,3,36.27
+T101543,2026-11-10,S01,AUCKLAND,Drinks,Sale,2,-
+T100968,2026-10-13,S06,Dunedin,Bakery,Sale,1,3.79
+T100070,2026-09-04,S03,Wellington,Sandwiches,Sale,2,28.10
+T100778,2026-10-05,S01,auckland ,Sandwiches,Sale,1,10.07
+T101238,2026-10-26,S03,wellington,Sandwiches,Sale,3,40.26
+T100538,2026-09-24,S05,Hamilton,Drinks,Sale,1,4.74
+T100807,2026-10-06,S05,Hamilton,Sandwiches,Sale,3,31.98
+T100483,2026-09-22,S01,auckland ,Sandwiches,Sale,3,27.75
+T100862,2026-10-09,S02,auckland ,Sandwiches,Sale,1,15.71
+T101857,2026-11-23,S04,Christchurch,Bakery,Sale,4,20.00
+T101106,2026-10-20,S04,Christchurch,Sandwiches,Sale,1,13.77
+T100775,2026-10-04,S06,dunedin,Drinks,Sale,1,5.69
+T101225,2026-10-25,S06,dunedin,Sandwiches,Sale,3,34.29
+T101327,2026-10-30,S01,Auckland,Drinks,Sale,1,4.62
+T100250,2026-09-12,S02,Auckland,Sandwiches,Sale,1,13.41
+T101017,2026-10-16,S04,Christchurch,Sandwiches,Sale,3,31.77
+T101349,2026-10-31,S01,AUCKLAND,Drinks,Sale,1,4.50
+T101511,2026-11-08,S03,Wellington,Drinks,Sale,1,6.27
+T100074,2026-09-04,S03,Wellington,Coffee,Sale,4,21.16
+T101859,2026-11-23,S05,Hamilton,Coffee,Sale,4,25.04
+T100698,2026-10-01,S05,Hamilton,Sandwiches,Sale,1,10.24
+T100030,2026-09-02,S03,Wellington,Coffee,Sale,2,12.88
+T100373,2026-09-17,S05,Hamilton,Drinks,Sale,3,12.78
+T100653,2026-09-29,S06,Dunedin,Drinks,Sale,2,12.08
+T100191,2026-09-09,S05,Hamilton,Sandwiches,Sale,3,43.44
+T100988,2026-10-14,S06,dunedin,Sandwiches,Sale,3,45.66
+T101176,2026-10-23,S04,Christchurch,Drinks,Fulfilment,4,21.52
+T101066,2026-10-18,S06,dunedin,Sandwiches,Sale,1,15.31
+T100729,2026-10-03,S01,AUCKLAND,Drinks,Sale,1,4.14
+T101953,2026-11-27,S04,Christchurch,Bakery,Sale,3,9.84
+T101090,2026-10-19,S06,dunedin,Sandwiches,Sale,4,49.60
+T100423,2026-09-20,S01,AUCKLAND,Bakery,Sale,1,5.49
+T100541,2026-09-24,S06,dunedin,Drinks,Sale,2,9.40
+T101581,2026-11-11,S04,Christchurch,Coffee,Sale,2,-
+T100924,2026-10-12,S01,AUCKLAND,Coffee,Sale,2,11.48
+T100204,2026-09-10,S02,Auckland,Coffee,Sale,1,5.60
+T101068,2026-10-19,S01,AUCKLAND,Bakery,Sale,2,7.30
+T101130,2026-10-21,S04,christchurch ,Coffee,Sale,1,5.07
+T100161,2026-09-08,S03,wellington,Sandwiches,Sale,2,19.42
+T101992,2026-11-29,S05,Hamilton,Coffee,Sale,4,25.24
+T100174,2026-09-08,S06,Dunedin,Sandwiches,Fulfilment,1,11.91
+T101692,2026-11-16,S03,Wellington,Drinks,Sale,3,16.05
+T100519,2026-09-23,S06,Dunedin,Bakery,Sale,4,24.04
+T101155,2026-10-22,S06,dunedin,Drinks,Sale,4,19.20
+T100462,2026-09-21,S03,wellington,Bakery,Sale,1,5.41
+T101450,2026-11-05,S05,Hamilton,Drinks,Fulfilment,1,3.84
+T101216,2026-10-25,S04,Christchurch,Bakery,Sale,2,6.92
+T100045,2026-09-02,S06,Dunedin,Sandwiches,Sale,4,63.04
+T100674,2026-09-30,S06,dunedin,Drinks,Sale,4,14.00
+T101459,2026-11-06,S02,AUCKLAND,Bakery,Sale,4,21.00
+T100675,2026-09-30,S06,Dunedin,Sandwiches,Sale,1,10.44
+T101123,2026-10-21,S03,Wellington,Drinks,Sale,3,13.23
+T101318,2026-10-29,S05,Hamilton,Bakery,Sale,3,25.62
+T100948,2026-10-13,S02,auckland ,Bakery,Sale,3,15.39
+T100837,2026-10-07,S06,Dunedin,Drinks,Sale,3,12.93
+T100609,2026-09-27,S05,Hamilton,Bakery,Sale,4,18.16
+T100526,2026-09-24,S02,Auckland,Drinks,Sale,1,6.28
+T100162,2026-09-08,S04,christchurch ,Drinks,Sale,2,12.20
+T101919,2026-11-26,S01,AUCKLAND,Drinks,Sale,2,10.00
+T101307,2026-10-29,S02,Auckland,Drinks,Sale,2,8.78
+T100024,2026-09-01,-,-,Coffee,Sale,1,0.01
+T101907,2026-11-25,S04,Christchurch,Sandwiches,Sale,4,47.04
+T101979,2026-11-29,S01,Auckland,Drinks,Sale,4,-
+T101988,2026-11-29,S04,christchurch ,Coffee,Sale,1,4.89
+T101500,2026-11-08,S01,AUCKLAND,Bakery,Sale,1,5.53
+T101508,2026-11-08,S03,wellington,Coffee,Sale,1,5.09
+T101696,2026-11-16,S04,christchurch ,Coffee,Sale,4,18.52
+T100861,2026-10-09,S02,AUCKLAND,Bakery,Sale,4,23.96
+T101845,2026-11-23,S01,auckland ,Sandwiches,Sale,2,20.84
+T101644,2026-11-14,S03,wellington,Drinks,Sale,1,5.78
+T100065,2026-09-04,S01,Auckland,Sandwiches,Fulfilment,2,28.00
+T100722,2026-10-02,S05,Hamilton,Coffee,Sale,2,10.86
+T100633,2026-09-28,S06,Dunedin,Drinks,Sale,2,12.96
+T101518,2026-11-08,S06,Dunedin,Coffee,Sale,3,13.68
+T101802,2026-11-20,S06,dunedin,Bakery,Sale,1,5.02
+T101611,2026-11-12,S06,Dunedin,Sandwiches,Sale,2,29.74
+T101384,2026-11-02,S02,auckland ,Sandwiches,Sale,2,26.52
+T100267,2026-09-12,S06,dunedin,Sandwiches,Sale,1,11.67
+T101940,2026-11-27,S01,AUCKLAND,Coffee,Sale,4,22.12
+T101423,2026-11-04,S02,Auckland,Coffee,Sale,4,28.16
+T102016,2026-11-30,S05,Hamilton,Sandwiches,Sale,1,15.98
+T101519,2026-11-08,S06,Dunedin,Drinks,Sale,4,15.08
+T100892,2026-10-10,S03,Wellington,Sandwiches,Sale,1,12.48
+T100727,2026-10-02,S06,Dunedin,Bakery,Sale,2,6.48
+T101464,2026-11-06,S04,Christchurch,Bakery,Sale,1,4.42
+T100723,2026-10-02,S05,Hamilton,Bakery,Sale,3,16.59
+T101456,2026-11-06,S01,auckland ,Sandwiches,Sale,2,30.72
+T100555,2026-09-25,S04,christchurch ,Sandwiches,Sale,3,34.05
+T100434,2026-09-20,S03,Wellington,Drinks,Sale,4,17.48
+T101558,2026-11-10,S05,Hamilton,Drinks,Sale,4,21.00
+T100349,2026-09-16,S05,Hamilton,Sandwiches,Sale,1,15.86
+T101823,2026-11-21,S06,dunedin,Coffee,Sale,1,5.08
+T101046,2026-10-18,S01,auckland ,Bakery,Sale,1,8.08
+T101866,2026-11-23,S06,Dunedin,Coffee,Sale,1,5.54
+T101615,2026-11-13,S01,Auckland,Sandwiches,Sale,3,29.43
+T100823,2026-10-07,S02,Auckland,Sandwiches,Fulfilment,3,37.14
+T101909,2026-11-25,S04,christchurch ,Drinks,Sale,1,3.80
+T101345,2026-10-30,S06,dunedin,Sandwiches,Sale,1,12.54
+T101690,2026-11-16,S02,auckland ,Sandwiches,Sale,4,48.56
+T100586,2026-09-26,S05,Hamilton,Bakery,Sale,3,16.59
+T100614,2026-09-28,S01,Auckland,Drinks,Sale,1,4.01
+T101576,2026-11-11,S02,Auckland,Drinks,Fulfilment,2,9.04
+T100725,2026-10-02,S06,Dunedin,Bakery,Sale,3,12.66
+T100495,2026-09-22,S05,Hamilton,Coffee,Sale,4,22.60
+T100565,2026-09-25,S06,dunedin,Sandwiches,Sale,4,45.12
+T100805,2026-10-06,S04,christchurch ,Bakery,Sale,3,14.73
+T100397,2026-09-19,S01,AUCKLAND,Coffee,Sale,3,17.94
+T100062,2026-09-04,S01,AUCKLAND,Drinks,Sale,3,12.18
+T101832,2026-11-22,S03,Wellington,Coffee,Sale,3,21.39
+T100008,2026-09-01,S03,Wellington,Drinks,Sale,1,5.23
+T101403,2026-11-02,S06,Dunedin,Bakery,Fulfilment,2,11.02
+T100171,2026-09-08,S06,Dunedin,Drinks,Sale,4,25.96
+T100841,2026-10-08,S01,Auckland,Coffee,Sale,4,19.64
+T100819,2026-10-07,S01,AUCKLAND,Bakery,Sale,2,7.56
+T101363,2026-10-31,S06,Dunedin,Bakery,Sale,1,6.60
+T100576,2026-09-26,S02,AUCKLAND,Drinks,Sale,4,14.44
+T101945,2026-11-27,S02,AUCKLAND,Coffee,Sale,1,5.31
+T101564,2026-11-10,S06,dunedin,Drinks,Sale,4,-
+T101382,2026-11-02,S01,AUCKLAND,Drinks,Sale,4,22.08
+T100467,2026-09-21,S04,Christchurch,Bakery,Sale,2,12.56
+T100933,2026-10-12,S03,Wellington,Coffee,Sale,3,21.12
+T100083,2026-09-04,S06,Dunedin,Drinks,Sale,3,11.37
+T100136,2026-09-07,S02,Auckland,Coffee,Sale,4,22.80
+T101573,2026-11-11,S01,Auckland,Drinks,Fulfilment,2,8.70
+T101418,2026-11-03,S06,Dunedin,Bakery,Sale,2,17.98
+T101987,2026-11-29,S03,Wellington,Sandwiches,Sale,3,27.18
+T101778,2026-11-19,S05,Hamilton,Sandwiches,Sale,3,43.77
+T100887,2026-10-10,S02,Auckland,Drinks,Sale,2,9.16
+T100699,2026-10-01,S05,Hamilton,Drinks,Sale,4,20.96
+T101372,2026-11-01,S02,auckland ,Coffee,Sale,2,13.88
+T101245,2026-10-26,S05,Hamilton,Sandwiches,Sale,2,31.64
+T101609,2026-11-12,S05,Hamilton,Bakery,Sale,3,11.70
+T101115,2026-10-21,S01,Auckland,Coffee,Sale,2,13.34
+T101409,2026-11-03,S03,Wellington,Bakery,Sale,3,17.31
+T100856,2026-10-08,S05,Hamilton,Bakery,Sale,4,15.52
+T100791,2026-10-05,S05,Hamilton,Bakery,Sale,4,15.00
+T100151,2026-09-07,S06,Dunedin,Sandwiches,Sale,2,24.92
+T102012,2026-11-30,S04,christchurch ,Drinks,Sale,4,19.88
+T100659,2026-09-30,S02,AUCKLAND,Coffee,Sale,1,6.55
+T101725,2026-11-17,S05,Hamilton,Bakery,Sale,4,25.92
+T101260,2026-10-27,S03,Wellington,Coffee,Sale,2,14.84
+T101015,2026-10-16,S03,Wellington,Drinks,Sale,2,7.54
+T101973,2026-11-28,S05,Hamilton,Drinks,Sale,3,13.71
+T100283,2026-09-13,S05,Hamilton,Coffee,Sale,3,22.29
+T100993,2026-10-15,S03,Wellington,Coffee,Sale,2,10.28
+T100157,2026-09-08,S03,Wellington,Sandwiches,Sale,1,12.11
+T100664,2026-09-30,S03,wellington,Drinks,Sale,2,12.44
+T100388,2026-09-18,S04,Christchurch,Bakery,Sale,2,10.80
+T101760,2026-11-19,S01,auckland ,Coffee,Sale,2,9.80
+T101396,2026-11-02,S04,christchurch ,Coffee,Sale,2,9.40
+T100372,2026-09-17,S05,Hamilton,Sandwiches,Sale,2,31.80
+T101166,2026-10-23,S03,Wellington,Coffee,Sale,4,28.08
+T100218,2026-09-10,S05,Hamilton,Drinks,Sale,1,5.38
+T101783,2026-11-20,S01,AUCKLAND,Coffee,Sale,3,18.48
+T100638,2026-09-29,S02,Auckland,Drinks,Sale,2,9.02
+T101169,2026-10-23,S03,Wellington,Sandwiches,Sale,4,53.12
+T101704,2026-11-16,S06,dunedin,Coffee,Sale,3,18.72
+T101943,2026-11-27,S02,AUCKLAND,Sandwiches,Sale,2,19.24
+T101332,2026-10-30,S03,Wellington,Bakery,Sale,2,8.46
+T101051,2026-10-18,S03,wellington,Sandwiches,Sale,1,9.45
+T101929,2026-11-26,S05,Hamilton,Drinks,Sale,4,17.00
+T100329,2026-09-15,S05,Hamilton,Drinks,Sale,1,5.33
+T100938,2026-10-12,S04,Christchurch,Drinks,Sale,1,4.97
+T100652,2026-09-29,S06,dunedin,Sandwiches,Sale,3,34.26
+T101262,2026-10-27,S03,Wellington,Drinks,Sale,3,18.60
+T100521,2026-09-24,S01,auckland ,Coffee,Sale,4,-
+T100772,2026-10-04,S05,Hamilton,Sandwiches,Sale,4,56.40
+T100583,2026-09-26,S05,Hamilton,Coffee,Sale,2,10.52
+T100105,2026-09-05,S05,Hamilton,Coffee,Sale,1,5.34
+T100580,2026-09-26,S04,Christchurch,Bakery,Fulfilment,1,3.69
+T101406,2026-11-03,S02,AUCKLAND,Drinks,Sale,2,8.40
+T100822,2026-10-07,S02,AUCKLAND,Sandwiches,Sale,3,37.14
+T100551,2026-09-25,S03,wellington,Drinks,Sale,4,23.80
+T100482,2026-09-22,S01,AUCKLAND,Coffee,Sale,1,5.73
+T100305,2026-09-14,S04,christchurch ,Bakery,Sale,1,6.48
+T100052,2026-09-03,S03,Wellington,Coffee,Sale,1,4.99
+T101445,2026-11-05,S03,Wellington,Coffee,Sale,2,14.68
+T101650,2026-11-14,S05,Hamilton,Bakery,Sale,4,21.20
+T101167,2026-10-23,S03,Wellington,Sandwiches,Sale,4,60.52
+T100534,2026-09-24,S04,Christchurch,Drinks,Sale,2,7.54
+T101603,2026-11-12,S04,Christchurch,Drinks,Sale,1,5.99
+T100355,2026-09-16,S06,dunedin,Sandwiches,Sale,1,14.66
+T101145,2026-10-22,S03,Wellington,Drinks,Sale,2,7.54
+T101408,2026-11-03,S02,Auckland,Drinks,Sale,4,23.40
+T101374,2026-11-01,S03,Wellington,Drinks,Sale,4,25.04
+T100977,2026-10-14,S03,wellington,Coffee,Sale,4,27.36
+T101433,2026-11-04,S05,Hamilton,Coffee,Sale,3,22.02
+T101108,2026-10-20,S05,Hamilton,Sandwiches,Sale,4,37.60
+T100607,2026-09-27,S04,Christchurch,Coffee,Sale,3,14.40
+T101528,2026-11-09,S03,Wellington,Sandwiches,Sale,2,30.90
+T101862,2026-11-23,S05,Hamilton,Coffee,Sale,4,22.28
+T101666,2026-11-15,S03,wellington,Bakery,Sale,2,16.44
+T101812,2026-11-21,S02,Auckland,Bakery,Sale,3,15.24
+T101001,2026-10-15,S05,Hamilton,Coffee,Sale,2,9.70
+T101549,2026-11-10,S02,auckland ,Coffee,Sale,1,5.71
+T101174,2026-10-23,S04,Christchurch,Drinks,Sale,2,9.68
+T100293,2026-09-14,S01,Auckland,Drinks,Sale,1,4.17
+T101147,2026-10-22,S04,Christchurch,Sandwiches,Fulfilment,1,9.18
+T100480,2026-09-22,S01,auckland ,Drinks,Sale,4,15.44
+T100128,2026-09-06,S06,Dunedin,Coffee,Sale,3,19.95
+T101220,2026-10-25,S05,Hamilton,Bakery,Sale,3,19.50
+T101215,2026-10-25,S04,Christchurch,Drinks,Sale,2,8.26
+T100018,2026-09-01,S05,Hamilton,Bakery,Sale,4,15.52
+T100568,2026-09-25,S06,Dunedin,Coffee,Sale,2,12.68
+T100005,2026-09-01,S02,auckland ,Sandwiches,Sale,3,36.60
+T101656,2026-11-14,S06,Dunedin,Drinks,Sale,3,11.43
+T100900,2026-10-10,S06,Dunedin,Bakery,Fulfilment,2,12.66
+T101463,2026-11-06,S04,Christchurch,Coffee,Sale,1,7.48
+T101162,2026-10-23,S01,Auckland,Bakery,Fulfilment,4,16.16
+T100292,2026-09-14,S01,auckland ,Drinks,Sale,4,18.80
+T100601,2026-09-27,S03,Wellington,Bakery,Sale,2,12.02
+T100023,2026-09-01,S06,Dunedin,Sandwiches,Sale,4,46.92
+T101840,2026-11-22,S05,Hamilton,Sandwiches,Fulfilment,2,30.36
+T100359,2026-09-17,S01,Auckland,Sandwiches,Sale,3,40.47
+T101393,2026-11-02,S04,Christchurch,Drinks,Sale,1,4.51
+T101485,2026-11-07,S03,Wellington,Bakery,Sale,4,20.40
+T100488,2026-09-22,S03,Wellington,Bakery,Sale,3,25.83
+T100970,2026-10-13,S06,Dunedin,Bakery,Sale,2,8.08
+T101915,2026-11-25,S06,dunedin,Sandwiches,Sale,4,45.16
+T100386,2026-09-18,S04,christchurch ,Bakery,Sale,3,18.39
+T101472,2026-11-06,S06,Dunedin,Coffee,Fulfilment,1,4.59
+T100303,2026-09-14,S04,Christchurch,Drinks,Fulfilment,3,11.22
+T101410,2026-11-03,S03,Wellington,Drinks,Sale,2,10.34
+T100357,2026-09-17,S01,AUCKLAND,Drinks,Sale,1,4.97
+T100004,2026-09-01,S02,Auckland,Sandwiches,Sale,4,64.00
+T100962,2026-10-13,S05,Hamilton,Bakery,Sale,1,5.91
+T100625,2026-09-28,S04,Christchurch,Coffee,Sale,2,14.28
+T100399,2026-09-19,S01,AUCKLAND,Bakery,Sale,2,15.56
+T100378,2026-09-17,S06,Dunedin,Bakery,Sale,4,13.80
+T101443,2026-11-05,S02,AUCKLAND,Drinks,Sale,3,13.77
+T100318,2026-09-15,S02,AUCKLAND,Bakery,Sale,4,28.92
+T100914,2026-10-11,S05,Hamilton,Coffee,Sale,2,10.10
+T100743,2026-10-03,S03,Wellington,Drinks,Sale,4,22.16
+T100146,2026-09-07,S04,Christchurch,Drinks,Sale,4,15.04
+T100779,2026-10-05,S01,auckland ,Sandwiches,Sale,1,-
+T100395,2026-09-18,S06,Dunedin,Drinks,Sale,1,5.78
+T101684,2026-11-16,S01,Auckland,Coffee,Sale,3,13.98
+T100173,2026-09-08,S06,Dunedin,Sandwiches,Sale,1,11.91
+T101936,2026-11-26,S06,Dunedin,Drinks,Sale,3,12.69
+T101098,2026-10-20,S02,Auckland,Coffee,Sale,3,15.57
+T101004,2026-10-16,S01,Auckland,Drinks,Sale,1,5.92
+T100257,2026-09-12,S04,christchurch ,Coffee,Sale,4,19.48
+T100838,2026-10-07,S06,Dunedin,Coffee,Sale,4,25.76
+T100559,2026-09-25,S04,christchurch ,Sandwiches,Sale,4,63.12
+T101991,2026-11-29,S05,Hamilton,Sandwiches,Sale,4,39.44
+T100287,2026-09-13,S06,dunedin,Sandwiches,Sale,2,28.24
+T101207,2026-10-25,S01,AUCKLAND,Coffee,Sale,3,14.28
+T101895,2026-11-25,S01,Auckland,Bakery,Sale,4,28.72
+T101354,2026-10-31,S02,auckland ,Coffee,Sale,2,10.76
+T100432,2026-09-20,S03,Wellington,Drinks,Sale,2,7.42
+T101544,2026-11-10,S01,AUCKLAND,Bakery,Sale,1,7.24
+T100676,2026-09-30,S06,dunedin,Sandwiches,Sale,1,13.42
+T100363,2026-09-17,S02,Auckland,Coffee,Sale,1,5.83
+T100237,2026-09-11,S04,Christchurch,Bakery,Sale,3,22.98
+T102006,2026-11-30,S02,Auckland,Sandwiches,Sale,3,45.42
+T100849,2026-10-08,S04,Christchurch,Coffee,Sale,2,11.04
+T101651,2026-11-14,S05,Hamilton,Bakery,Sale,2,14.50
+T100097,2026-09-05,S03,Wellington,Bakery,Sale,1,7.89
+T101861,2026-11-23,S05,Hamilton,Sandwiches,Sale,2,29.98
+T100651,2026-09-29,S06,Dunedin,Bakery,Sale,3,15.96
+T101593,2026-11-12,S01,Auckland,Bakery,Sale,3,13.50
+T101122,2026-10-21,S03,Wellington,Coffee,Sale,4,21.40
+T101177,2026-10-23,S04,christchurch ,Bakery,Sale,4,14.76

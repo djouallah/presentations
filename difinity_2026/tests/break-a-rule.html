@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Break a rule</title>
+<!-- Source of break-a-rule.png (1920x1080). The dbt lines are the real output of the run, 2026-12-01. -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; color: #1f2937; font-family: "Segoe UI", sans-serif; }
+  h1 { font-size: 56px; font-weight: 700; margin: 64px 90px 0; }
+  .wrap { display: flex; gap: 60px; margin: 44px 90px 0; }
+  .left { width: 690px; }
+  .right { flex: 1; }
+  .label { font-size: 22px; font-weight: 700; letter-spacing: 2px; color: #6b7280; text-transform: uppercase; margin-bottom: 16px; }
+  .story { font-size: 30px; line-height: 1.45; }
+  .story b { color: #111827; }
+  .rows { margin-top: 30px; border-radius: 14px; overflow: hidden; border: 2px solid #e5e7eb; font-family: Consolas, monospace; font-size: 22px; }
+  .rows div { display: grid; grid-template-columns: 150px 1fr 150px 120px; padding: 12px 18px; }
+  .rows .h { background: #f3f4f6; color: #6b7280; font-weight: 700; }
+  .rows .sale { background: #ecfdf5; }
+  .rows .ful { background: #fef2f2; color: #b91c1c; }
+  .rule { margin-top: 30px; font-size: 32px; font-weight: 700; padding: 22px 26px; border-left: 8px solid #16a34a; background: #f0fdf4; border-radius: 6px; }
+  .term { background: #0f172a; color: #cbd5e1; border-radius: 16px; padding: 30px 34px; font-family: Consolas, monospace; font-size: 25px; line-height: 1.75; }
+  .term .pass { color: #4ade80; font-weight: 700; }
+  .term .fail { color: #f87171; font-weight: 700; }
+  .term .skip { color: #fbbf24; font-weight: 700; }
+  .term .dim { color: #64748b; }
+  .term .hl { background: rgba(248,113,113,.14); border-radius: 6px; margin: 0 -12px; padding: 0 12px; }
+  .bottom { margin: 40px 90px 0; font-size: 34px; font-weight: 600; }
+  .bottom span { color: #16a34a; }
+</style>
+</head>
+<body>
+<h1>Break one business rule, and see what catches it</h1>
+<div class="wrap">
+  <div class="left">
+    <div class="label">The rule</div>
+    <div class="story">You order a coffee on the app and pick it up in store: <b>click and collect</b>.
+      The till logs it as a <b>Sale</b>. The warehouse that prepared it logs it again as a <b>Fulfilment</b>.</div>
+    <div class="rows">
+      <div class="h"><span>id</span><span>Wellington, 23 Oct</span><span>type</span><span>amount</span></div>
+      <div class="sale"><span>T101170</span><span>3 coffees</span><span>Sale</span><span>19.26</span></div>
+      <div class="ful"><span>T101171</span><span>3 coffees</span><span>Fulfilment</span><span>19.26</span></div>
+    </div>
+    <div class="rule">Same coffee, same money: count only the Sale rows.</div>
+  </div>
+  <div class="right">
+    <div class="label">Remove that rule from the SQL, run dbt build</div>
+    <div class="term">
+      <div><span class="pass">PASS</span> unique transaction_id <span class="dim">(different ids: no duplicate)</span></div>
+      <div><span class="pass">PASS</span> not_null transaction_id</div>
+      <div><span class="pass">PASS</span> not_null store_id</div>
+      <div><span class="pass">PASS</span> amount_never_negative</div>
+      <div><span class="pass">PASS</span> city is one of the six store cities</div>
+      <div class="hl"><span class="fail">FAIL</span> type must be Sale <span class="dim">(Fulfilment rows found)</span></div>
+      <div><span class="skip">SKIP</span> mart.sales_by_city <span class="dim">(not built)</span></div>
+      <div class="dim">Done. PASS=5 ERROR=1 SKIP=6</div>
+    </div>
+  </div>
+</div>
+<div class="bottom">The obvious test passed. The business-rule test caught it. <span>The wrong numbers never reached Power BI.</span></div>
+</body>
+</html>

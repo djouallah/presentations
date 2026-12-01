@@ -1,8 +1,8 @@
 # fab deploy --config deploy.yml --target_env demo -f
 core:
-  workspace: power
+  workspace: workshop
   repository_directory: fabric
-  item_types_in_scope: [Notebook, DataPipeline]
+  item_types_in_scope: [Lakehouse, Notebook, DataPipeline]
 unpublish:
   skip:
     demo: true   # never delete what's already in the workspace
