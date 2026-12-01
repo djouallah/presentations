@@ -126,29 +126,34 @@
   });
 
   // ---- compute chips + beams ----
+  // items: [label, color, readOnly]. Read-only engines get one beam, OneLake -> engine, and a "read only" tag.
   function computeSet(host, items, delayBase) {
-    const xs = [210, 520, 830, 1140];
-    items.forEach(([label, color], i) => {
-      const x = xs[i], cx = x + 125;
+    const n = items.length, w = n > 4 ? 226 : 250, gap = (1280 - 40 - n * w) / (n - 1);
+    const xs = items.map((_, i) => 180 + i * (w + gap));
+    items.forEach(([label, color, ro], i) => {
+      const x = xs[i];
       const g = el("g", { class: "el drop", "data-s": host.dataset.s, style: `--d:${delayBase + i * 0.18}s` }, host);
-      el("rect", { x, y: 300, width: 250, height: 96, rx: 22, fill: "#121A36", stroke: color, "stroke-width": 3 }, g);
-      el("circle", { cx: x + 40, cy: 348, r: 11, fill: color }, g);
-      const t = el("text", { x: x + 152, y: 360, class: "chip-t" }, g); t.textContent = label;
+      el("rect", { x, y: 300, width: w, height: 96, rx: 22, fill: "#121A36", stroke: color, "stroke-width": 3, "stroke-dasharray": ro ? "10 7" : "none" }, g);
+      el("circle", { cx: x + 34, cy: 348, r: 10, fill: color }, g);
+      const t = el("text", { x: x + w / 2 + 20, y: 358, class: "chip-t", style: label.length > 9 ? "font-size:22px" : "" }, g); t.textContent = label;
+      if (ro) { const r = el("text", { x: x + w / 2, y: 282, "font-size": 22, "font-weight": 600, fill: color, "text-anchor": "middle" }, g); r.textContent = "read only"; }
     });
     // beams show later (step 3 for set A, step 4 for set B)
     const bs = el("g", { class: "el", "data-s": host.dataset.s === "2-3" ? "3-3" : "4-9", style: `--d:${delayBase + 0.9}s` }, host);
-    items.forEach(([label, color], i) => {
-      const cx = xs[i] + 125 - 12, cx2 = xs[i] + 125 + 12;
-      el("path", { d: `M${cx} 396 V570`, stroke: color, "stroke-width": 4, fill: "none", class: "flow" }, bs);
+    items.forEach(([label, color, ro], i) => {
+      const mid = xs[i] + w / 2, cx = mid - 12, cx2 = ro ? mid : mid + 12;
+      if (!ro) {
+        el("path", { d: `M${cx} 396 V570`, stroke: color, "stroke-width": 4, fill: "none", class: "flow" }, bs);
+        const d1 = el("circle", { r: 7, fill: color }, bs);
+        el("animateMotion", { dur: "1.6s", begin: `${-i * 0.35}s`, repeatCount: "indefinite", path: `M${cx} 396 V570` }, d1);
+      }
       el("path", { d: `M${cx2} 570 V396`, stroke: color, "stroke-width": 4, "stroke-opacity": ".7", fill: "none", class: "flow" }, bs);
-      const d1 = el("circle", { r: 7, fill: color }, bs);
-      el("animateMotion", { dur: "1.6s", begin: `${-i * 0.35}s`, repeatCount: "indefinite", path: `M${cx} 396 V570` }, d1);
       const d2 = el("circle", { r: 7, fill: color, "fill-opacity": ".8" }, bs);
       el("animateMotion", { dur: "1.6s", begin: `${-0.8 - i * 0.35}s`, repeatCount: "indefinite", path: `M${cx2} 570 V396` }, d2);
     });
   }
-  computeSet(document.getElementById("setA"), [["Spark", "#FF8A3D"], ["DuckDB", "#2DD4BF"], ["Polars", "#9B7CFF"], ["Power BI", "#F2C811"]], 0.1);
-  computeSet(document.getElementById("setB"), [["Sail", "#FF5CAA"], ["Daft", "#4F8CFF"], ["Python", "#3EC6FF"], ["chDB", "#34D399"]], 0.1);
+  computeSet(document.getElementById("setA"), [["Spark", "#FF8A3D"], ["DuckDB", "#2DD4BF"], ["Polars", "#9B7CFF"], ["SQL endpoint", "#4F8CFF", true], ["Power BI", "#F2C811", true]], 0.1);
+  computeSet(document.getElementById("setB"), [["Sail", "#FF5CAA"], ["chDB", "#34D399"], ["Trino", "#3EC6FF"], ["StarRocks", "#FFB347"]], 0.1);
 
   // ---- captions: one per step ----
   const caps = ["", "OneLake: one copy of your data, as open files.", "Compute is what runs on top of it.",
