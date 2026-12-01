@@ -7,3 +7,26 @@ stores:
       # the demo lakehouse; no credentials here: duckrun gets the token itself
       # (Fabric notebook, then az login on a laptop, then GitHub OIDC)
       root_path: "abfss://power@onelake.dfs.fabric.microsoft.com/demo.Lakehouse/Tables"
+
+    # the same project on Polars: one more target, same models, same tests
+    polars:
+      type: polars
+      catalog: onelake
+      schema: polars
+      catalogs:
+        - name: onelake            # where the models land: Delta tables in the demo lakehouse
+          type: fabric
+          schema: polars
+          workspace: power
+          lakehouse: demo
+          default_table_format: delta
+        - name: landing            # where the CSV is read: the demo lakehouse's Files
+          type: azure
+          schema: stores
+          account_name: onelake
+          container: power
+          prefix: demo.Lakehouse/Files
+          credentials:
+            storage_options:
+              use_fabric_endpoint: "true"
+              bearer_token: "{{ env_var('ONELAKE_TOKEN') }}"

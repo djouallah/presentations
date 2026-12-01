@@ -2,8 +2,16 @@ version: 2
 
 sources:
   - name: tills
+    # Polars reads it through its `landing` catalog (demo.Lakehouse/Files); duckrun by its full path
+    database: "{{ 'landing' if target.type == 'polars' else target.database }}"
+    schema: stores
     tables:
       - name: sales
+        external:
+          location: stores/sales.csv
+        config:
+          file_format: csv
+          read_options: {infer_schema: false}   # Polars: read raw text, the model does the typing
         meta:
           plugin: duckrun
           location: "abfss://power@onelake.dfs.fabric.microsoft.com/demo.Lakehouse/Files/stores/sales.csv"

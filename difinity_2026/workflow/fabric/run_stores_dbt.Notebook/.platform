@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "run_stores_dbt"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "81e62d72-8a89-4663-b32b-9f9645dc2dcd"
+  }
+}

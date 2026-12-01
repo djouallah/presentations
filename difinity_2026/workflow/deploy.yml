@@ -1,0 +1,8 @@
+# fab deploy --config deploy.yml --target_env demo -f
+core:
+  workspace: power
+  repository_directory: fabric
+  item_types_in_scope: [Notebook]
+unpublish:
+  skip:
+    demo: true   # never delete what's already in the workspace
