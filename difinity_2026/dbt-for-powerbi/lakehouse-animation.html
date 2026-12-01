@@ -73,31 +73,28 @@
 
   <!-- ===== compute set A ===== -->
   <g id="setA" data-s="2-9"></g>
-  <!-- ===== and many more engines ===== -->
-  <g id="more"></g>
-
-  <!-- ===== laptop, outside the cloud ===== -->
-  <g class="el slide-l" data-s="5-9" style="--d:.15s">
-    <rect x="1620" y="560" width="230" height="150" rx="12" fill="#10182F" stroke="#E81CC9" stroke-width="3"/>
-    <rect x="1634" y="574" width="202" height="122" rx="6" fill="#0A0F1F"/>
-    <text x="1735" y="646" font-size="34" font-weight="700" text-anchor="middle" fill="#E81CC9" font-family="Consolas,monospace">&gt;_ </text>
-    <path d="M1590 724 H1880 L1862 748 H1608 Z" fill="#1A2342" stroke="#E81CC9" stroke-width="2.5" stroke-linejoin="round"/>
-    <text x="1735" y="800" font-size="28" font-weight="600" text-anchor="middle" fill="#F2F4FA">Your laptop</text>
-    <text x="1735" y="836" font-size="20" text-anchor="middle" fill="#8A94B2">outside Azure</text>
+  <!-- ===== laptop, outside the cloud, running the same single-node engines ===== -->
+  <g class="el slide-l" data-s="4-9" style="--d:.15s">
+    <rect x="1556" y="520" width="328" height="208" rx="14" fill="#10182F" stroke="#E81CC9" stroke-width="3"/>
+    <rect x="1570" y="534" width="300" height="180" rx="8" fill="#0A0F1F"/>
+    <path d="M1526 742 H1914 L1892 768 H1548 Z" fill="#1A2342" stroke="#E81CC9" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="1720" y="818" font-size="28" font-weight="600" text-anchor="middle" fill="#F2F4FA">Your laptop</text>
+    <text x="1720" y="852" font-size="20" text-anchor="middle" fill="#8A94B2">outside Azure</text>
   </g>
+  <g id="laptopEngines"></g>
   <!-- the token -->
-  <g class="el drop" data-s="5-9" style="--d:.9s">
-    <rect x="1650" y="440" width="170" height="64" rx="32" fill="#E81CC9"/>
-    <circle cx="1688" cy="472" r="13" fill="none" stroke="#fff" stroke-width="5"/>
-    <path d="M1701 472 H1736 M1724 472 V485" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
-    <text x="1782" y="481" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">token</text>
+  <g class="el drop" data-s="4-9" style="--d:1.3s">
+    <rect x="1635" y="420" width="170" height="64" rx="32" fill="#E81CC9"/>
+    <circle cx="1673" cy="452" r="13" fill="none" stroke="#fff" stroke-width="5"/>
+    <path d="M1686 452 H1721 M1709 452 V465" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <text x="1767" y="461" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">token</text>
   </g>
   <!-- beam laptop <-> OneLake, crossing the boundary -->
-  <g class="el" data-s="5-9" style="--d:1.5s">
-    <path id="pl" d="M1620 650 H1440" stroke="#E81CC9" stroke-width="5" fill="none" class="flow"/>
-    <path d="M1620 676 H1440" stroke="#FF7AE6" stroke-width="4" fill="none" class="flow rev"/>
-    <circle r="8" fill="#FF7AE6"><animateMotion dur="1.8s" repeatCount="indefinite" path="M1620 650 H1440"/></circle>
-    <circle r="8" fill="#FF7AE6"><animateMotion dur="1.8s" begin="-.9s" repeatCount="indefinite" path="M1440 676 H1620"/></circle>
+  <g class="el" data-s="4-9" style="--d:1.8s">
+    <path d="M1556 640 H1440" stroke="#E81CC9" stroke-width="5" fill="none" class="flow"/>
+    <path d="M1556 666 H1440" stroke="#FF7AE6" stroke-width="4" fill="none" class="flow rev"/>
+    <circle r="8" fill="#FF7AE6"><animateMotion dur="1.6s" repeatCount="indefinite" path="M1556 640 H1440"/></circle>
+    <circle r="8" fill="#FF7AE6"><animateMotion dur="1.6s" begin="-.8s" repeatCount="indefinite" path="M1440 666 H1556"/></circle>
   </g>
 
   <!-- ===== captions ===== -->
@@ -160,31 +157,32 @@
     });
   }
   computeSet(document.getElementById("setA"), [["Spark", "#FF8A3D"], ["DuckDB", "#2DD4BF"], ["Polars", "#9B7CFF"], ["Sail", "#FF5CAA"], ["SQL endpoint", "#4F8CFF", true], ["Power BI", "#F2C811", true]], 0.1);
-  // step 4: more engines join, small, above the main ones
-  const more = document.getElementById("more");
-  ["chDB", "Daft", "Trino", "DataFusion", "StarRocks", "Databend"].forEach((label, i) => {
-    const w = 160, x = 500 + i * 155;
-    const g = el("g", { class: "el drop", "data-s": "4-9", style: `--d:${0.1 + i * 0.12}s` }, more);
-    el("rect", { x, y: 196, width: w - 14, height: 46, rx: 23, fill: "#121A36", stroke: "#8A94B2", "stroke-opacity": ".7", "stroke-width": 2 }, g);
-    const t = el("text", { x: x + (w - 14) / 2, y: 226, "font-size": 21, "font-weight": 600, fill: "#C9D1E8", "text-anchor": "middle" }, g); t.textContent = label;
+  // step 4: the same three single-node engines run on the laptop
+  const le = document.getElementById("laptopEngines");
+  [["DuckDB", "#2DD4BF"], ["Polars", "#9B7CFF"], ["Sail", "#FF5CAA"]].forEach(([label, color], i) => {
+    const y = 548 + i * 54;
+    const g = el("g", { class: "el pop", "data-s": "4-9", style: `--d:${0.7 + i * 0.15}s` }, le);
+    el("rect", { x: 1590, y, width: 260, height: 44, rx: 22, fill: "#121A36", stroke: color, "stroke-width": 2.5 }, g);
+    el("circle", { cx: 1614, cy: y + 22, r: 8, fill: color }, g);
+    const t = el("text", { x: 1730, y: y + 31, "font-size": 24, "font-weight": 700, fill: "#F2F4FA", "text-anchor": "middle" }, g); t.textContent = label;
   });
 
   // ---- captions: one per step ----
   const caps = ["", "OneLake: one copy of your data, as open files.", "Compute is what runs on top of it.",
-    "Every engine works on the same files.", "…and many more engines, on the same data.",
-    "Your laptop too. All it needs is a token.", "Storage is not the engine."];
+    "Every engine works on the same files.",
+    "Your laptop runs the same engines. All it needs is a token.", "Storage is not the engine."];
   const capHost = document.getElementById("caps");
   caps.forEach((c, i) => {
     if (!c) return;
     const g = el("g", { class: "el", "data-s": `${i}-${i}`, style: "--d:.25s" }, capHost);
     const t = el("text", { x: 960, y: 985, class: "cap" }, g); t.textContent = c;
-    if (i === 6) t.setAttribute("fill", "#22D3EE");
+    if (i === 5) t.setAttribute("fill", "#22D3EE");
   });
 
   // ---- step engine ----
   const all = [...document.querySelectorAll("[data-s]")];
   const stage = document.getElementById("stage");
-  const LAST = 6;
+  const LAST = 5;
   let step = 1;
   function render() {
     all.forEach(n => {
