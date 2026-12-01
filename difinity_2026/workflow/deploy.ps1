@@ -31,3 +31,11 @@ Invoke-Fab deploy --config deploy.yml --target_env demo -f
 if (-not $NoRun) {
     Invoke-Fab job run power.Workspace/run_stores.DataPipeline --timeout 1800
 }
+
+# 4. The schedule: daily at 06:00 UTC, created only once (each run-sch call adds another schedule).
+$pipeline = "power.Workspace/run_stores.DataPipeline"
+if ((fab job run-list $pipeline --schedule) -match "No schedules found") {
+    Invoke-Fab job run-sch $pipeline --type daily --interval 06:00 `
+        --start 2026-12-01T00:00:00 --end 2027-12-31T23:59:00 --enable
+}
+fab job run-list $pipeline --schedule
