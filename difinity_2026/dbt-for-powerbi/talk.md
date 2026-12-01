@@ -21,13 +21,37 @@ picture: where the data lives, where the logic lives, which engine runs it, what
 6. **AI writes the code**; it lives in **GitHub**, deployed with **OIDC**.
 7. **Your job: understand the tests.**
 
-No biography, no live demo (animated slides). Cut anything that doesn't serve one of these.
+No biography. One live demo (the notebook), animations for the rest. Cut anything that doesn't serve one of these.
 
-## New opening (supersedes the deck order below)
-1. Session title, then the **lakehouse animation** (`lakehouse-animation.html`, full screen in the browser; Space = next step): OneLake as the base,
-   compute docking onto it and being swapped, then a laptop outside Azure joining with a token. Ends on "Storage is not the engine."
-2. **Real demo notebook** (`../demo.ipynb`): attach the OneLake Iceberg catalog and show all tables with DuckDB and with Polars, on a real lakehouse
-   (run and saved with outputs). The old `stop-writing-code.pptx` was rejected and is not used for this part.
+## The opening: sets the stage (about 10 min)
+Everything later in the talk stands on one idea from here: **storage is not the engine**, and **a token is all you need** to reach it.
+
+**1. Animation: "Fabric is a lakehouse"** (`lakehouse-animation.html`, full screen in a browser; Space or click = next, Left = back, R = restart).
+No title slide in it; it starts on the lakehouse. Five clicks:
+1. **OneLake** rises as the base: one copy of the data, open files (Delta / Iceberg). The tiles carry the real table names of the demo lakehouse.
+2. **Compute arrives on top.** Spark; a framed group **DuckDB, Polars, Sail** ("single node · pip install in a Python notebook");
+   the **SQL endpoint** and **Power BI** marked *read only* (dashed, data flows one way, up from OneLake).
+3. **Data flows**: read and write beams for the engines, read-only beams for SQL endpoint and Power BI. "Every engine works on the same files."
+4. **Your laptop**, outside Azure, with a **token**, runs the same three engines (DuckDB, Polars, Sail) against the same OneLake.
+   "Your laptop runs the same engines. All it needs is a token."
+5. **"Storage is not the engine."**
+
+What to say: the data sits once; engines come and go; some only read; the small engines in a Python notebook are the same ones you can run
+on your laptop. Don't explain lakehouse internals.
+
+**2. The catch, said plainly (1 min):** from a laptop it is slow and you pay egress, because the data leaves Azure. The laptop is for
+**development only**, never for production pipelines; production runs next to the data, in a Fabric notebook. Same code, different place.
+
+**3. Real demo** (`../demo.ipynb`, run live; saved outputs are the fallback). Same notebook in Fabric and on a laptop, DuckDB only:
+1. Fabric-only install cell (upgrade DuckDB, restart Python; does nothing elsewhere).
+2. `warehouse = "power/nem.Lakehouse"`: friendly names work, the `.Lakehouse` suffix is required.
+3. The token: in Fabric `notebookutils.credentials.getToken("storage")` and the storage secret is already there; on a laptop
+   `AzureCliCredential` (your `az login`) plus one `CREATE SECRET`.
+4. `ATTACH` the OneLake Iceberg catalog (the iceberg extension autoloads), then `SHOW ALL TABLES`: 25 real tables in `landing` and `mart`.
+5. `SELECT * FROM onelake.mart.dim_region`: real data back.
+Polars is left out for now: its SQL attaches the catalog (`register_catalog`) but cannot list the tables
+(tracked in https://github.com/djouallah/lakehouse_benchmark/issues/3; retest on Polars main).
+Before the talk: run the notebook once in Fabric (only the laptop path has been run).
 
 ## Separate, last deck (not this session)
 Its own deck, shown last: "It is 2026. Stop writing code. Life is too short to write code, just learn SQL." Backed by the presenter's actual cost:
@@ -36,39 +60,7 @@ Its own deck, shown last: "It is 2026. Stop writing code. Life is too short to w
 
 ## Arc (≈40 min)
 
-1. **Fabric is a lakehouse (5 min)** — open with the architect line. Data sits once as open files in OneLake; you can read and
-   write it from anywhere, any engine, any tool. Storage is not the engine. Don't go into lakehouse internals.
-   Animation: one table, many tools reading and writing it.
-2. **Get a token on your laptop (5 min)** — the most important code in the talk, and it is these two cells and nothing more:
-   Cell 1, one cell, as the presenter wrote it (only does anything in Fabric):
-   ```python
-   try:
-       #hack till environement are available
-       import notebookutils
-       !pip install duckdb --upgrade
-       notebookutils.session.restartPython()
-   except ImportError:
-       pass
-   ```
-   Cell 2:
-   ```python
-   import duckdb
-   con = duckdb.connect()
-   try:
-       import notebookutils  # only in Fabric
-   except ImportError:
-       con.sql("CREATE OR REPLACE SECRET onelake (TYPE azure, PROVIDER credential_chain)")
-   ```
-   The `try` is only a "am I in Fabric?" check, nothing else. In Fabric you do nothing: the token is already there. Anywhere else
-   (laptop, GitHub) one SECRET line with `credential_chain` picks up the identity you already have from `az login` (or OIDC in CI).
-   No password, no key, no mounting. Animation: laptop / Fabric / GitHub → one identity → OneLake.
-   **The catch (1 min):** unfortunately, running from your laptop is slow, and you pay egress fees because the data leaves Azure.
-   So use the laptop for **development only**, never for production pipelines. Production runs next to the data, in a Fabric
-   notebook. Same code, different place.
-   **Then the catalog (deck slides 8-10):** cell 3 gets the token (Fabric: `notebookutils.credentials.getToken("storage")`; elsewhere
-   `AzureCliCredential`). Then attach the OneLake Iceberg catalog and show the tables with **DuckDB** (`ATTACH ... TYPE ICEBERG`,
-   `SHOW ALL TABLES`) and with **Polars** (pyiceberg `load_catalog`, `list_tables`, `pl.scan_iceberg`). Same catalog, same token, two engines.
-   Not yet run end to end: test both cells before the talk.
+1-2. **The opening (about 10 min)**: animation, the catch, the live notebook demo. See "The opening" above.
 3. **Example: data ingestion (6 min)** — Python is awesome. A few lines pull data from the web (files, APIs) and land it in
    OneLake. This is the one legitimate place to write code. Show a small, clean example that works.
 4. **Then: stop writing code (5 min)** — start with ONE slide, ONE sentence, no code: "Don't write code." Then the proof: the turn. What happens when you keep going in Python/PySpark: my own pipeline
@@ -91,10 +83,10 @@ Total 40 min; trim section 4 and the benchmark slide to leave Q&A.
 
 ## Decisions
 - Event: DIFINITY (difinity.co.nz), New Zealand, Power BI / Fabric audience.
-- No live demo; click animations (animate.ps1 approach from analytics-as-code).
+- One live demo (`../demo.ipynb`); animations are HTML pages, not PowerPoint.
 - Fabric dbt adapters are officially supported; state it plainly.
 - The spaghetti example is the presenter's own aemo_fabric repo, shown as the bad example. No other project names on slides.
-- Token code is the snippet in section 2, exactly as the presenter wrote it (plus `con = duckdb.connect()`).
+- The token and attach code is `../demo.ipynb`, as the presenter edited it.
 
 ## Next step
-Story sign-off, then build-deck.js, reusing images from the other decks.
+Material first (story, demo, animations, screenshots). The deck is built from that material later, only when asked.
