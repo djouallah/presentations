@@ -334,6 +334,54 @@ def engines_slide():
     return s
 
 
+def team_slide():
+    s = titled("When you're a team",
+               "Click 1: same repo, everyone works on a branch and opens a pull request. "
+               "Click 2: every pull request runs dbt build and the tests on a GitHub runner, and someone else approves it. "
+               "Click 3: merge to main, and GitHub Actions deploys with the same Fabric CLI script. OIDC: no secret stored anywhere. "
+               "Click 4: nobody deploys from a laptop. analytics-as-code already works this way.")
+    # 1. people, branches, pull requests into one repo
+    box(s, "a1_repo", 3.95, 1.95, 4.75, 4.45, fill="#F9FAFB", line="#1F2937", width=1.75, radius=0.25)
+    text(s, "a1_repo_t", 4.15, 2.0, 4.3, 0.4, "GitHub · one repo", 14, "#1F2937", True)
+    people = [("Ana", "#E81CC9", "PR #12  add the refunds rule"), ("Ben", "#0D9488", "PR #13  a new city: Hamilton"),
+              ("You", "#7C3AED", "PR #14  fix a test")]
+    for i, (who, c, pr) in enumerate(people):
+        cy = 2.8 + i * 0.85
+        box(s, f"a1_head{i}", 0.8, cy - 0.42, 0.36, 0.36, fill="#FFFFFF", line=c, width=2, kind=MSO_SHAPE.OVAL)
+        box(s, f"a1_body{i}", 0.68, cy - 0.02, 0.6, 0.4, fill="#FFFFFF", line=c, width=2, kind=MSO_SHAPE.ROUND_2_SAME_RECTANGLE)
+        text(s, f"a1_name{i}", 1.4, cy - 0.38, 1.5, 0.35, who, 15, "#1F2937", True)
+        text(s, f"a1_branch{i}", 1.4, cy - 0.05, 1.6, 0.3, "VS Code + agent", 10.5, "#6B7280")
+        arrow(s, f"a1_push{i}", 2.95, cy, 4.15, cy, c, 2.5)
+        box(s, f"a1_pr{i}", 4.15, cy - 0.3, 4.35, 0.6, fill="#FFFFFF", line=c, width=1.75, radius=0.12)
+        text(s, f"a1_pr{i}_t", 4.25, cy - 0.3, 2.6, 0.6, pr, 11.5, "#1F2937", anchor=MSO_ANCHOR.MIDDLE)
+        # 2. checks on every pull request
+        text(s, f"a2_ok{i}", 6.75, cy - 0.3, 1.7, 0.6, [[("✓ tests  ", "#15803D", True), ("✓ review", "#15803D", True)]], 11,
+             align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
+    box(s, "a2_ci", 4.15, 4.85, 4.35, 0.55, fill="#F0FDF4", line="#16A34A", width=1.5, radius=0.12)
+    text(s, "a2_ci_t", 4.15, 4.85, 4.35, 0.55, "every PR: dbt build + tests on a runner, a second pair of eyes", 10.5, "#166534",
+         True, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    # 3. merge to main, GitHub Actions deploys
+    arrow(s, "a3_merge", 6.32, 5.4, 6.32, 5.6, "#1F2937", 2.5)
+    box(s, "a3_main", 4.15, 5.6, 4.35, 0.6, fill="#1F2937", radius=0.12)
+    text(s, "a3_main_t", 4.15, 5.6, 4.35, 0.6, [[("main", "#FFFFFF", True), ("  →  GitHub Actions deploys · OIDC, no secret", "#D1D5DB", False)]],
+         10.5, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    arrow(s, "a3_ship", 8.5, 5.9, 9.25, 5.9, "#E81CC9", 3.5)
+    box(s, "a3_cli", 8.4, 5.32, 0.95, 0.36, fill="#E81CC9", radius=0.18)
+    text(s, "a3_cli_t", 8.4, 5.32, 0.95, 0.36, "fab CLI", 11, "#FFFFFF", True, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    box(s, "a3_fabric", 9.25, 1.95, 3.55, 4.45, line="#4F8CFF", width=1.75, dash=True, radius=0.3)
+    text(s, "a3_fabric_t", 9.45, 2.0, 3, 0.35, "Microsoft Fabric", 13, "#4F8CFF", True)
+    chip(s, "a3_pipe", 9.5, 2.5, 3.05, 0.65, "Pipeline", "#CA8A04", 14, sub="runs dbt every morning")
+    chip(s, "a3_nb", 9.5, 3.35, 3.05, 0.65, "Notebook", "#7C3AED", 14, sub="dbt build, on Polars")
+    box(s, "a3_lh", 9.5, 4.2, 3.05, 0.75, fill="#0B6FC9", radius=0.18)
+    text(s, "a3_lh_t", 9.5, 4.2, 3.05, 0.75, "Lakehouse", 15, "#FFFFFF", True, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    arrow(s, "a3_r", 11.02, 4.95, 11.02, 5.4, "#CA8A04", 3)
+    chip(s, "a3_pbi", 9.5, 5.4, 3.05, 0.65, "Power BI", "#CA8A04", 14, dash=True, sub="reads the tested tables")
+    # 4. the line
+    text(s, "a4_line", 0.6, 6.42, 12.2, 0.45, "Nobody deploys from a laptop. Tests and a review first.", 24, "#15803D", True,
+         PP_ALIGN.CENTER)
+    return s
+
+
 # 1. title: the template's own first slide
 t = prs.slides[0]
 t.shapes.title.text = "Getting Started with Python Notebooks in Microsoft Fabric"
@@ -390,9 +438,7 @@ full(HERE / "tests/break-a-rule.png",
 engines_slide()
 
 # 18. when you're a team
-one("When you're a team: GitHub, pull requests, OIDC", C / "team/oidc_workflow.png",
-    "Solo, git and the Fabric CLI are enough. As a group: a pull request runs the tests, a merge deploys, "
-    "and OIDC means no secret stored anywhere. analytics-as-code already works this way.")
+team_slide()
 
 # 19-20. the close
 statement([("AI will write better code than anyone in this room.", INK)],
