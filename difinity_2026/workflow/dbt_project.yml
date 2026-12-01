@@ -5,7 +5,6 @@ profile: stores
 models:
   stores:
     stg_sales:
-      # Fabric on dbt-polars has no views, so staging is inlined there
-      +materialized: "{{ 'ephemeral' if target.type == 'polars' else 'view' }}"
+      +materialized: ephemeral   # staging is inlined into the mart
     sales_by_city:
       +materialized: table

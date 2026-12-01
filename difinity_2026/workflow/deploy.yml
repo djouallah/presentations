@@ -2,7 +2,7 @@
 core:
   workspace: power
   repository_directory: fabric
-  item_types_in_scope: [Notebook]
+  item_types_in_scope: [Notebook, DataPipeline]
 unpublish:
   skip:
     demo: true   # never delete what's already in the workspace

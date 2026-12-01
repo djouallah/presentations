@@ -1,14 +1,6 @@
 stores:
-  target: demo
+  target: polars
   outputs:
-    demo:
-      type: duckrun
-      schema: mart
-      # the demo lakehouse; no credentials here: duckrun gets the token itself
-      # (Fabric notebook, then az login on a laptop, then GitHub OIDC)
-      root_path: "abfss://power@onelake.dfs.fabric.microsoft.com/demo.Lakehouse/Tables"
-
-    # the same project on Polars: one more target, same models, same tests
     polars:
       type: polars
       catalog: onelake
