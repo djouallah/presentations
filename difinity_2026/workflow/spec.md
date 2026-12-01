@@ -16,6 +16,13 @@ Written to the `demo` lakehouse, schema `mart`.
 4. City names are tidied: `Auckland`, `auckland ` and `AUCKLAND` are the same city.
 5. `amount` of `-` means unknown: keep the transaction, amount null, never zero.
 
+## How it's built and shipped
+- Everything lives in git, from the first commit: the spec, the SQL, the tests.
+- dbt runs the SQL on Polars and writes Delta tables to the `demo` lakehouse.
+- Deployed to Fabric with the Fabric CLI, one script (`deploy.ps1`): copy the project to the lakehouse Files,
+  `fab deploy` the notebook and the pipeline, run it.
+- The pipeline runs daily, with a timeout.
+
 ## How I'll know it's right (the tests, written before any model)
 - every transaction appears once (id unique, never null)
 - no `Fulfilment` rows in the sales
