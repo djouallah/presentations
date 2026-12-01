@@ -328,16 +328,15 @@ one("Attach the catalog", HERE / "shots/duckdb_UI.png",
     "DuckDB's own UI, on my laptop. One ATTACH, and every schema and table of the lakehouse is there. "
     "Friendly names work: workspace/lakehouse.Lakehouse. The token comes from az login, through an environment variable.")
 
-# 6. ingestion
-one("Ingestion: the one place where writing code is fine", C / "notebooks/ingest_10.png",
-    "Python is great at getting data in. Sail runs plain PySpark on one machine: read a CSV, write an Iceberg table.")
-
-# 7-9. don't write code
+# 5-8. don't write code, except for ingestion
 statement([("Don't write code to transform data.", INK)])
 two("Same answer: 209 lines of Python, or 5 lines of SQL", C / "excerpts/x_overkill_py.png", C / "workflow/overkill_sql.png",
     "Left: what AI happily writes when nobody limits it, here 18 lines just to divide by 12. Right: the same result in SQL. "
     "Nobody will understand the left one in a couple of months.")
 statement([("With AI, the hard part is limiting yourself.", INK), ("Orchestrate SQL statements.", GREEN)])
+one("Ingestion: the one place where writing code is fine", HERE / "ingestion_code.png",
+    "The exception: getting data in. Here a Python function downloads ZIP files, retries what is transient, "
+    "and extracts the CSVs. SQL can't do that; Python is great at it.")
 
 # 10-16. the workflow: the story first, then the real files
 workflow_slide()
