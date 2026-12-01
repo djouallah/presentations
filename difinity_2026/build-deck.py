@@ -448,9 +448,9 @@ def dag_slide():
     s = titled("dbt works out the order: the DAG",
                "The real project. Click 1: the source, the raw CSV the tills drop in the lakehouse Files. "
                "Click 2: stg_sales applies the business rules; it is ephemeral, inlined into the next step. "
-               "Click 3: sales_by_city, the table Power BI reads. You never wrote the order: dbt reads it from the ref() calls. "
+               "Click 3: sales_by_city, the table Power BI reads. Each model names what it reads with ref(); from that, dbt builds the graph and the run order. "
                "Click 4: the tests hang off each step and run as part of the build. "
-               "Click 5: only a fully tested table reaches Power BI.")
+               "Click 5: a failing test stops everything after it, so only a tested table reaches Power BI.")
     nodes = [(0.6, "sales.csv", "source · lakehouse Files", "#6B7280", "#F3F4F6"),
              (3.75, "stg_sales", "ephemeral · business rules", "#7C3AED", "#F5F3FF"),
              (6.9, "sales_by_city", "table · mart", "#0B6FC9", "#EFF6FF"),
@@ -477,7 +477,7 @@ def dag_slide():
             box(s, f"a4_t{col}{i}", x + 0.45, ty, w - 0.45, 0.4, fill="#F0FDF4", line="#16A34A", width=1.25, radius=0.1)
             text(s, f"a4_t{col}{i}_t", x + 0.5, ty, w - 0.55, 0.4, [[("✓ ", "#15803D", True), (t, "#166534", False)]], 11,
                  anchor=MSO_ANCHOR.MIDDLE)
-    text(s, "a5_line", 0.6, 6.35, 12.2, 0.5, "You never write the order. A failing test stops everything after it.", 22,
+    text(s, "a5_line", 0.6, 6.35, 12.2, 0.5, "Each model says what it reads, with ref(). dbt works out the order.", 22,
          "#15803D", True, PP_ALIGN.CENTER)
     return s
 
