@@ -1,35 +1,38 @@
 version: 2
 
 sources:
-  - name: aemo
+  - name: tills
     tables:
-      - name: duid_data
+      - name: sales
         meta:
           plugin: duckrun
-          location: "abfss://power@onelake.dfs.fabric.microsoft.com/nem.Lakehouse/Files/csv/duid/duid_data.csv"
+          location: "abfss://power@onelake.dfs.fabric.microsoft.com/demo.Lakehouse/Files/stores/sales.csv"
 
 models:
-  - name: stg_units
-    description: One row per generating unit (spec rules 1 to 4).
+  - name: stg_sales
+    description: One row per sale (spec rules 1 to 5).
     columns:
-      - name: duid
+      - name: transaction_id
         tests: [unique, not_null]
-      - name: region
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: [NSW1, QLD1, SA1, TAS1, VIC1]
-      - name: dispatch_type
+      - name: type
         tests:
           - accepted_values:
               arguments:
-                values: [Generating Unit, Bidirectional Unit]
-
-  - name: capacity_by_region_fuel
-    description: Registered generation capacity (MW) by region and fuel.
-    columns:
-      - name: region
+                values: [Sale]
+      - name: store_id
         tests: [not_null]
-      - name: fuel
+      - name: city
+        tests:
+          - accepted_values:
+              arguments:
+                values: [Auckland, Wellington, Christchurch, Hamilton, Dunedin]
+
+  - name: sales_by_city
+    description: Sales (NZ$) and transactions by city, category and month.
+    columns:
+      - name: city
+        tests: [not_null]
+      - name: category
+        tests: [not_null]
+      - name: month
         tests: [not_null]

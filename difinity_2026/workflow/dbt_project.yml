@@ -1,10 +1,10 @@
-name: capacity
+name: stores
 version: "1.0"
-profile: capacity
+profile: stores
 
 models:
-  capacity:
-    stg_units:
+  stores:
+    stg_sales:
       +materialized: view
-    capacity_by_region_fuel:
+    sales_by_city:
       +materialized: table

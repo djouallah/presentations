@@ -1,25 +1,25 @@
-# Spec: registered generation capacity
+# Spec: sales by city
 
 ## What I have
-A CSV in OneLake: `power/nem.Lakehouse/Files/csv/duid/duid_data.csv`, the AEMO registration list.
-One row per unit: participant, station, region, dispatch type, fuel, registered capacity (MW).
+A CSV in OneLake: `power/demo.Lakehouse/Files/stores/sales.csv`, the till export of a coffee chain with six stores in New Zealand.
+One row per transaction: id, date, store, city, category, type, quantity, amount (NZ$).
 
 ## What I want
-A table for a Power BI report: **registered generation capacity (MW) by region and fuel**, with the number of units.
+A table for a Power BI report: **sales (NZ$) and transactions by city, category and month**.
 Written to the `demo` lakehouse, schema `mart`.
 
 ## Business rules
-1. A unit is identified by its DUID. Rows whose DUID is `-` are not units: leave them out.
-2. Generation only. Keep `Generating Unit` and `Bidirectional Unit`; drop `Load` rows. A battery is listed once as a
-   generator and once as a load, so counting both would count it twice.
-3. Capacity is `Reg Cap generation (MW)`. `-` or blank means unknown: keep the unit, capacity null, never zero.
-4. Fuel names are tidied: `Battery storage` and `Battery Storage` are the same fuel; `-` or blank becomes `Unknown`.
-5. Regions are the five NEM regions: NSW1, QLD1, SA1, TAS1, VIC1.
+1. A transaction is identified by its `transaction_id`.
+2. Sales only. Keep `Sale` rows and drop `Fulfilment` rows. A click-and-collect order is logged once by the till
+   (`Sale`) and once by the warehouse (`Fulfilment`), so counting both would count it twice.
+3. Till test transactions have no store (`store_id` is `-`): leave them out.
+4. City names are tidied: `Auckland`, `auckland ` and `AUCKLAND` are the same city.
+5. `amount` of `-` means unknown: keep the transaction, amount null, never zero.
 
 ## How I'll know it's right (the tests, written before any model)
-- every unit appears once (DUID unique, never null)
-- no `Load` rows in the units
-- region is one of the five NEM regions
-- capacity is never negative
-- one row per region and fuel in the result
-- the result adds up: total capacity in the mart equals total capacity of the units
+- every transaction appears once (id unique, never null)
+- no `Fulfilment` rows in the sales
+- every sale has a store, and the city is one of the six store cities
+- amount is never negative
+- one row per city, category and month in the result
+- the result adds up: total sales in the mart equal total sales of the transactions

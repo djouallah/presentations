@@ -1,5 +1,5 @@
--- The result adds up: total capacity in the mart equals total capacity of the units.
-select m.total as mart_total, u.total as units_total
-from (select sum(capacity_mw) as total from {{ ref('capacity_by_region_fuel') }}) m,
-     (select sum(capacity_mw) as total from {{ ref('stg_units') }}) u
-where abs(m.total - u.total) > 0.001
+-- The result adds up: total sales in the mart equal total sales of the transactions.
+select m.total as mart_total, s.total as sales_total
+from (select sum(sales) as total from {{ ref('sales_by_city') }}) m,
+     (select sum(amount) as total from {{ ref('stg_sales') }}) s
+where abs(m.total - s.total) > 0.001
