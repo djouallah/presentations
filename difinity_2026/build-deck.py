@@ -602,6 +602,34 @@ def files_slide():
     return s
 
 
+def blob_slide():
+    s = titled("Any file, as it is: read_blob",
+               "Not only CSV and Parquet: any file, byte for byte. Click 1: read_blob reads a local PNG, COPY with FORMAT blob writes it "
+               "to the lakehouse Files unchanged. Click 2: read_blob with a glob lists what is there, with the size. "
+               "Tested: copied up and back down, byte-identical. The image is my Fabric bill; you'll see it at the end.")
+    K, S, F, D, N = "#1D4ED8", "#047857", "#7C3AED", "#6B7280", "#1F2937"
+    path = "'abfss://workshop@onelake.dfs.fabric.microsoft.com/demo.Lakehouse/Files/images"
+    blocks = [
+        (1, "A LOCAL IMAGE, UP TO THE LAKEHOUSE, UNCHANGED", 2.0,
+         [[("COPY ", K, True), ("(", N, False), ("SELECT ", K, True), ("content ", N, False), ("FROM ", K, True), ("read_blob", F, False),
+           ("(", N, False), ("'fabric_cost.png'", S, False), ("))", N, False)],
+          [("  TO ", K, True), (path + "/fabric_cost.png'", S, False), (" (", N, False), ("FORMAT ", K, True), ("blob", N, False),
+           (");", N, False)]]),
+        (2, "WHAT IS THERE", 3.75,
+         [[("SELECT ", K, True), ("filename, size ", N, False), ("FROM ", K, True), ("read_blob", F, False), ("(", N, False),
+           (path + "/*.png'", S, False), (");", N, False)]]),
+    ]
+    for k, lbl, y, code in blocks:
+        text(s, f"a{k}_lbl", LEFT, y - 0.02, 8, 0.3, lbl, 11, D, True)
+        box(s, f"a{k}_box", LEFT, y + 0.3, RIGHT - LEFT, 0.75, fill="#F6F8FA", line="#E5E7EB", width=1, radius=0.1)
+        text(s, f"a{k}_code", LEFT + 0.15, y + 0.3, RIGHT - LEFT - 0.3, 0.75, code, 11.5, font="Consolas", anchor=MSO_ANCHOR.MIDDLE)
+    text(s, "a2_out", LEFT + 0.15, 4.85, RIGHT - LEFT - 0.3, 0.35,
+         [[("→ ", D, False), (".../Files/images/fabric_cost.png", N, False), ("   121,147 bytes", "#15803D", True)]], 12, font="Consolas")
+    text(s, "a3_line", 0.6, 5.9, 12.2, 0.5, "Any file, byte for byte: up to the lakehouse and back down.", 22, "#15803D", True,
+         PP_ALIGN.CENTER)
+    return s
+
+
 # 1. title: the template's own first slide
 t = prs.slides[0]
 t.shapes.title.text = "Getting Started with Python Notebooks in Microsoft Fabric"
@@ -621,6 +649,7 @@ one("Attach the catalog", HERE / "shots/duckdb_UI.png",
     "DuckDB's own UI, on my laptop. One ATTACH, and every schema and table of the lakehouse is there. "
     "Friendly names work: workspace/lakehouse.Lakehouse. The token comes from az login, through an environment variable.")
 files_slide()
+blob_slide()
 
 # 5-8. don't write code, except for ingestion
 statement([("Don't write code to transform data.", INK)])
