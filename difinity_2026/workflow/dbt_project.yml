@@ -1,0 +1,10 @@
+name: capacity
+version: "1.0"
+profile: capacity
+
+models:
+  capacity:
+    stg_units:
+      +materialized: view
+    capacity_by_region_fuel:
+      +materialized: table

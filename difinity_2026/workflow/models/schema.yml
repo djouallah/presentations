@@ -1,0 +1,35 @@
+version: 2
+
+sources:
+  - name: aemo
+    tables:
+      - name: duid_data
+        meta:
+          plugin: duckrun
+          location: "abfss://power@onelake.dfs.fabric.microsoft.com/nem.Lakehouse/Files/csv/duid/duid_data.csv"
+
+models:
+  - name: stg_units
+    description: One row per generating unit (spec rules 1 to 4).
+    columns:
+      - name: duid
+        tests: [unique, not_null]
+      - name: region
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [NSW1, QLD1, SA1, TAS1, VIC1]
+      - name: dispatch_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: [Generating Unit, Bidirectional Unit]
+
+  - name: capacity_by_region_fuel
+    description: Registered generation capacity (MW) by region and fuel.
+    columns:
+      - name: region
+        tests: [not_null]
+      - name: fuel
+        tests: [not_null]
