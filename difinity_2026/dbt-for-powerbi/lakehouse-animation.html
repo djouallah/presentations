@@ -51,13 +51,6 @@
   <rect width="1920" height="1080" fill="url(#bgglow)"/>
   <rect width="1920" height="1080" fill="url(#dots)"/>
 
-  <!-- ===== step 0: session title ===== -->
-  <g class="el" data-s="0-0">
-    <text x="960" y="420" text-anchor="middle" font-size="84" font-weight="700" fill="#F2F4FA">Getting started with</text>
-    <text x="960" y="520" text-anchor="middle" font-size="84" font-weight="700" fill="#F2F4FA">Python notebooks in Fabric</text>
-    <text x="960" y="680" text-anchor="middle" font-size="30" fill="#8A94B2">Mimoune Djouallah</text>
-  </g>
-
   <!-- ===== header ===== -->
   <g class="el drop" data-s="1-9"><text x="100" y="112" font-size="44" font-weight="700" fill="#F2F4FA">Fabric is a lakehouse</text></g>
 
@@ -154,12 +147,12 @@
       el("animateMotion", { dur: "1.6s", begin: `${-0.8 - i * 0.35}s`, repeatCount: "indefinite", path: `M${cx2} 570 V396` }, d2);
     });
   }
-  computeSet(document.getElementById("setA"), [["Spark", "#FF8A3D"], ["Warehouse", "#4F8CFF"], ["Power BI", "#F2C811"], ["DuckDB", "#2DD4BF"]], 0.1);
-  computeSet(document.getElementById("setB"), [["Polars", "#9B7CFF"], ["Sail", "#FF5CAA"], ["Python", "#3EC6FF"], ["Excel", "#34D399"]], 0.1);
+  computeSet(document.getElementById("setA"), [["Spark", "#FF8A3D"], ["DuckDB", "#2DD4BF"], ["Polars", "#9B7CFF"], ["Power BI", "#F2C811"]], 0.1);
+  computeSet(document.getElementById("setB"), [["Sail", "#FF5CAA"], ["Daft", "#4F8CFF"], ["Python", "#3EC6FF"], ["Excel", "#34D399"]], 0.1);
 
   // ---- captions: one per step ----
   const caps = ["", "OneLake: one copy of your data, as open files.", "Compute is what runs on top of it.",
-    "Every engine reads and writes the same files.", "Swap the engine. The data stays.",
+    "Every engine works on the same files.", "Swap the engine. The data stays.",
     "Your laptop too. All it needs is a token.", "Storage is not the engine."];
   const capHost = document.getElementById("caps");
   caps.forEach((c, i) => {
@@ -173,7 +166,7 @@
   const all = [...document.querySelectorAll("[data-s]")];
   const stage = document.getElementById("stage");
   const LAST = 6;
-  let step = 0;
+  let step = 1;
   function render() {
     all.forEach(n => {
       const [a, b] = n.dataset.s.split("-").map(Number);
@@ -182,13 +175,13 @@
     stage.classList.toggle("final", step === LAST);
     history.replaceState(null, "", "#step=" + step);
   }
-  const go = d => { step = Math.max(0, Math.min(LAST, step + d)); render(); };
-  const m = location.hash.match(/step=(\d+)/); if (m) step = Math.min(LAST, +m[1]);
+  const go = d => { step = Math.max(1, Math.min(LAST, step + d)); render(); };
+  const m = location.hash.match(/step=(\d+)/); if (m) step = Math.max(1, Math.min(LAST, +m[1]));
   render();
   addEventListener("keydown", e => {
     if ([" ", "ArrowRight", "Enter", "PageDown"].includes(e.key)) { e.preventDefault(); go(1); }
     else if (["ArrowLeft", "Backspace", "PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
-    else if (e.key === "r" || e.key === "R") { step = 0; render(); }
+    else if (e.key === "r" || e.key === "R") { step = 1; render(); }
     else if (e.key === "f" || e.key === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
   });
   addEventListener("click", () => go(1));
