@@ -499,6 +499,9 @@ full(HERE / "tests/break-a-rule.png",
 
 # 17. pick your engine
 engines_slide()
+one("Seven engines, one lakehouse, in production", HERE / "engines.png",
+    "From the lakehouse benchmark: the same pipeline, 185 GB of CSV, incremental tables, each engine with 16 GB of RAM, "
+    "all through the OneLake catalog. Every dot is an engine that builds that table, every day.")
 spark_dwh_slide()
 
 # 18. when you're a team
