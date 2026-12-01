@@ -11,6 +11,10 @@ from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
+from pptx.enum.dml import MSO_LINE_DASH_STYLE
+from pptx.oxml.ns import qn
+from lxml import etree
 
 HERE = pathlib.Path(__file__).parent
 TEMPLATE = HERE / "dbt-for-powerbi" / "00 Template Difinity 2026_.pptx"
@@ -103,6 +107,208 @@ def statement(lines, notes=""):
     return s
 
 
+# ---- native shapes for the animated slides. A shape named a<k>_... fades in on click k (animate.ps1). ----
+def rgb(h):
+    return RGBColor.from_string(h.lstrip("#"))
+
+
+def box(s, name, x, y, w, h, fill=None, line=None, width=2.0, dash=False, kind=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.18):
+    sh = s.shapes.add_shape(kind, Inches(x), Inches(y), Inches(w), Inches(h))
+    sh.name = name
+    if kind == MSO_SHAPE.ROUNDED_RECTANGLE:
+        sh.adjustments[0] = min(0.5, radius / min(w, h))
+    if fill:
+        sh.fill.solid(); sh.fill.fore_color.rgb = rgb(fill)
+    else:
+        sh.fill.background()
+    if line:
+        sh.line.color.rgb = rgb(line); sh.line.width = Pt(width)
+        if dash:
+            sh.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+    else:
+        sh.line.fill.background()
+    sh.shadow.inherit = False
+    sh.text_frame.text = ""
+    return sh
+
+
+def text(s, name, x, y, w, h, lines, size=14, color="#1F2937", bold=False, align=PP_ALIGN.LEFT, font=None,
+         anchor=MSO_ANCHOR.TOP, spacing=None):
+    """lines: a string, or a list of lines; a line is a string or a list of (text, colour, bold) runs."""
+    tb = s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    tb.name = name
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = anchor
+    tf.margin_left = tf.margin_right = Inches(0.05)
+    tf.margin_top = tf.margin_bottom = Inches(0.02)
+    for i, ln in enumerate([lines] if isinstance(lines, str) else lines):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment = align
+        if spacing:
+            p.space_after = Pt(spacing)
+        for t, c, b in ([(ln, color, bold)] if isinstance(ln, str) else ln):
+            r = p.add_run()
+            r.text = t
+            r.font.size = Pt(size); r.font.bold = b; r.font.color.rgb = rgb(c)
+            if font:
+                r.font.name = font
+    return tb
+
+
+def arrow(s, name, x1, y1, x2, y2, color, width=2.5, both=False):
+    c = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
+    c.name = name
+    c.line.color.rgb = rgb(color); c.line.width = Pt(width)
+    ln = c.line._get_or_add_ln()
+    if both:
+        etree.SubElement(ln, qn("a:headEnd"), type="triangle", w="med", len="med")
+    etree.SubElement(ln, qn("a:tailEnd"), type="triangle", w="med", len="med")
+    return c
+
+
+def chip(s, name, x, y, w, h, label, color, size=15, dash=False, fill="#FFFFFF", sub=None):
+    b = box(s, name, x, y, w, h, fill=fill, line=color, width=2.25, dash=dash)
+    tf = b.text_frame
+    tf.margin_left = tf.margin_right = Inches(0.06)
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
+    r = p.add_run(); r.text = label
+    r.font.size = Pt(size); r.font.bold = True; r.font.color.rgb = rgb("#1F2937")
+    if sub:
+        p2 = tf.add_paragraph(); p2.alignment = PP_ALIGN.CENTER
+        r2 = p2.add_run(); r2.text = sub
+        r2.font.size = Pt(size - 4); r2.font.color.rgb = rgb("#6B7280")
+    return b
+
+
+def lakehouse_slide():
+    s = titled("Fabric is a lakehouse",
+               "Click 1: OneLake, one copy of your data, as open files. Click 2: compute is what runs on top of it; "
+               "DuckDB, Polars and Sail are single node, a pip install in a Python notebook. The SQL endpoint and Power BI only read. "
+               "Click 3: every engine works on the same files. Click 4: your laptop runs the same small engines; all it needs is a token. "
+               "Click 5: storage is not the engine.")
+    # 1. Fabric and OneLake
+    box(s, "a1_fabric", 0.6, 1.95, 9.75, 4.3, line="#4F8CFF", width=1.75, dash=True, radius=0.3)
+    text(s, "a1_fabric_t", 0.8, 2.0, 3, 0.35, "Microsoft Fabric", 13, "#4F8CFF", True)
+    box(s, "a1_onelake", 0.9, 4.7, 9.15, 1.35, fill="#0B6FC9", radius=0.22)
+    text(s, "a1_onelake_t", 1.05, 4.75, 3, 0.45, "OneLake", 20, "#FFFFFF", True)
+    text(s, "a1_onelake_s", 5.0, 4.8, 4.9, 0.4, "one copy, open files (Delta / Iceberg)", 13, "#DCEBFF", align=PP_ALIGN.RIGHT)
+    for i, n in enumerate(["dim_region", "fct_scada", "fct_price", "dim_duid", "fct_summary", "dim_calendar", "fct_rooftop", "fct_region"]):
+        b = box(s, f"a1_tile{i}", 1.05 + i * 1.12, 5.35, 1.02, 0.5, fill="#DCEBFF", radius=0.08)
+        text(s, f"a1_tile{i}_t", 1.05 + i * 1.12, 5.35, 1.02, 0.5, n, 9, "#0B3FB8", align=PP_ALIGN.CENTER, font="Consolas",
+             anchor=MSO_ANCHOR.MIDDLE)
+    # 2. compute on top
+    engines = [("Spark", "#EA580C", False), ("DuckDB", "#0D9488", False), ("Polars", "#7C3AED", False), ("Sail", "#DB2777", False),
+               ("SQL endpoint", "#2563EB", True), ("Power BI", "#CA8A04", True)]
+    w, gap = 1.36, (9.15 - 6 * 1.36) / 5
+    xs = [0.9 + i * (w + gap) for i in range(6)]
+    box(s, "a2_group", xs[1] - 0.1, 2.38, 3 * w + 2 * gap + 0.2, 1.22, fill="#ECFEFF", line="#22D3EE", width=1.5, radius=0.2)
+    text(s, "a2_group_t", xs[1] - 0.1, 2.42, 3 * w + 2 * gap + 0.2, 0.3, "single node · pip install in a Python notebook", 11,
+         "#0E7490", True, PP_ALIGN.CENTER)
+    for i, (n, c, ro) in enumerate(engines):
+        chip(s, f"a2_eng{i}", xs[i], 2.8, w, 0.65, n, c, 14 if len(n) < 9 else 12, dash=ro)
+        if ro:
+            text(s, f"a2_ro{i}", xs[i], 2.45, w, 0.3, "read only", 11, c, True, PP_ALIGN.CENTER)
+    # 3. every engine works on the same files
+    for i, (n, c, ro) in enumerate(engines):
+        cx = xs[i] + w / 2
+        if ro:
+            arrow(s, f"a3_flow{i}", cx, 4.7, cx, 3.45, c)
+        else:
+            arrow(s, f"a3_flow{i}", cx, 3.45, cx, 4.7, c, both=True)
+    # 4. the laptop, outside Azure, with a token
+    box(s, "a4_token", 11.0, 2.3, 1.3, 0.45, fill="#E81CC9", kind=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.22)
+    text(s, "a4_token_t", 11.0, 2.3, 1.3, 0.45, "token", 14, "#FFFFFF", True, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    box(s, "a4_screen", 10.65, 2.95, 2.0, 1.75, fill="#1F2937", line="#E81CC9", width=2.25, radius=0.1)
+    box(s, "a4_base", 10.45, 4.7, 2.4, 0.16, fill="#374151", radius=0.05)
+    for i, (n, c) in enumerate([("DuckDB", "#0D9488"), ("Polars", "#7C3AED"), ("Sail", "#DB2777")]):
+        chip(s, f"a4_eng{i}", 10.8, 3.08 + i * 0.52, 1.7, 0.42, n, c, 12)
+    text(s, "a4_lbl", 10.45, 4.92, 2.4, 0.6, [[("Your laptop", "#1F2937", True)], [("outside Azure", "#6B7280", False)]], 13,
+         align=PP_ALIGN.CENTER)
+    arrow(s, "a4_beam", 10.6, 5.2, 10.05, 5.2, "#E81CC9", 3, both=True)
+    # 5. the line
+    text(s, "a5_line", 0.6, 6.28, 12.2, 0.5, "Storage is not the engine.", 26, "#15803D", True, PP_ALIGN.CENTER)
+    return s
+
+
+def workflow_slide():
+    s = titled("Here is my workflow",
+               "Click 1: you, VS Code and a spec in plain English: what I have, what I want, the business rules. "
+               "Click 2: the AI agent, Copilot, Claude, whatever, writes the tests first, then the SQL. "
+               "Click 3: dbt runs it on my laptop; I read the tests, not the SQL. "
+               "Click 4: git, then the Fabric CLI ships it: lakehouse, notebook, pipeline. "
+               "Click 5: every morning the pipeline runs dbt; the table is built only if the tests pass, then Power BI reads it.")
+    MONO = "Consolas"
+    # 1. you, VS Code, the spec
+    box(s, "a1_head", 0.72, 3.15, 0.62, 0.62, fill="#FCE7F3", line="#E81CC9", width=2.25, kind=MSO_SHAPE.OVAL)
+    box(s, "a1_body", 0.5, 3.85, 1.06, 0.85, fill="#FCE7F3", line="#E81CC9", width=2.25, kind=MSO_SHAPE.ROUND_2_SAME_RECTANGLE)
+    text(s, "a1_you", 0.4, 4.75, 1.26, 0.4, "You", 16, "#1F2937", True, PP_ALIGN.CENTER)
+    box(s, "a1_win", 1.85, 1.95, 6.4, 4.45, fill="#1E1E1E", line="#3B4466", width=1.25, radius=0.1)
+    box(s, "a1_bar", 1.85, 1.95, 6.4, 0.3, fill="#2D2D30", kind=MSO_SHAPE.RECTANGLE)
+    text(s, "a1_bar_t", 1.85, 1.95, 6.4, 0.3, "Visual Studio Code", 10, "#9CA3AF", align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    box(s, "a1_explorer", 1.85, 2.25, 1.7, 2.8, fill="#252526", kind=MSO_SHAPE.RECTANGLE)
+    box(s, "a1_agentpane", 6.0, 2.25, 2.25, 2.8, fill="#232428", kind=MSO_SHAPE.RECTANGLE)
+    box(s, "a1_termpane", 3.55, 5.05, 4.7, 1.35, fill="#181818", kind=MSO_SHAPE.RECTANGLE)
+    text(s, "a1_lbl1", 1.92, 2.3, 1.6, 0.25, "EXPLORER", 8, "#8A94B2", True)
+    text(s, "a1_lbl2", 3.62, 2.3, 2.3, 0.25, "spec.md", 9, "#E5E7EB", True)
+    text(s, "a1_lbl3", 6.07, 2.3, 2.1, 0.25, "AI AGENT", 8, "#8A94B2", True)
+    text(s, "a1_lbl4", 3.62, 5.08, 2.3, 0.25, "TERMINAL", 8, "#8A94B2", True)
+    text(s, "a1_file0", 1.92, 2.6, 1.6, 0.25, "spec.md", 10, "#E5E7EB")
+    H, T, R = "#60A5FA", "#D4D8E6", "#FBBF24"
+    text(s, "a1_spec", 3.62, 2.6, 2.35, 2.4,
+         [[("## What I have", H, True)], [("sales.csv, one row per sale", T, False)],
+          [("## What I want", H, True)], [("sales by city and month", T, False)],
+          [("## Business rules", H, True)], [("- click & collect: Sale only", R, False)],
+          [("- ignore test stores", R, False)], [("- amount never negative", R, False)]], 10, font=MONO)
+    # 2. the agent writes the tests, then the SQL
+    text(s, "a2_files", 1.92, 2.85, 1.65, 1.5,
+         [[("stg_sales.sql ", "#C9D1E8", False), ("A", "#4ADE80", True)],
+          [("sales_by_city.sql ", "#C9D1E8", False), ("A", "#4ADE80", True)],
+          [("schema.yml ", "#C9D1E8", False), ("A", "#4ADE80", True)],
+          [("totals_add_up.sql ", "#C9D1E8", False), ("A", "#4ADE80", True)],
+          [("deploy.ps1 ", "#C9D1E8", False), ("A", "#4ADE80", True)]], 10, spacing=2)
+    box(s, "a2_ask", 6.1, 2.6, 2.05, 0.6, fill="#2A2F45", line="#3B4466", width=1)
+    text(s, "a2_ask_t", 6.15, 2.62, 1.95, 0.56, "Read spec.md. Write the tests first, then the SQL.", 9.5, "#E5E7EB",
+         anchor=MSO_ANCHOR.MIDDLE)
+    box(s, "a2_done", 6.1, 3.3, 2.05, 1.3, fill="#14302A", line="#2DD4BF", width=1.25)
+    text(s, "a2_done_t", 6.15, 3.33, 1.95, 1.25,
+         [[("Done:", "#E5E7EB", True)], "• 12 tests from the rules", "• 2 SQL models (dbt)", "• deploy.ps1 (fab CLI)"],
+         9.5, "#E5E7EB", anchor=MSO_ANCHOR.MIDDLE)
+    text(s, "a2_who", 6.07, 4.68, 2.15, 0.3, "Copilot, Claude, any agent", 8.5, "#8A94B2")
+    # 3. dbt on the laptop
+    text(s, "a3_dbt", 3.62, 5.35, 4.55, 0.45,
+         [[("> ", "#8A94B2", False), ("dbt build", "#E5E7EB", False)],
+          [("  Done. ", "#8A94B2", False), ("PASS=12", "#4ADE80", True), ("  ERROR=0", "#8A94B2", False)]], 10.5, font=MONO)
+    # 4. git and the Fabric CLI
+    text(s, "a4_fab", 3.62, 5.82, 4.55, 0.5,
+         [[("> ", "#8A94B2", False), ("git commit && ./deploy.ps1", "#E5E7EB", False)],
+          [("  fab deploy ", "#8A94B2", False), ("✓", "#4ADE80", True), ("  fab job run ", "#8A94B2", False), ("✓", "#4ADE80", True),
+           ("  schedule ", "#8A94B2", False), ("✓", "#4ADE80", True)]], 10.5, font=MONO)
+    box(s, "a4_frame", 9.05, 1.95, 3.8, 4.45, line="#4F8CFF", width=1.75, dash=True, radius=0.3)
+    text(s, "a4_frame_t", 9.25, 2.0, 3, 0.35, "Microsoft Fabric", 13, "#4F8CFF", True)
+    arrow(s, "a4_ship", 8.3, 6.05, 9.0, 6.05, "#E81CC9", 3.5)
+    box(s, "a4_cli", 8.2, 5.45, 1.0, 0.38, fill="#E81CC9", radius=0.19)
+    text(s, "a4_cli_t", 8.2, 5.45, 1.0, 0.38, "fab CLI", 12, "#FFFFFF", True, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    chip(s, "a4_pipe", 9.3, 2.45, 3.3, 0.65, "Pipeline", "#CA8A04", 14, sub="run_stores · 30 min timeout")
+    chip(s, "a4_nb", 9.3, 3.3, 3.3, 0.65, "Notebook", "#7C3AED", 14, sub="dbt build, on Polars")
+    box(s, "a4_lh", 9.3, 4.15, 3.3, 0.95, fill="#0B6FC9", radius=0.18)
+    text(s, "a4_lh_t", 9.42, 4.17, 3, 0.4, "Lakehouse", 15, "#FFFFFF", True)
+    # 5. every morning
+    box(s, "a5_sched", 11.45, 2.22, 1.3, 0.36, fill="#FBBF24", radius=0.18)
+    text(s, "a5_sched_t", 11.45, 2.22, 1.3, 0.36, "daily 06:00", 11, "#1F2937", True, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    arrow(s, "a5_r1", 10.95, 3.1, 10.95, 3.3, "#CA8A04", 3)
+    arrow(s, "a5_r2", 10.95, 3.95, 10.95, 4.15, "#7C3AED", 3)
+    box(s, "a5_tbl", 9.42, 4.58, 3.06, 0.38, fill="#DCEBFF", radius=0.08)
+    text(s, "a5_tbl_t", 9.45, 4.58, 3.0, 0.38, [[("mart.sales_by_city  ", "#0B3FB8", False), ("✓ tested", "#15803D", True)]], 10.5,
+         font=MONO, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
+    arrow(s, "a5_r3", 10.95, 5.1, 10.95, 5.5, "#CA8A04", 3)
+    chip(s, "a5_pbi", 9.3, 5.5, 3.3, 0.65, "Power BI", "#CA8A04", 14, dash=True, sub="reads the tested table")
+    # 6. the line
+    text(s, "a6_line", 0.6, 6.42, 12.2, 0.45, "You understand. AI writes. dbt checks.", 24, "#15803D", True, PP_ALIGN.CENTER)
+    return s
+
+
 # 1. title: the template's own first slide
 t = prs.slides[0]
 t.shapes.title.text = "Getting Started with Python Notebooks in Microsoft Fabric"
@@ -112,13 +318,7 @@ for p in t.shapes.title.text_frame.paragraphs:
 t.placeholders[1].text = "Mimoune Djouallah"
 
 # 2. Fabric is a lakehouse: the animation
-s = titled("Fabric is a lakehouse",
-           "Storage is not the engine. One copy of the data in OneLake; Spark, DuckDB, Polars and Sail read and write it; "
-           "the SQL endpoint and Power BI read it. Your laptop runs the same small engines. All it needs is a token.")
-poster = pathlib.Path("C:/tmp/cap/frame.png")
-vw, vh = 8.7, 8.7 * 9 / 16
-s.shapes.add_movie(str(C / "lakehouse-animation.mp4"), Inches((13.333 - vw) / 2), Inches(TOP), Inches(vw), Inches(vh),
-                   poster_frame_image=str(poster) if poster.exists() else None, mime_type="video/mp4")
+lakehouse_slide()
 
 # 3-5. a token is all you need, attach the catalog, query
 two("A token is all you need", C / "notebooks/attach_02.png", C / "notebooks/attach_07.png",
@@ -140,7 +340,8 @@ two("Same answer: 209 lines of Python, or 5 lines of SQL", C / "excerpts/x_overk
     "Nobody will understand the left one in a couple of months.")
 statement([("With AI, the hard part is limiting yourself.", INK), ("Orchestrate SQL statements.", GREEN)])
 
-# 10-15. the workflow
+# 10-16. the workflow: the story first, then the real files
+workflow_slide()
 one("My workflow, 1: what I have, what I want", C / "excerpts/x_spec_want.png",
     "Start VS Code, a new folder, an agent (Copilot, Claude, whatever). Write a spec in plain English.")
 one("2: the business rules", C / "excerpts/x_spec_rules.png",
