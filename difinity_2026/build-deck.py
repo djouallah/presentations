@@ -482,6 +482,90 @@ def dag_slide():
     return s
 
 
+def break_rule_slide():
+    s = titled("Break one business rule, see what catches it",
+               "Click 1: the rule. Click and collect: the till logs a Sale, the warehouse logs the same coffee again as a Fulfilment. "
+               "Click 2: same coffee, same money, count only the Sale. Click 3: remove that rule from the SQL and run dbt build. "
+               "The obvious test, unique id, passes: different ids, no duplicate. Click 4: only the business-rule test fails, "
+               "and dbt refuses to build the table. Click 5: the wrong numbers never reach Power BI.")
+    # 1. the rule, with a real pair of rows
+    text(s, "a1_lbl", LEFT, 1.95, 5.6, 0.35, "THE RULE", 12, "#6B7280", True)
+    text(s, "a1_story", LEFT, 2.3, 5.6, 1.3,
+         [[("You order a coffee on the app and pick it up in store: ", "#1F2937", False), ("click and collect", "#111827", True),
+           (". The till logs a ", "#1F2937", False), ("Sale", "#111827", True), (". The warehouse logs it again as a ", "#1F2937", False),
+           ("Fulfilment", "#111827", True), (".", "#1F2937", False)]], 15)
+    rows = [("id", "Wellington, 23 Oct", "type", "amount", "#F3F4F6", "#6B7280"),
+            ("T101170", "3 coffees", "Sale", "19.26", "#ECFDF5", "#1F2937"),
+            ("T101171", "3 coffees", "Fulfilment", "19.26", "#FEF2F2", "#B91C1C")]
+    cw = [1.15, 2.15, 1.3, 1.0]
+    for r, (*cells, fill, c) in enumerate(rows):
+        ry = 3.75 + r * 0.42
+        box(s, f"a1_row{r}", LEFT, ry, sum(cw), 0.42, fill=fill, kind=MSO_SHAPE.RECTANGLE)
+        cx = LEFT
+        for j, v in enumerate(cells):
+            text(s, f"a1_c{r}{j}", cx + 0.08, ry, cw[j] - 0.1, 0.42, v, 12, c, r == 0, font="Consolas", anchor=MSO_ANCHOR.MIDDLE)
+            cx += cw[j]
+    # 2. the rule, in one sentence
+    box(s, "a2_rule", LEFT, 5.2, 5.6, 0.75, fill="#F0FDF4", radius=0.06)
+    box(s, "a2_bar", LEFT, 5.2, 0.09, 0.75, fill="#16A34A", kind=MSO_SHAPE.RECTANGLE)
+    text(s, "a2_rule_t", LEFT + 0.2, 5.2, 5.35, 0.75, "Same coffee, same money: count only the Sale rows.", 16, "#1F2937", True,
+         anchor=MSO_ANCHOR.MIDDLE)
+    # 3. remove the rule, run dbt build: the obvious tests pass
+    X = 6.65
+    text(s, "a3_lbl", X, 1.95, 6.1, 0.35, "REMOVE THAT RULE FROM THE SQL, RUN dbt build", 12, "#6B7280", True)
+    box(s, "a3_term", X, 2.3, 6.08, 3.65, fill="#0F172A", radius=0.15)
+    G, R, Y, D, W = "#4ADE80", "#F87171", "#FBBF24", "#64748B", "#CBD5E1"
+    text(s, "a3_pass", X + 0.25, 2.45, 5.7, 1.9,
+         [[("PASS ", G, True), ("unique transaction_id ", W, False), ("(different ids)", D, False)],
+          [("PASS ", G, True), ("not_null transaction_id", W, False)],
+          [("PASS ", G, True), ("not_null store_id", W, False)],
+          [("PASS ", G, True), ("amount_never_negative", W, False)],
+          [("PASS ", G, True), ("city in the list", W, False)]], 13, font="Consolas", spacing=3)
+    # 4. the business-rule test fails, the table is not built
+    box(s, "a4_hl", X + 0.12, 4.42, 5.84, 0.42, fill="#3B1F2B", radius=0.06)
+    text(s, "a4_fail", X + 0.25, 4.42, 5.7, 0.42, [[("FAIL ", R, True), ("type must be Sale ", W, False), ("(Fulfilment rows)", D, False)]],
+         13, font="Consolas", anchor=MSO_ANCHOR.MIDDLE)
+    text(s, "a4_skip", X + 0.25, 4.9, 5.7, 0.9,
+         [[("SKIP ", Y, True), ("mart.sales_by_city ", W, False), ("(not built)", D, False)],
+          [("Done. PASS=5 ERROR=1 SKIP=6", D, False)]], 13, font="Consolas", spacing=3)
+    # 5. the line
+    text(s, "a5_line", 0.6, 6.25, 12.2, 0.55,
+         [[("The obvious test passed. The business rule caught it. ", "#1F2937", True),
+           ("The wrong numbers never reached Power BI.", "#15803D", True)]], 18, align=PP_ALIGN.CENTER)
+    return s
+
+
+def close_slide():
+    s = prs.slides.add_slide(LAYOUT["Blank"])
+    s.notes_slide.notes_text_frame.text = (
+        "Click 1: AI will write better code than anyone in this room. Luckily, AI doesn't understand your business. "
+        "It doesn't know how to get access to the data. It doesn't know your organisation. And it doesn't know what your users "
+        "actually want. Click 2: we still have a job. You don't need to be a mechanic to drive a car: VS Code, a bit of Python for "
+        "authentication, and a spec. Click 3: don't trust AI, and you'll be fine. Nothing personal: in finance, the person who "
+        "approves an invoice is never the person who pays it. Same with AI: the one that writes the code is not the one that signs it off.")
+    for k, (line, c, y) in enumerate([("AI will write better code than anyone in this room.", "#1F2937", 1.7),
+                                       ("Your job isn't to write code.", "#1F2937", 3.55),
+                                       ("It's to understand.", "#15803D", 4.55)], 1):
+        text(s, f"a{k}_line", 0.8, y, 11.73, 1.0 if k > 1 else 1.4, line, 44 if k > 1 else 40, c, True, PP_ALIGN.CENTER,
+             anchor=MSO_ANCHOR.MIDDLE)
+    return s
+
+
+def money_slide():
+    s = titled("Show me the money",
+               "Click 1: my actual Azure bill for Fabric, 14 to 30 November 2026: the capacity behind everything you saw today. "
+               "Click 2: fourteen dollars seventy-four. Australian.")
+    iw = 8.0
+    ih = iw * 882 / 2359
+    pic = s.shapes.add_picture(str(HERE / "fabric_cost.png"), Inches(LEFT), Inches(2.3), Inches(iw), Inches(ih))
+    pic.name = "a1_bill"
+    pic.line.color.rgb = rgb("#E5E7EB"); pic.line.width = Pt(1.5)
+    text(s, "a1_cap", LEFT, 2.3 + ih + 0.1, iw, 0.4, "Azure cost analysis · Microsoft Fabric · 14 to 30 November 2026", 12, "#6B7280")
+    text(s, "a2_big", 8.9, 2.4, 3.9, 1.5, "AU$14.74", 54, "#15803D", True, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, "a2_note", 8.9, 3.9, 3.9, 1.2, [[("My actual Fabric bill.", "#1F2937", True)], [("Two and a half weeks.", "#374151", False)]], 18)
+    return s
+
+
 # 1. title: the template's own first slide
 t = prs.slides[0]
 t.shapes.title.text = "Getting Started with Python Notebooks in Microsoft Fabric"
@@ -532,9 +616,7 @@ two("A notebook launches dbt, a pipeline adds a timeout", C / "notebooks/launche
     "No logic in the notebook. dbt builds on Polars, and the run fails if any test fails.")
 
 # 16. break a rule
-full(HERE / "tests/break-a-rule.png",
-     "Remove the click-and-collect rule. The obvious test, unique id, still passes. Only the business-rule test fails, "
-     "and dbt refuses to build the table. The wrong numbers never reach Power BI.")
+break_rule_slide()
 
 # 17. pick your engine
 engines_slide()
@@ -547,16 +629,10 @@ spark_dwh_slide()
 team_slide()
 
 # 19-20. the close
-statement([("AI will write better code than anyone in this room.", INK)],
-          "Luckily, AI doesn't understand your business. It doesn't know how to get access to the data. "
-          "It doesn't know your organisation. And it doesn't know what your users actually want. Good luck with that.")
-statement([("Your job isn't to write code.", INK), ("It's to understand.", GREEN)],
-          "We still have a job. You don't need to be a mechanic to drive a car: VS Code, a bit of Python for authentication, "
-          "and a spec. Don't trust AI, and you'll be fine. Nothing personal: in finance, the person who approves an invoice "
-          "is never the person who pays it. Same with AI: the one that writes the code is not the one that signs it off.")
+close_slide()
 
-# 21. stop writing code
-full(HERE / "slides/stop-writing-code.png", "It's 2026. Life is too short to write code. Just learn SQL. And this is what it costs me.")
+# 21. show me the money
+money_slide()
 
 # 22. thanks
 statement([("Thank you", INK), ("Questions?", GREY)])
