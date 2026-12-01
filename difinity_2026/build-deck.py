@@ -309,6 +309,32 @@ def workflow_slide():
     return s
 
 
+def engines_slide():
+    s = titled("Pick your engine",
+               "Click 1: plenty of capacity, Spark or the Warehouse: it's supported, if it breaks you open a ticket. "
+               "Click 2: small capacity, DuckDB, today. Click 3: Polars runs the demo today; give it a couple of months. "
+               "Click 4: have PySpark code? Watch Sail.")
+    text(s, "sub", LEFT, 1.85, RIGHT - LEFT, 0.4, "Same SQL, same tests. Only the engine changes.", 16, "#6B7280")
+    cards = [("PLENTY OF CAPACITY", "Fabric Spark or the Warehouse", "The safe choice", "#1D4ED8", "#F8FBFF", "#BFDBFE",
+              "It's supported. If it breaks, you open a ticket."),
+             ("SMALL CAPACITY", "DuckDB", "Today", "#15803D", "#F6FEF8", "#86EFAC",
+              "Runs in a Python notebook. Cheap, and it just works."),
+             ("FAST ALREADY", "Polars", "Give it a couple of months", "#B45309", "#FFFFFF", "#E5E7EB",
+              "Runs the demo today; the Fabric integration is still maturing."),
+             ("HAVE PYSPARK CODE?", "Sail", "Pay attention", "#6D28D9", "#FFFFFF", "#E5E7EB",
+              "Runs PySpark on one machine, no cluster. Moving fast.")]
+    gap = 0.25
+    w = (RIGHT - LEFT - 3 * gap) / 4
+    for i, (when, name, verdict, c, fill, line, why) in enumerate(cards):
+        x, k = LEFT + i * (w + gap), i + 1
+        box(s, f"a{k}_card", x, 2.45, w, 4.3, fill=fill, line=line, width=2, radius=0.2)
+        text(s, f"a{k}_when", x + 0.2, 2.65, w - 0.4, 0.5, when, 12, "#6B7280", True)
+        text(s, f"a{k}_name", x + 0.2, 3.15, w - 0.4, 1.1, name, 24, "#1F2937", True)
+        text(s, f"a{k}_verdict", x + 0.2, 4.3, w - 0.4, 0.8, verdict, 18, c, True)
+        text(s, f"a{k}_why", x + 0.2, 5.45, w - 0.4, 1.2, why, 14, "#374151")
+    return s
+
+
 # 1. title: the template's own first slide
 t = prs.slides[0]
 t.shapes.title.text = "Getting Started with Python Notebooks in Microsoft Fabric"
@@ -362,9 +388,7 @@ full(HERE / "tests/break-a-rule.png",
      "and dbt refuses to build the table. The wrong numbers never reach Power BI.")
 
 # 17. pick your engine
-full(HERE / "slides/pick-your-engine.png",
-     "Plenty of capacity: Spark or the Warehouse, it's supported. Small capacity: DuckDB today. Polars in a couple of months. "
-     "Watch Sail.")
+engines_slide()
 
 # 18. when you're a team
 one("When you're a team: GitHub, pull requests, OIDC", C / "team/oidc_workflow.png",
