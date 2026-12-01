@@ -324,10 +324,9 @@ lakehouse_slide()
 two("A token is all you need", C / "notebooks/attach_02.png", C / "notebooks/attach_07.png",
     "Left: in Fabric, upgrade DuckDB once. Right: the token. In Fabric it is already there; anywhere else it comes from az login. "
     "The catch: from a laptop it's slow and you pay egress. Laptop for development only.")
-one("Attach the catalog, show all tables", C / "notebooks/attach_09.png",
-    "One ATTACH, and every table of the lakehouse is there. Friendly names work: workspace/lakehouse.Lakehouse.",
-    crop_bottom=0.45)
-one("Query a table", C / "notebooks/attach_11.png")
+one("Attach the catalog", HERE / "shots/duckdb_UI.png",
+    "DuckDB's own UI, on my laptop. One ATTACH, and every schema and table of the lakehouse is there. "
+    "Friendly names work: workspace/lakehouse.Lakehouse. The token comes from az login, through an environment variable.")
 
 # 6. ingestion
 one("Ingestion: the one place where writing code is fine", C / "notebooks/ingest_10.png",
