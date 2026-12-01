@@ -7,11 +7,6 @@ Submitted abstract: "Getting Started with Python Notebooks in Microsoft Fabric" 
 **Stop writing code. Nobody will understand it in a couple of months. Orchestrate SQL statements instead.**
 Code rots: the author forgets it, the next person can't read it. SQL statements are short, readable, and outlive the engine.
 
-## Framing: act like an architect, not a developer
-Open and close with: "Start acting like architects, not developers." You don't write or read the code. You understand the big
-picture: where the data lives, where the logic lives, which engine runs it, what the tests promise. Developer questions
-("how do I write this join?") are AI's job; architect questions are yours.
-
 ## What the audience must leave with
 1. Fabric is a lakehouse: **you can read and write from anywhere**.
 2. All you need on your laptop is **a token** (`az login`), and one SECRET line is the code that uses it. Nothing more.
@@ -76,8 +71,8 @@ Its own deck, shown last: "It is 2026. Stop writing code. Life is too short to w
    sometimes wrong (AI changed the model, then edited the test to match: green build, wrong numbers). Code in GitHub; Actions
    authenticates to Fabric with OIDC, no secrets. Animation: PR → CI runs tests → green → merge → deployed.
 8. **Your job: understand the tests (4 min)** — unique key, not null, row counts, freshness, "the newest interval has both power
-   and price". Tests are the business rules written down. Review the tests in the PR, not the SQL. Close on the architect line
-   and a final slide with the points above.
+   and price". Tests are the business rules written down. Review the tests in the PR, not the SQL. Close on
+   "AI writes the code. Your job is to understand." and a final slide with the points above.
 
 Total 40 min; trim section 4 and the benchmark slide to leave Q&A.
 
