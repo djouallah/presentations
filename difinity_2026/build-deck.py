@@ -343,7 +343,7 @@ def team_slide():
     # 1. people, branches, pull requests into one repo
     box(s, "a1_repo", 3.95, 1.95, 4.75, 4.45, fill="#F9FAFB", line="#1F2937", width=1.75, radius=0.25)
     text(s, "a1_repo_t", 4.15, 2.0, 4.3, 0.4, "GitHub · one repo", 14, "#1F2937", True)
-    people = [("Ana", "#E81CC9", "PR #12  add the refunds rule"), ("Ben", "#0D9488", "PR #13  a new city: Hamilton"),
+    people = [("Ana", "#E81CC9", "PR #12  add the refunds rule"), ("Ben", "#0D9488", "PR #13  a new city: Tauranga"),
               ("You", "#7C3AED", "PR #14  fix a test")]
     for i, (who, c, pr) in enumerate(people):
         cy = 2.8 + i * 0.85
@@ -444,6 +444,44 @@ def spark_dwh_slide():
     return s
 
 
+def dag_slide():
+    s = titled("dbt works out the order: the DAG",
+               "The real project. Click 1: the source, the raw CSV the tills drop in the lakehouse Files. "
+               "Click 2: stg_sales applies the business rules; it is ephemeral, inlined into the next step. "
+               "Click 3: sales_by_city, the table Power BI reads. You never wrote the order: dbt reads it from the ref() calls. "
+               "Click 4: the tests hang off each step and run as part of the build. "
+               "Click 5: only a fully tested table reaches Power BI.")
+    nodes = [(0.6, "sales.csv", "source · lakehouse Files", "#6B7280", "#F3F4F6"),
+             (3.75, "stg_sales", "ephemeral · business rules", "#7C3AED", "#F5F3FF"),
+             (6.9, "sales_by_city", "table · mart", "#0B6FC9", "#EFF6FF"),
+             (10.05, "Power BI", "reads the table", "#CA8A04", "#FFFFFF")]
+    w, y, h = 2.65, 2.35, 0.95
+    for k, (x, name, sub, c, fill) in enumerate(nodes, 1):
+        step = 5 if k == 4 else k
+        chip(s, f"a{step}_node{k}", x, y, w, h, name, c, 18, fill=fill, sub=sub, dash=(k == 4))
+        if k > 1:
+            arrow(s, f"a{step}_edge{k}", x - 0.5, y + h / 2, x - 0.02, y + h / 2, "#374151", 2.5)
+    tests = {2: ["unique, not null id", "type is Sale", "city in the list", "store not null", "amount never negative"],
+             3: ["one row per city and month", "totals add up", "no empty keys"]}
+    for col, names in tests.items():
+        x = nodes[col - 1][0]
+        last = 3.7 + (len(names) - 1) * 0.52 + 0.2
+        spine = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x + 0.25), Inches(y + h), Inches(x + 0.25), Inches(last))
+        spine.name = f"a4_spine{col}"
+        spine.line.color.rgb = rgb("#16A34A"); spine.line.width = Pt(1.5)
+        for i, t in enumerate(names):
+            ty = 3.7 + i * 0.52
+            tick = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x + 0.25), Inches(ty + 0.2), Inches(x + 0.45), Inches(ty + 0.2))
+            tick.name = f"a4_tick{col}{i}"
+            tick.line.color.rgb = rgb("#16A34A"); tick.line.width = Pt(1.5)
+            box(s, f"a4_t{col}{i}", x + 0.45, ty, w - 0.45, 0.4, fill="#F0FDF4", line="#16A34A", width=1.25, radius=0.1)
+            text(s, f"a4_t{col}{i}_t", x + 0.5, ty, w - 0.55, 0.4, [[("✓ ", "#15803D", True), (t, "#166534", False)]], 11,
+                 anchor=MSO_ANCHOR.MIDDLE)
+    text(s, "a5_line", 0.6, 6.35, 12.2, 0.5, "You never write the order. A failing test stops everything after it.", 22,
+         "#15803D", True, PP_ALIGN.CENTER)
+    return s
+
+
 # 1. title: the template's own first slide
 t = prs.slides[0]
 t.shapes.title.text = "Getting Started with Python Notebooks in Microsoft Fabric"
@@ -486,6 +524,7 @@ one("3: the tests, before any SQL", C / "excerpts/x_tests.png",
     "the totals add up.")
 two("4: the SQL, written by AI", C / "workflow/stg_sales.png", C / "workflow/sales_by_city.png",
     "Two short SELECTs. dbt runs them in order, then the tests.")
+dag_slide()
 two("5: git and the Fabric CLI, from day one", C / "excerpts/x_spec_ship.png", C / "excerpts/x_fab.png",
     "Even alone: everything in git. One script deploys with the Fabric CLI: the lakehouse, the notebook, the pipeline, "
     "the files, a run and a daily schedule.")
