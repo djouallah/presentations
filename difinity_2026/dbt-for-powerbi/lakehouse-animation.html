@@ -72,9 +72,9 @@
   <g id="tiles"></g>
 
   <!-- ===== compute set A ===== -->
-  <g id="setA" data-s="2-3"></g>
-  <!-- ===== compute set B (the swap) ===== -->
-  <g id="setB" data-s="4-9"></g>
+  <g id="setA" data-s="2-9"></g>
+  <!-- ===== and many more engines ===== -->
+  <g id="more"></g>
 
   <!-- ===== laptop, outside the cloud ===== -->
   <g class="el slide-l" data-s="5-9" style="--d:.15s">
@@ -139,7 +139,7 @@
       if (ro) { const r = el("text", { x: x + w / 2, y: 282, "font-size": 22, "font-weight": 600, fill: color, "text-anchor": "middle" }, g); r.textContent = "read only"; }
     });
     // beams show later (step 3 for set A, step 4 for set B)
-    const bs = el("g", { class: "el", "data-s": host.dataset.s === "2-3" ? "3-3" : "4-9", style: `--d:${delayBase + 0.9}s` }, host);
+    const bs = el("g", { class: "el", "data-s": "3-9", style: `--d:${delayBase + 0.9}s` }, host);
     items.forEach(([label, color, ro], i) => {
       const mid = xs[i] + w / 2, cx = mid - 12, cx2 = ro ? mid : mid + 12;
       if (!ro) {
@@ -153,11 +153,18 @@
     });
   }
   computeSet(document.getElementById("setA"), [["Spark", "#FF8A3D"], ["DuckDB", "#2DD4BF"], ["Polars", "#9B7CFF"], ["SQL endpoint", "#4F8CFF", true], ["Power BI", "#F2C811", true]], 0.1);
-  computeSet(document.getElementById("setB"), [["Sail", "#FF5CAA"], ["chDB", "#34D399"], ["Trino", "#3EC6FF"], ["StarRocks", "#FFB347"]], 0.1);
+  // step 4: more engines join, small, above the main ones
+  const more = document.getElementById("more");
+  ["Sail", "chDB", "Daft", "Trino", "DataFusion", "StarRocks", "Databend"].forEach((label, i) => {
+    const w = 150, x = 430 + i * 145;
+    const g = el("g", { class: "el drop", "data-s": "4-9", style: `--d:${0.1 + i * 0.12}s` }, more);
+    el("rect", { x, y: 196, width: w - 14, height: 46, rx: 23, fill: "#121A36", stroke: "#8A94B2", "stroke-opacity": ".7", "stroke-width": 2 }, g);
+    const t = el("text", { x: x + (w - 14) / 2, y: 226, "font-size": 21, "font-weight": 600, fill: "#C9D1E8", "text-anchor": "middle" }, g); t.textContent = label;
+  });
 
   // ---- captions: one per step ----
   const caps = ["", "OneLake: one copy of your data, as open files.", "Compute is what runs on top of it.",
-    "Every engine works on the same files.", "Swap the engine. The data stays.",
+    "Every engine works on the same files.", "…and many more engines, on the same data.",
     "Your laptop too. All it needs is a token.", "Storage is not the engine."];
   const capHost = document.getElementById("caps");
   caps.forEach((c, i) => {
