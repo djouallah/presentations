@@ -566,6 +566,42 @@ def money_slide():
     return s
 
 
+def files_slide():
+    s = titled("Files: read with a glob, write with COPY",
+               "Click 1: once, on your laptop: a persistent secret. It stores no token, it says use az login, so you never do it again. "
+               "Click 2: every CSV in the folder, with a glob: here 2,020 rows from Files/stores. "
+               "Click 3: COPY writes it back to the lakehouse Files as Parquet, and reads it back. Plain SQL, from a laptop. "
+               "Tested against the workshop demo lakehouse.")
+    K, S, F, D, N = "#1D4ED8", "#047857", "#7C3AED", "#6B7280", "#1F2937"
+    path = "'abfss://workshop@onelake.dfs.fabric.microsoft.com/demo.Lakehouse/Files"
+    blocks = [
+        (1, "ONCE, ON YOUR LAPTOP", 1.95, 0.75,
+         [[("CREATE PERSISTENT SECRET IF NOT EXISTS ", K, True), ("onelake", N, False)],
+          [("    (", N, False), ("TYPE ", K, True), ("azure, ", N, False), ("PROVIDER ", K, True), ("credential_chain, ", N, False),
+           ("CHAIN ", K, True), ("'cli'", S, False), (", ", N, False), ("ACCOUNT_NAME ", K, True), ("'onelake'", S, False), (");", N, False)]]),
+        (2, "EVERY CSV IN THE FOLDER", 3.15, 0.75,
+         [[("SELECT ", K, True), ("filename, ", N, False), ("count", F, False), ("(*) ", N, False), ("AS ", K, True), ("rows", N, False)],
+          [("FROM ", K, True), ("read_csv", F, False), ("(", N, False), (path + "/stores/*.csv'", S, False),
+           (", filename = true) ", N, False), ("GROUP BY ALL", K, True), (";", N, False)]]),
+        (3, "COPY BACK TO THE LAKEHOUSE, AS PARQUET", 4.75, 0.75,
+         [[("COPY ", K, True), ("(", N, False), ("FROM ", K, True), ("read_csv", F, False), ("(", N, False),
+           (path + "/stores/*.csv'", S, False), ("))", N, False)],
+          [("  TO ", K, True), (path + "/copy/sales.parquet'", S, False), (";", N, False)]]),
+    ]
+    for k, lbl, y, h, code in blocks:
+        text(s, f"a{k}_lbl", LEFT, y - 0.02, 8, 0.3, lbl, 11, D, True)
+        box(s, f"a{k}_box", LEFT, y + 0.3, RIGHT - LEFT, h, fill="#F6F8FA", line="#E5E7EB", width=1, radius=0.1)
+        text(s, f"a{k}_code", LEFT + 0.15, y + 0.3, RIGHT - LEFT - 0.3, h, code, 11.5, font="Consolas", anchor=MSO_ANCHOR.MIDDLE)
+    text(s, "a2_out", LEFT + 0.15, 4.18, RIGHT - LEFT - 0.3, 0.35,
+         [[("→ ", D, False), (".../Files/stores/sales.csv", N, False), ("   2020 rows", "#15803D", True)]], 12, font="Consolas")
+    text(s, "a3_out", LEFT + 0.15, 5.78, RIGHT - LEFT - 0.3, 0.35,
+         [[("→ ", D, False), ("SELECT count(*) FROM '.../Files/copy/*.parquet'", N, False), ("   2020 rows", "#15803D", True)]], 12,
+         font="Consolas")
+    text(s, "a3_line", 0.6, 6.3, 12.2, 0.5, "No notebook, no pipeline: SQL on the lakehouse Files, from a laptop.", 20, "#15803D", True,
+         PP_ALIGN.CENTER)
+    return s
+
+
 # 1. title: the template's own first slide
 t = prs.slides[0]
 t.shapes.title.text = "Getting Started with Python Notebooks in Microsoft Fabric"
@@ -584,6 +620,7 @@ two("A token is all you need", C / "notebooks/attach_02.png", C / "notebooks/att
 one("Attach the catalog", HERE / "shots/duckdb_UI.png",
     "DuckDB's own UI, on my laptop. One ATTACH, and every schema and table of the lakehouse is there. "
     "Friendly names work: workspace/lakehouse.Lakehouse. The token comes from az login, through an environment variable.")
+files_slide()
 
 # 5-8. don't write code, except for ingestion
 statement([("Don't write code to transform data.", INK)])
