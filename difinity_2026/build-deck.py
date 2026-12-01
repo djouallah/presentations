@@ -382,6 +382,68 @@ def team_slide():
     return s
 
 
+def three_jobs_slide():
+    s = titled("Python in a notebook has three jobs",
+               "Click 1: ingestion, getting data in; the one place where you write code. "
+               "Click 2: orchestration; the notebook runs dbt, and the SQL runs in Spark or the Warehouse. "
+               "Click 3: the engine itself; the notebook runs dbt and the SQL runs right there, in DuckDB or Polars. "
+               "Transformations are never Python: they are SQL, run by dbt.")
+    jobs = [("1", "Ingestion", "Get data in: download, unzip, call an API.", "The one place you write code.", "#DB2777"),
+            ("2", "Orchestration", "Run dbt. The SQL runs in Spark or the Warehouse.", "The notebook just waits.", "#CA8A04"),
+            ("3", "The engine", "Run dbt. The SQL runs in the notebook itself.", "DuckDB or Polars.", "#0D9488")]
+    gap = 0.35
+    w = (RIGHT - LEFT - 2 * gap) / 3
+    for i, (n, name, what, note, c) in enumerate(jobs):
+        x, k = LEFT + i * (w + gap), i + 1
+        box(s, f"a{k}_card", x, 2.2, w, 3.9, fill="#FFFFFF", line=c, width=2.5, radius=0.22)
+        box(s, f"a{k}_num", x + 0.3, 2.5, 0.7, 0.7, fill=c, kind=MSO_SHAPE.OVAL)
+        text(s, f"a{k}_num_t", x + 0.3, 2.5, 0.7, 0.7, n, 24, "#FFFFFF", True, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+        text(s, f"a{k}_name", x + 0.3, 3.4, w - 0.6, 0.6, name, 28, "#1F2937", True)
+        text(s, f"a{k}_what", x + 0.3, 4.1, w - 0.6, 1.0, what, 17, "#374151")
+        text(s, f"a{k}_note", x + 0.3, 5.25, w - 0.6, 0.6, note, 16, c, True)
+    text(s, "a4_line", 0.6, 6.3, 12.2, 0.5, "Transformations are SQL. Always.", 26, "#15803D", True, PP_ALIGN.CENTER)
+    return s
+
+
+def spark_dwh_slide():
+    s = titled("Spark or the Warehouse: the notebook only orchestrates",
+               "Click 1: small capacity, what you saw in the demo: the pipeline starts a Python notebook, dbt runs the SQL "
+               "right there on Polars or DuckDB, and writes to the lakehouse. "
+               "Click 2: plenty of capacity: the same Python notebook runs dbt, but dbt sends the SQL to Spark (dbt-fabricspark) "
+               "or the Warehouse (dbt-fabric) and waits. The notebook does no work, it orchestrates. "
+               "Click 3: same spec, same tests, same deploy. Only the engine changes.")
+    W = (RIGHT - LEFT - 0.35) / 2
+    panels = [(LEFT, "Small capacity: the notebook is the engine", "#0D9488"),
+              (LEFT + W + 0.35, "Spark or the Warehouse: the notebook orchestrates", "#CA8A04")]
+    for k, (x, head, c) in enumerate(panels, 1):
+        box(s, f"a{k}_panel", x, 1.95, W, 4.35, fill="#F9FAFB", line="#D1D5DB", width=1.25, radius=0.25)
+        text(s, f"a{k}_head", x + 0.25, 2.02, W - 0.5, 0.4, head, 14, c, True)
+        cx, iw = x + 0.4, W - 0.8
+        chip(s, f"a{k}_pipe", cx, 2.5, iw, 0.55, "Pipeline", "#CA8A04", 14, sub="daily, with a timeout")
+        arrow(s, f"a{k}_r1", x + W / 2, 3.05, x + W / 2, 3.3, "#CA8A04", 3)
+        if k == 1:
+            chip(s, f"a{k}_nb", cx, 3.3, iw, 1.65, "Python notebook: dbt + Polars", "#0D9488", 15,
+                 fill="#F0FDFA", sub="the SQL runs here, in the notebook")
+            arrow(s, f"a{k}_r2", x + W / 2, 4.95, x + W / 2, 5.35, "#0D9488", 3)
+            box(s, f"a{k}_store", cx, 5.35, iw, 0.7, fill="#0B6FC9", radius=0.18)
+            text(s, f"a{k}_store_t", cx, 5.35, iw, 0.7, "Lakehouse", 15, "#FFFFFF", True, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+        else:
+            chip(s, f"a{k}_nb", cx, 3.3, iw, 0.7, "Python notebook: dbt", "#7C3AED", 15, sub="sends the SQL, waits")
+            hw = (iw - 0.2) / 2
+            arrow(s, f"a{k}_r2a", cx + hw / 2, 4.0, cx + hw / 2, 4.25, "#EA580C", 3)
+            arrow(s, f"a{k}_r2b", cx + hw + 0.2 + hw / 2, 4.0, cx + hw + 0.2 + hw / 2, 4.25, "#2563EB", 3)
+            chip(s, f"a{k}_spark", cx, 4.25, hw, 0.7, "Spark", "#EA580C", 15, sub="dbt-fabricspark")
+            chip(s, f"a{k}_dwh", cx + hw + 0.2, 4.25, hw, 0.7, "Warehouse", "#2563EB", 15, sub="dbt-fabric")
+            arrow(s, f"a{k}_r3a", cx + hw / 2, 4.95, cx + hw / 2, 5.35, "#EA580C", 3)
+            arrow(s, f"a{k}_r3b", cx + hw + 0.2 + hw / 2, 4.95, cx + hw + 0.2 + hw / 2, 5.35, "#2563EB", 3)
+            box(s, f"a{k}_store", cx, 5.35, iw, 0.7, fill="#0B6FC9", radius=0.18)
+            text(s, f"a{k}_store_t", cx, 5.35, iw, 0.7, "Lakehouse / Warehouse", 15, "#FFFFFF", True, PP_ALIGN.CENTER,
+                 anchor=MSO_ANCHOR.MIDDLE)
+    text(s, "a3_line", 0.6, 6.38, 12.2, 0.45, "Same spec, same tests, same deploy. Only the engine changes.", 22, "#15803D", True,
+         PP_ALIGN.CENTER)
+    return s
+
+
 # 1. title: the template's own first slide
 t = prs.slides[0]
 t.shapes.title.text = "Getting Started with Python Notebooks in Microsoft Fabric"
@@ -407,6 +469,7 @@ two("Same answer: 209 lines of Python, or 5 lines of SQL", C / "excerpts/x_overk
     "Left: what AI happily writes when nobody limits it, here 18 lines just to divide by 12. Right: the same result in SQL. "
     "Nobody will understand the left one in a couple of months.")
 statement([("With AI, the hard part is limiting yourself.", INK), ("Orchestrate SQL statements.", GREEN)])
+three_jobs_slide()
 one("Ingestion: the one place where writing code is fine", HERE / "ingestion_code.png",
     "The exception: getting data in. Here a Python function downloads ZIP files, retries what is transient, "
     "and extracts the CSVs. SQL can't do that; Python is great at it.")
@@ -436,6 +499,7 @@ full(HERE / "tests/break-a-rule.png",
 
 # 17. pick your engine
 engines_slide()
+spark_dwh_slide()
 
 # 18. when you're a team
 team_slide()
