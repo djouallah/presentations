@@ -53,6 +53,17 @@ Its own deck, shown last: "It is 2026. Stop writing code. Life is too short to w
 `../fabric_cost.png` (Azure cost analysis, Microsoft Fabric, 14-30 Nov 2026: AU$14.74 in total). The title of the opening animation no longer carries the
 "stop writing code" line; it belongs to that deck.
 
+## The close (script)
+> AI will write better code than anyone in this room.
+> Luckily, AI doesn't understand your business. It doesn't know how to get access to the data. It doesn't know your
+> organisation. And most importantly, it doesn't know what your users actually want. Good luck with that.
+> So we still have a job. Our job, as Power BI developers, has always been to understand.
+> You don't need to be a mechanic to drive a car. From code you need very little: install VS Code, play with Python,
+> very basic, just enough for authentication, and write a spec.
+> Don't trust AI, and you'll be fine.
+> Nothing personal: in finance, the person who approves an invoice is never the person who pays it.
+> Same with AI: the one that writes the code is not the one that signs it off.
+
 ## Arc (≈40 min)
 
 1-2. **The opening (about 10 min)**: animation, the catch, the live notebook demo. See "The opening" above.
