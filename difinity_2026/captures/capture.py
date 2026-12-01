@@ -111,6 +111,26 @@ def main():
             file_card("overkill_python", "energy_pipeline.py  (209 lines, first 60)", ROOT / "overkill/energy_pipeline.py", "python", (1, 60)),
         ], OUT / "workflow")
 
+        # 2b. slide-sized excerpts of the long files (real lines, picked by line number)
+        def pick(cid, title, path, lang, numbers):
+            src = pathlib.Path(path).read_text(encoding="utf-8").splitlines()
+            tmpf = pathlib.Path(f"C:/tmp/cap/{cid}.txt")
+            tmpf.write_text("\n".join(src[n - 1] for n in numbers), encoding="utf-8")
+            return file_card(cid, title, tmpf, lang)
+        r = lambda a, b: list(range(a, b + 1))
+        run_sch = [n for n, l in enumerate((W / "deploy.ps1").read_text(encoding="utf-8").splitlines(), 1) if "run-sch" in l and "Invoke-Fab" in l]
+        shoot(page, [
+            pick("x_spec_want", "spec.md", W / "spec.md", "markdown", r(1, 9)),
+            pick("x_spec_rules", "spec.md", W / "spec.md", "markdown", r(11, 17)),
+            pick("x_spec_tests", "spec.md", W / "spec.md", "markdown", r(26, 32)),
+            pick("x_spec_ship", "spec.md", W / "spec.md", "markdown", r(19, 24)),
+            pick("x_tests", "models/schema.yml  (the tests)", W / "models/schema.yml", "yaml", r(15, 32)),
+            pick("x_fab", "deploy.ps1  (the Fabric CLI lines)", W / "deploy.ps1", "powershell",
+                 [18, 23, 33, 38] + run_sch + [run_sch[0] + 1]),
+            pick("x_pipeline", "run_stores pipeline", W / "fabric/run_stores.DataPipeline/pipeline-content.json", "json", r(5, 11)),
+            pick("x_overkill_py", "energy_pipeline.py  (lines 141 to 158 of 209: dividing by 12)", ROOT / "overkill/energy_pipeline.py", "python", r(141, 158)),
+        ], OUT / "excerpts")
+
         # 3. the team setup: analytics-as-code's OIDC lines, from the repo, and its public GitHub pages
         wf = (AAC / ".github/workflows/deploy_fabric.yml").read_text(encoding="utf-8").splitlines()
         p0 = next(i for i, l in enumerate(wf) if l.startswith("permissions:"))
