@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pick your engine</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; color: #1f2937; font-family: "Segoe UI", sans-serif; }
+  h1 { font-size: 60px; font-weight: 700; margin: 70px 110px 0; }
+  .sub { font-size: 30px; color: #6b7280; margin: 14px 110px 0; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; margin: 60px 110px 0; }
+  .card { border: 2px solid #e5e7eb; border-radius: 20px; padding: 36px 32px; height: 560px; display: flex; flex-direction: column; }
+  .when { font-size: 22px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #6b7280; min-height: 66px; }
+  .name { font-size: 46px; font-weight: 700; margin-top: 18px; line-height: 1.15; }
+  .verdict { margin-top: 22px; font-size: 34px; font-weight: 700; }
+  .why { margin-top: auto; font-size: 26px; line-height: 1.4; color: #374151; }
+  .safe .verdict { color: #1d4ed8; } .safe { border-color: #bfdbfe; background: #f8fbff; }
+  .today .verdict { color: #15803d; } .today { border-color: #86efac; background: #f6fef8; }
+  .soon .verdict { color: #b45309; }
+  .watch .verdict { color: #6d28d9; }
+</style>
+</head>
+<body>
+<h1>Pick your engine</h1>
+<div class="sub">Same SQL, same tests. Only the engine changes.</div>
+<div class="grid">
+  <div class="card safe">
+    <div class="when">Plenty of capacity</div>
+    <div class="name">Fabric Spark or the Warehouse</div>
+    <div class="verdict">The safe choice</div>
+    <div class="why">It's supported. If it breaks, you open a ticket.</div>
+  </div>
+  <div class="card today">
+    <div class="when">Small capacity</div>
+    <div class="name">DuckDB</div>
+    <div class="verdict">Today</div>
+    <div class="why">Runs in a Python notebook. Cheap, and it just works.</div>
+  </div>
+  <div class="card soon">
+    <div class="when">Fast already</div>
+    <div class="name">Polars</div>
+    <div class="verdict">Give it a couple of months</div>
+    <div class="why">Runs the demo today; the Fabric integration is still maturing.</div>
+  </div>
+  <div class="card watch">
+    <div class="when">Have PySpark code?</div>
+    <div class="name">Sail</div>
+    <div class="verdict">Pay attention</div>
+    <div class="why">Runs PySpark on one machine, no cluster. Moving fast.</div>
+  </div>
+</div>
+</body>
+</html>
