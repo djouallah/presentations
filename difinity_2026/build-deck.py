@@ -701,7 +701,14 @@ close_slide()
 money_slide()
 
 # 22. thanks
-statement([("Thank you", INK), ("Questions?", GREY)])
+s = prs.slides.add_slide(LAYOUT["Blank"])
+text(s, "thanks", 0.9, 2.3, 7.0, 1.2, "Thank you", 54, "#1F2937", True, anchor=MSO_ANCHOR.MIDDLE)
+text(s, "questions", 0.9, 3.5, 7.0, 1.0, "Questions?", 40, "#6B7280", True, anchor=MSO_ANCHOR.MIDDLE)
+qr = s.shapes.add_picture(str(HERE / "shots/qr-analytics-as-code.png"), Inches(8.85), Inches(1.75), Inches(3.4), Inches(3.4))
+qr.name = "qr"
+text(s, "qr_t", 7.9, 5.25, 5.3, 0.7, [[("The whole setup, in one repo", "#1F2937", True)],
+                                     [("github.com/djouallah/analytics-as-code", "#1D4ED8", False)]], 14, align=PP_ALIGN.CENTER)
+s.notes_slide.notes_text_frame.text = "Scan it: the whole setup, dbt, tests, the Fabric CLI deploy and GitHub Actions with OIDC, in one repo."
 
 prs.save(OUT)
 print("wrote", OUT, len(prs.slides), "slides")
