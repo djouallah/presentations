@@ -693,6 +693,12 @@ spark_dwh_slide()
 
 # 18. when you're a team
 team_slide()
+two("OIDC: no secret stored anywhere", HERE / "oicd_app.png", HERE / "oicd_github.png",
+    "Top: the Entra app behind the deploy. Zero client secrets, zero certificates: three federated credentials, "
+    "each one trusts one GitHub repo on main, analytics-as-code among them. "
+    "Bottom: all the repo keeps is the client id and the tenant id, as plain variables, not secrets. "
+    "GitHub Actions asks GitHub for a short-lived token, Entra checks it came from that repo and branch. "
+    "Nothing to leak, nothing to rotate.")
 
 # 19-20. the close
 close_slide()
