@@ -187,7 +187,7 @@ def lakehouse_slide():
                "Click 1: OneLake, one copy of your data, as open files. Click 2: compute is what runs on top of it; "
                "DuckDB, Polars and Sail are single node, a pip install in a Python notebook. The SQL endpoint and Power BI only read. "
                "Click 3: every engine works on the same files. Click 4: your laptop runs the same small engines; all it needs is a token. "
-               "Click 5: storage is not the engine.")
+               "Click 5: OneLake stores the data, and you pick the engine.")
     # 1. Fabric and OneLake
     box(s, "a1_fabric", 0.6, 1.95, 9.75, 4.3, line="#4F8CFF", width=1.75, dash=True, radius=0.3)
     text(s, "a1_fabric_t", 0.8, 2.0, 3, 0.35, "Microsoft Fabric", 13, "#4F8CFF", True)
@@ -234,9 +234,9 @@ def lakehouse_slide():
 
 def workflow_slide():
     s = titled("Here is my workflow",
-               "Click 1: you, VS Code and a spec in plain English: what I have, what I want, the business rules, and how it's built: the architecture is my call, not the agent's. "
+               "Click 1: you, VS Code and a spec in plain English: what I have, what I want, the business rules, and how it's built: I choose the tools, not the agent. "
                "Click 2: the AI agent, Copilot, Claude, whatever, writes the tests first, then the SQL. "
-               "Click 3: dbt runs it on my laptop; I read the tests, not the SQL. "
+               "Click 3: dbt runs it on my laptop; I check the tests. "
                "Click 4: git, then the Fabric CLI ships it: lakehouse, notebook, pipeline. "
                "Click 5: every morning the pipeline runs dbt; the table is built only if the tests pass, then Power BI reads it.")
     MONO = "Consolas"
@@ -318,11 +318,11 @@ def engines_slide():
     cards = [("PLENTY OF CAPACITY", "Fabric Spark or the Warehouse", "The safe choice", "#1D4ED8", "#F8FBFF", "#BFDBFE",
               "It's supported. If it breaks, you open a ticket."),
              ("SMALL CAPACITY", "DuckDB", "Today", "#15803D", "#F6FEF8", "#86EFAC",
-              "Runs in a Python notebook. Cheap, and it just works."),
+              "Runs in a Python notebook. It costs little."),
              ("FAST ALREADY", "Polars", "Give it a couple of months", "#B45309", "#FFFFFF", "#E5E7EB",
               "Runs the demo today; the Fabric integration is still maturing."),
              ("HAVE PYSPARK CODE?", "Sail", "Pay attention", "#6D28D9", "#FFFFFF", "#E5E7EB",
-              "Runs PySpark on one machine, no cluster. Moving fast.")]
+              "Runs PySpark on one machine, no cluster. It is improving quickly.")]
     gap = 0.25
     w = (RIGHT - LEFT - 3 * gap) / 4
     for i, (when, name, verdict, c, fill, line, why) in enumerate(cards):
@@ -359,7 +359,7 @@ def team_slide():
         text(s, f"a2_ok{i}", 6.75, cy - 0.3, 1.7, 0.6, [[("✓ tests  ", "#15803D", True), ("✓ review", "#15803D", True)]], 11,
              align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
     box(s, "a2_ci", 4.15, 4.85, 4.35, 0.55, fill="#F0FDF4", line="#16A34A", width=1.5, radius=0.12)
-    text(s, "a2_ci_t", 4.15, 4.85, 4.35, 0.55, "every PR: dbt build + tests on a runner, a second pair of eyes", 10.5, "#166534",
+    text(s, "a2_ci_t", 4.15, 4.85, 4.35, 0.55, "Every PR runs the tests, and another person reviews it", 10.5, "#166534",
          True, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     # 3. merge to main, GitHub Actions deploys
     arrow(s, "a3_merge", 6.32, 5.4, 6.32, 5.6, "#1F2937", 2.5)
@@ -378,7 +378,7 @@ def team_slide():
     arrow(s, "a3_r", 11.02, 4.95, 11.02, 5.4, "#CA8A04", 3)
     chip(s, "a3_pbi", 9.5, 5.4, 3.05, 0.65, "Power BI", "#CA8A04", 14, dash=True, sub="reads the tested tables")
     # 4. the line
-    text(s, "a4_line", 0.6, 6.42, 12.2, 0.45, "Nobody deploys from a laptop. Tests and a review first.", 24, "#15803D", True,
+    text(s, "a4_line", 0.6, 6.42, 12.2, 0.45, "We deploy from GitHub, after tests and a review.", 24, "#15803D", True,
          PP_ALIGN.CENTER)
     return s
 
@@ -390,7 +390,7 @@ def three_jobs_slide():
                "Click 3: the engine itself; the notebook runs dbt and the SQL runs right there, in DuckDB or Polars. "
                "Transformations are never Python: they are SQL, run by dbt.")
     jobs = [("1", "Ingestion", "Get data in: download, unzip, call an API.", "The one place you write code.", "#DB2777"),
-            ("2", "Orchestration", "Run dbt. The SQL runs in Spark or the Warehouse.", "The notebook just waits.", "#CA8A04"),
+            ("2", "Orchestration", "Run dbt. The SQL runs in Spark or the Warehouse.", "The notebook only sends the SQL.", "#CA8A04"),
             ("3", "The engine", "Run dbt. The SQL runs in the notebook itself.", "DuckDB or Polars.", "#0D9488")]
     gap = 0.35
     w = (RIGHT - LEFT - 2 * gap) / 3
@@ -411,7 +411,7 @@ def spark_dwh_slide():
                "Click 1: small capacity, what you saw in the demo: the pipeline starts a Python notebook, dbt runs the SQL "
                "right there on Polars or DuckDB, and writes to the lakehouse. "
                "Click 2: plenty of capacity: the same Python notebook runs dbt, but dbt sends the SQL to Spark (dbt-fabricspark) "
-               "or the Warehouse (dbt-fabric) and waits. The notebook does no work, it orchestrates. "
+               "or the Warehouse (dbt-fabric) and waits. The notebook only starts the work and waits. "
                "Click 3: same spec, same tests, same deploy. Only the engine changes.")
     W = (RIGHT - LEFT - 0.35) / 2
     panels = [(LEFT, "Small capacity: the notebook is the engine", "#0D9488"),
@@ -446,7 +446,7 @@ def spark_dwh_slide():
 
 
 def dag_slide():
-    s = titled("dbt works out the order: the DAG",
+    s = titled("dbt runs the models in the right order (DAG)",
                "The real project. Click 1: the source, the raw CSV the tills drop in the lakehouse Files. "
                "Click 2: stg_sales applies the business rules; it is ephemeral, inlined into the next step. "
                "Click 3: sales_by_city, the table Power BI reads. Each model names what it reads with ref(); from that, dbt builds the graph and the run order. "
@@ -472,7 +472,7 @@ def dag_slide():
 
 
 def break_rule_slide():
-    s = titled("Break one business rule, see what catches it",
+    s = titled("What happens if we remove a business rule?",
                "Click 1: the rule. Click and collect: the till logs a Sale, the warehouse logs the same coffee again as a Fulfilment. "
                "Click 2: same coffee, same money, count only the Sale. Click 3: remove that rule from the SQL and run dbt build. "
                "The obvious test, unique id, passes: different ids, no duplicate. Click 4: only the business-rule test fails, "
@@ -497,7 +497,7 @@ def break_rule_slide():
     # 2. the rule, in one sentence
     box(s, "a2_rule", LEFT, 5.2, 5.6, 0.75, fill="#F0FDF4", radius=0.06)
     box(s, "a2_bar", LEFT, 5.2, 0.09, 0.75, fill="#16A34A", kind=MSO_SHAPE.RECTANGLE)
-    text(s, "a2_rule_t", LEFT + 0.2, 5.2, 5.35, 0.75, "Same coffee, same money: count only the Sale rows.", 16, "#1F2937", True,
+    text(s, "a2_rule_t", LEFT + 0.2, 5.2, 5.35, 0.75, "It is the same order, so count only the Sale rows.", 16, "#1F2937", True,
          anchor=MSO_ANCHOR.MIDDLE)
     # 3. remove the rule, run dbt build: the obvious tests pass
     X = 6.65
@@ -529,7 +529,7 @@ def break_rule_slide():
 
 def money_slide():
     s = titled("Show me the money",
-               "Click 1: my actual Azure bill for Fabric, 14 to 30 November 2026: the capacity behind everything you saw today. "
+               "Click 1: my actual Azure bill for Fabric, 14 to 30 November 2026: the capacity used for all the demos. "
                "Click 2: fourteen dollars seventy-four. Australian.")
     iw = 8.0
     ih = iw * 882 / 2359
@@ -573,16 +573,16 @@ def files_slide():
     text(s, "a3_out", LEFT + 0.15, 5.78, RIGHT - LEFT - 0.3, 0.35,
          [[("→ ", D, False), ("SELECT count(*) FROM '.../Files/copy/*.parquet'", N, False), ("   2020 rows", "#15803D", True)]], 12,
          font="Consolas")
-    text(s, "a3_line", 0.6, 6.3, 12.2, 0.5, "No notebook, no pipeline: SQL on the lakehouse Files, from a laptop.", 20, "#15803D", True,
+    text(s, "a3_line", 0.6, 6.3, 12.2, 0.5, "You can query lakehouse files with SQL from your laptop.", 20, "#15803D", True,
          PP_ALIGN.CENTER)
     return s
 
 
 def blob_slide():
-    s = titled("Any file, as it is: read_blob",
+    s = titled("Copy any file with read_blob",
                "Not only CSV and Parquet: any file, byte for byte. Click 1: read_blob reads a local PNG, COPY with FORMAT blob writes it "
                "to the lakehouse Files unchanged. Click 2: read_blob with a glob lists what is there, with the size. "
-               "Tested: copied up and back down, byte-identical. The image is my Fabric bill; you'll see it at the end.")
+               "Tested: copied up and back down, byte-identical. The image is my Fabric bill; you saw it earlier.")
     K, S, F, D, N = "#1D4ED8", "#047857", "#7C3AED", "#6B7280", "#1F2937"
     path = "'abfss://workshop@onelake.dfs.fabric.microsoft.com/demo.Lakehouse/Files/images"
     blocks = [
@@ -601,7 +601,7 @@ def blob_slide():
         text(s, f"a{k}_code", LEFT + 0.15, y + 0.3, RIGHT - LEFT - 0.3, 0.75, code, 11.5, font="Consolas", anchor=MSO_ANCHOR.MIDDLE)
     text(s, "a2_out", LEFT + 0.15, 4.85, RIGHT - LEFT - 0.3, 0.35,
          [[("→ ", D, False), (".../Files/images/fabric_cost.png", N, False), ("   121,147 bytes", "#15803D", True)]], 12, font="Consolas")
-    text(s, "a3_line", 0.6, 5.9, 12.2, 0.5, "Any file, byte for byte: up to the lakehouse and back down.", 22, "#15803D", True,
+    text(s, "a3_line", 0.6, 5.9, 12.2, 0.5, "You can upload and download any file without changing it.", 22, "#15803D", True,
          PP_ALIGN.CENTER)
     return s
 
@@ -631,7 +631,7 @@ def rollback_slide():
     s = titled("A run failed. What about the other tables?",
                "Click 1: the Warehouse has multi-table transactions: BEGIN TRAN, COMMIT, ROLLBACK. But dbt commits model by model, "
                "so a failed run does not undo the models before it. The lakehouse has no multi-table transaction. "
-               "Click 2: so protect the report instead. Turn off 'Keep your Direct Lake data up to date' in the semantic model "
+               "Click 2: so the simple fix is to not refresh the report. Turn off 'Keep your Direct Lake data up to date' in the semantic model "
                "settings, or use Import, and let the pipeline refresh the model after dbt build. "
                "Click 3: everything green: refresh. Click 4: anything fails: no refresh, the report stays on the last good version. "
                "This holds back the report only: the SQL endpoint and other readers do see the new tables. "
@@ -660,11 +660,11 @@ def rollback_slide():
 
 def monday_slide():
     s = titled("What to do on Monday",
-               "Five things, one click each. Your job is to understand the data and the business rules; the rest you can hand over, and check.")
+               "Five things, one click each. You need to understand the data and the business rules. AI can do the rest, but check it.")
     items = [("Write a spec: the data, what you want, the rules", "and the architecture: dbt, which engine, how it deploys"),
              ("Write the tests before the SQL", "read them in plain English: they are your business rules"),
-             ("Transform in SQL; Python only to load", "or the agent writes 209 lines where 5 would do"),
-             ("The agent that writes the code doesn't sign it off", "tests and a second pair of eyes do"),
+             ("Transform in SQL; Python only to load", "otherwise the agent may write 209 lines instead of 5"),
+             ("Don't let the agent approve its own code", "use tests, and ask another person to review"),
              ("Refresh Power BI only when everything is green", "Direct Lake auto-update off, or Import")]
     for k, (head, sub) in enumerate(items, 1):
         y = 1.95 + (k - 1) * 0.97
@@ -676,8 +676,8 @@ def monday_slide():
 
 
 def architecture_slide():
-    return one("Step 3: the architecture. You decide, not the agent", C / "excerpts/x_spec_ship.png",
-               "The agent did not pick dbt, Polars or the Fabric CLI: I did, in the spec. Without this section it chooses for you.")
+    return one("Step 3: tell the agent which tools to use", C / "excerpts/x_spec_ship.png",
+               "I chose dbt, Polars and the Fabric CLI in the spec. If you leave this out, the agent chooses for you.")
 
 
 # 1. title: the template's own first slide
@@ -694,7 +694,7 @@ lakehouse_slide()
 # 3-5. a token is all you need, attach the catalog, query
 two("A token is all you need", C / "notebooks/attach_02.png", C / "notebooks/attach_07.png",
     "Left: in Fabric, upgrade DuckDB once. Right: the token. In Fabric it is already there; anywhere else it comes from az login. "
-    "The catch: from a laptop it's slow and you pay egress. Laptop for development only.")
+    "The problem: from a laptop it is slow and you pay egress. Use the laptop only for development.")
 one("Attach the catalog", HERE / "shots/duckdb_UI.png",
     "DuckDB's own UI, on my laptop. One ATTACH, and every schema and table of the lakehouse is there. "
     "Friendly names work: workspace/lakehouse.Lakehouse. The token comes from az login, through an environment variable.")
@@ -703,23 +703,23 @@ blob_slide()
 
 # 5-8. don't write code, except for ingestion
 two("Same answer: 209 lines of Python, or 5 lines of SQL", C / "excerpts/x_overkill_py.png", C / "workflow/overkill_sql.png",
-    "Left: what AI happily writes when nobody limits it, here 18 lines just to divide by 12. Right: the same result in SQL. "
+    "Left: what AI writes if you don't give it limits, here 18 lines just to divide by 12. Right: the same result in SQL. "
     "Nobody will understand the left one in a couple of months.")
 three_jobs_slide()
 toolbox_slide()
 one("Ingestion: the one place where writing code is fine", HERE / "ingestion_code.png",
     "The exception: getting data in. Here a Python function downloads ZIP files, retries what is transient, "
-    "and extracts the CSVs. SQL can't do that; Python is great at it.")
+    "and extracts the CSVs. This is hard in SQL and easy in Python.")
 
 # 10-16. the workflow: the story first, then the real files
 workflow_slide()
 one("Step 1: what I have and what I want", C / "excerpts/x_spec_want.png",
     "Start VS Code, a new folder, an agent (Copilot, Claude, whatever). Write a spec in plain English.")
 one("Step 2: the business rules", C / "excerpts/x_spec_rules.png",
-    "This is the part AI doesn't know: click and collect is logged twice, test transactions have no store.")
+    "AI cannot guess these rules: click and collect is logged twice, test transactions have no store.")
 architecture_slide()
 one("Step 4: the tests, before any SQL", C / "excerpts/x_tests.png",
-    "The rules, written down as tests. You read these, not the SQL. From the spec: every transaction once; no Fulfilment rows; "
+    "The rules, written down as tests. You check the tests. You don't need to read all the SQL. From the spec: every transaction once; no Fulfilment rows; "
     "every sale has a store and one of the six cities; amount never negative; one row per city, category and month; "
     "the totals add up.")
 two("Step 5: AI writes the SQL", C / "workflow/stg_sales.png", C / "workflow/sales_by_city.png",
@@ -729,7 +729,7 @@ one("Step 6: git and the Fabric CLI, from day one", C / "excerpts/x_fab.png",
     "Even alone: everything in git. One script deploys with the Fabric CLI: the lakehouse, the notebook, the pipeline, "
     "the files, a run and a daily schedule.")
 two("A notebook launches dbt, a pipeline adds a timeout", C / "notebooks/launcher_04.png", C / "excerpts/x_pipeline.png",
-    "No logic in the notebook. dbt builds on Polars, and the run fails if any test fails.")
+    "The notebook has no logic. dbt builds on Polars, and the run fails if any test fails.")
 
 # 16. break a rule
 break_rule_slide()
@@ -749,7 +749,7 @@ two("OIDC: no secret stored anywhere", HERE / "oicd_app.png", HERE / "oicd_githu
     "each one trusts one GitHub repo on main, analytics-as-code among them. "
     "Bottom: all the repo keeps is the client id and the tenant id, as plain variables, not secrets. "
     "GitHub Actions asks GitHub for a short-lived token, Entra checks it came from that repo and branch. "
-    "Nothing to leak, nothing to rotate.")
+    "There is no secret to lose or to renew.")
 
 # 19-20. the close
 monday_slide()
