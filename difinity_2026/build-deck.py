@@ -503,20 +503,23 @@ def break_rule_slide():
     X = 6.65
     text(s, "a3_lbl", X, 1.95, 6.1, 0.35, "REMOVE THAT RULE FROM THE SQL, RUN dbt build", 12, "#6B7280", True)
     box(s, "a3_term", X, 2.3, 6.08, 3.65, fill="#0F172A", radius=0.15)
-    G, R, Y, D, W = "#4ADE80", "#F87171", "#FBBF24", "#64748B", "#CBD5E1"
-    text(s, "a3_pass", X + 0.25, 2.45, 5.7, 1.9,
-         [[("PASS ", G, True), ("unique transaction_id ", W, False), ("(different ids)", D, False)],
-          [("PASS ", G, True), ("not_null transaction_id", W, False)],
-          [("PASS ", G, True), ("not_null store_id", W, False)],
-          [("PASS ", G, True), ("amount_never_negative", W, False)],
-          [("PASS ", G, True), ("city in the list", W, False)]], 13, font="Consolas", spacing=3)
-    # 4. the business-rule test fails, the table is not built
-    box(s, "a4_hl", X + 0.12, 4.42, 5.84, 0.42, fill="#3B1F2B", radius=0.06)
-    text(s, "a4_fail", X + 0.25, 4.42, 5.7, 0.42, [[("FAIL ", R, True), ("type must be Sale ", W, False), ("(Fulfilment rows)", D, False)]],
-         13, font="Consolas", anchor=MSO_ANCHOR.MIDDLE)
-    text(s, "a4_skip", X + 0.25, 4.9, 5.7, 0.9,
-         [[("SKIP ", Y, True), ("mart.sales_by_city ", W, False), ("(not built)", D, False)],
-          [("Done. PASS=5 ERROR=1 SKIP=6", D, False)]], 13, font="Consolas", spacing=3)
+    # the real failing run (from workflow/logs/dbt.log), line by line
+    run = (HERE / "captures/workflow/dbt_build_broken.txt").read_text(encoding="utf-8").splitlines()
+    colours = {"PASS": "#4ADE80", "FAIL": "#F87171", "SKIP": "#FBBF24"}
+
+    def line(name, row, s_):
+        word = next((w for w in colours if w in s_), None)
+        head, _, tail = s_.partition(word) if word else (s_, "", "")
+        runs = [(head, "#CBD5E1", False)] + ([(word, colours[word], True), (tail, "#CBD5E1", False)] if word else [])
+        text(s, name, X + 0.15, 2.4 + row * 0.245, 5.85, 0.245, [runs], 11, font="Consolas", anchor=MSO_ANCHOR.MIDDLE)
+
+    line("a3_pass_cmd", 0, "> dbt build")
+    for i in (0, 2, 3, 4, 5):
+        line(f"a3_pass{i}", i + 1, run[i])
+    box(s, "a4_hl", X + 0.1, 2.975, 5.88, 0.245, fill="#3B1F2B", radius=0.05)
+    line("a4_fail", 2, run[1])
+    for i in range(6, len(run)):
+        line(f"a4_skip{i}", i + 1, run[i])
     # 5. the line
     text(s, "a5_line", 0.6, 6.25, 12.2, 0.55,
          [[("The obvious test passed. The business rule caught it. ", "#1F2937", True),

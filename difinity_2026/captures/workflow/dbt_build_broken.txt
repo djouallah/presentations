@@ -1,0 +1,13 @@
+1 of 12 PASS accepted_values_stg_sales_city__Auckland__...
+2 of 12 FAIL 1 accepted_values_stg_sales_type__Sale
+3 of 12 PASS amount_never_negative
+4 of 12 PASS not_null_stg_sales_store_id
+5 of 12 PASS not_null_stg_sales_transaction_id
+6 of 12 PASS unique_stg_sales_transaction_id
+7 of 12 SKIP mart.sales_by_city
+8 of 12 SKIP test not_null_sales_by_city_category
+9 of 12 SKIP test not_null_sales_by_city_city
+10 of 12 SKIP test not_null_sales_by_city_month
+11 of 12 SKIP test one_row_per_city_category_month
+12 of 12 SKIP test totals_add_up
+Done. PASS=5 ERROR=1 SKIP=6 TOTAL=12
