@@ -450,7 +450,7 @@ def dag_slide():
                "The real project. Click 1: the source, the raw CSV the tills drop in the lakehouse Files. "
                "Click 2: stg_sales applies the business rules; it is ephemeral, inlined into the next step. "
                "Click 3: sales_by_city, the table Power BI reads. Each model names what it reads with ref(); from that, dbt builds the graph and the run order. "
-               "Click 4: the tests hang off each step and run as part of the build. "
+               "Click 4: the real run: staging tests first, then the table, then its tests, 12 of 12. "
                "Click 5: a failing test stops everything after it, so only a tested table reaches Power BI.")
     nodes = [(0.6, "sales.csv", "source · lakehouse Files", "#6B7280", "#F3F4F6"),
              (3.75, "stg_sales", "ephemeral · business rules", "#7C3AED", "#F5F3FF"),
@@ -462,22 +462,10 @@ def dag_slide():
         chip(s, f"a{step}_node{k}", x, y, w, h, name, c, 18, fill=fill, sub=sub, dash=(k == 4))
         if k > 1:
             arrow(s, f"a{step}_edge{k}", x - 0.5, y + h / 2, x - 0.02, y + h / 2, "#374151", 2.5)
-    tests = {2: ["unique, not null id", "type is Sale", "city in the list", "store not null", "amount never negative"],
-             3: ["one row per city and month", "totals add up", "no empty keys"]}
-    for col, names in tests.items():
-        x = nodes[col - 1][0]
-        last = 3.7 + (len(names) - 1) * 0.52 + 0.2
-        spine = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x + 0.25), Inches(y + h), Inches(x + 0.25), Inches(last))
-        spine.name = f"a4_spine{col}"
-        spine.line.color.rgb = rgb("#16A34A"); spine.line.width = Pt(1.5)
-        for i, t in enumerate(names):
-            ty = 3.7 + i * 0.52
-            tick = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x + 0.25), Inches(ty + 0.2), Inches(x + 0.45), Inches(ty + 0.2))
-            tick.name = f"a4_tick{col}{i}"
-            tick.line.color.rgb = rgb("#16A34A"); tick.line.width = Pt(1.5)
-            box(s, f"a4_t{col}{i}", x + 0.45, ty, w - 0.45, 0.4, fill="#F0FDF4", line="#16A34A", width=1.25, radius=0.1)
-            text(s, f"a4_t{col}{i}_t", x + 0.5, ty, w - 0.55, 0.4, [[("✓ ", "#15803D", True), (t, "#166534", False)]], 11,
-                 anchor=MSO_ANCHOR.MIDDLE)
+    # the real dbt build output (12/12, from workflow/logs/dbt.log)
+    box(s, "a4_term", LEFT, 3.45, RIGHT - LEFT, 2.85, fill="#0F172A", radius=0.15)
+    run = ["> dbt build"] + (HERE / "captures/workflow/dbt_build.txt").read_text(encoding="utf-8").splitlines()
+    text(s, "a4_run", 0.85, 3.5, 11.7, 2.75, run, 11, "#CBD5E1", font="Consolas")
     text(s, "a5_line", 0.6, 6.35, 12.2, 0.5, "Each model says what it reads, with ref(). dbt works out the order.", 22,
          "#15803D", True, PP_ALIGN.CENTER)
     return s

@@ -1,0 +1,13 @@
+1 of 12 PASS accepted_values_stg_sales_city__Auckland__... [PASS in 3.32s]
+2 of 12 PASS accepted_values_stg_sales_type__Sale [PASS in 1.74s]
+3 of 12 PASS amount_never_negative [PASS in 1.69s]
+4 of 12 PASS not_null_stg_sales_store_id [PASS in 1.63s]
+5 of 12 PASS not_null_stg_sales_transaction_id [PASS in 1.70s]
+6 of 12 PASS unique_stg_sales_transaction_id [PASS in 1.58s]
+7 of 12 OK created sql table model polars.sales_by_city [OK in 19.48s]
+8 of 12 PASS not_null_sales_by_city_category [PASS in 4.68s]
+9 of 12 PASS not_null_sales_by_city_city [PASS in 6.57s]
+10 of 12 PASS not_null_sales_by_city_month [PASS in 3.88s]
+11 of 12 PASS one_row_per_city_category_month [PASS in 5.38s]
+12 of 12 PASS totals_add_up [PASS in 5.09s]
+Done. PASS=12 WARN=0 ERROR=0 SKIP=0 TOTAL=12
