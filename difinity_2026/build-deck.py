@@ -614,7 +614,7 @@ def toolbox_slide():
     rows = [("Orchestration", "dbt-core", "runs the SQL in order, then the tests", "#CA8A04"),
             ("Engine: pick one", "dbt-duckdb · dbt-polars · dbt-fabricspark · dbt-fabric", "DuckDB · Polars · Spark · Warehouse", "#0D9488"),
             ("Ingestion", "plain Python · duckdb · pysail + pyspark-client", "download, unzip, call an API, load", "#DB2777"),
-            ("Sign in", "az login · notebookutils", "on your laptop · inside Fabric", "#7C3AED"),
+            ("Sign in", "Azure CLI (az login) · notebookutils", "on your laptop · inside Fabric", "#7C3AED"),
             ("Deployment", "ms-fabric-cli  (the fab command)", "notebook, pipeline, files, schedule", "#2563EB"),
             ("Team", "GitHub Actions + OIDC", "tests on every PR, deploy on merge", "#1F2937")]
     for k, (job, pkg, what, c) in enumerate(rows, 1):
