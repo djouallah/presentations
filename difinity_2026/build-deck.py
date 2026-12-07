@@ -390,7 +390,7 @@ def three_jobs_slide():
                "Click 3: the engine itself; the notebook runs dbt and the SQL runs right there, in DuckDB or Polars. "
                "Transformations are never Python: they are SQL, run by dbt.")
     jobs = [("1", "Ingestion", "Get data in: download, unzip, call an API.", "The one place you write code.", "#DB2777"),
-            ("2", "Orchestration", "Run dbt. The SQL runs in Spark or the Warehouse.", "The notebook only sends the SQL.", "#CA8A04"),
+            ("2", "Orchestration", "Run dbt. The SQL runs in Spark (dbt-fabricspark) or the Warehouse (dbt-fabric).", "The notebook only sends the SQL.", "#CA8A04"),
             ("3", "The engine", "Run dbt. The SQL runs in the notebook itself.", "DuckDB or Polars.", "#0D9488")]
     gap = 0.35
     w = (RIGHT - LEFT - 2 * gap) / 3
@@ -406,52 +406,13 @@ def three_jobs_slide():
     return s
 
 
-def spark_dwh_slide():
-    s = titled("Spark or the Warehouse: the notebook only orchestrates",
-               "Click 1: small capacity, what you saw in the demo: the pipeline starts a Python notebook, dbt runs the SQL "
-               "right there on Polars or DuckDB, and writes to the lakehouse. "
-               "Click 2: plenty of capacity: the same Python notebook runs dbt, but dbt sends the SQL to Spark (dbt-fabricspark) "
-               "or the Warehouse (dbt-fabric) and waits. The notebook only starts the work and waits. "
-               "Click 3: same spec, same tests, same deploy. Only the engine changes.")
-    W = (RIGHT - LEFT - 0.35) / 2
-    panels = [(LEFT, "Small capacity: the notebook is the engine", "#0D9488"),
-              (LEFT + W + 0.35, "Spark or the Warehouse: the notebook orchestrates", "#CA8A04")]
-    for k, (x, head, c) in enumerate(panels, 1):
-        box(s, f"a{k}_panel", x, 1.95, W, 4.35, fill="#F9FAFB", line="#D1D5DB", width=1.25, radius=0.25)
-        text(s, f"a{k}_head", x + 0.25, 2.02, W - 0.5, 0.4, head, 14, c, True)
-        cx, iw = x + 0.4, W - 0.8
-        chip(s, f"a{k}_pipe", cx, 2.5, iw, 0.55, "Pipeline", "#CA8A04", 14, sub="daily, with a timeout")
-        arrow(s, f"a{k}_r1", x + W / 2, 3.05, x + W / 2, 3.3, "#CA8A04", 3)
-        if k == 1:
-            chip(s, f"a{k}_nb", cx, 3.3, iw, 1.65, "Python notebook: dbt + Polars", "#0D9488", 15,
-                 fill="#F0FDFA", sub="the SQL runs here, in the notebook")
-            arrow(s, f"a{k}_r2", x + W / 2, 4.95, x + W / 2, 5.35, "#0D9488", 3)
-            box(s, f"a{k}_store", cx, 5.35, iw, 0.7, fill="#0B6FC9", radius=0.18)
-            text(s, f"a{k}_store_t", cx, 5.35, iw, 0.7, "Lakehouse", 15, "#FFFFFF", True, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-        else:
-            chip(s, f"a{k}_nb", cx, 3.3, iw, 0.7, "Python notebook: dbt", "#7C3AED", 15, sub="sends the SQL, waits")
-            hw = (iw - 0.2) / 2
-            arrow(s, f"a{k}_r2a", cx + hw / 2, 4.0, cx + hw / 2, 4.25, "#EA580C", 3)
-            arrow(s, f"a{k}_r2b", cx + hw + 0.2 + hw / 2, 4.0, cx + hw + 0.2 + hw / 2, 4.25, "#2563EB", 3)
-            chip(s, f"a{k}_spark", cx, 4.25, hw, 0.7, "Spark", "#EA580C", 15, sub="dbt-fabricspark")
-            chip(s, f"a{k}_dwh", cx + hw + 0.2, 4.25, hw, 0.7, "Warehouse", "#2563EB", 15, sub="dbt-fabric")
-            arrow(s, f"a{k}_r3a", cx + hw / 2, 4.95, cx + hw / 2, 5.35, "#EA580C", 3)
-            arrow(s, f"a{k}_r3b", cx + hw + 0.2 + hw / 2, 4.95, cx + hw + 0.2 + hw / 2, 5.35, "#2563EB", 3)
-            box(s, f"a{k}_store", cx, 5.35, iw, 0.7, fill="#0B6FC9", radius=0.18)
-            text(s, f"a{k}_store_t", cx, 5.35, iw, 0.7, "Lakehouse / Warehouse", 15, "#FFFFFF", True, PP_ALIGN.CENTER,
-                 anchor=MSO_ANCHOR.MIDDLE)
-    text(s, "a3_line", 0.6, 6.38, 12.2, 0.45, "Same spec, same tests, same deploy. Only the engine changes.", 22, "#15803D", True,
-         PP_ALIGN.CENTER)
-    return s
-
-
 def dag_slide():
     s = titled("dbt runs the models in the right order (DAG)",
                "The real project. Click 1: the source, the raw CSV the tills drop in the lakehouse Files. "
                "Click 2: stg_sales applies the business rules; it is ephemeral, inlined into the next step. "
                "Click 3: sales_by_city, the table Power BI reads. Each model names what it reads with ref(); from that, dbt builds the graph and the run order. "
                "Click 4: the real run: staging tests first, then the table, then its tests, 12 of 12. "
-               "Click 5: a failing test stops everything after it, so only a tested table reaches Power BI.")
+               "Click 5: Power BI reads the table.")
     nodes = [(0.6, "sales.csv", "source · lakehouse Files", "#6B7280", "#F3F4F6"),
              (3.75, "stg_sales", "ephemeral · business rules", "#7C3AED", "#F5F3FF"),
              (6.9, "sales_by_city", "table · mart", "#0B6FC9", "#EFF6FF"),
@@ -579,7 +540,7 @@ def files_slide():
 
 
 def blob_slide():
-    s = titled("Copy any file with read_blob",
+    s = titled("Copy a file from your laptop to the lakehouse Files",
                "Not only CSV and Parquet: any file, byte for byte. Click 1: read_blob reads a local PNG, COPY with FORMAT blob writes it "
                "to the lakehouse Files unchanged. Click 2: read_blob with a glob lists what is there, with the size. "
                "Tested: copied up and back down, byte-identical. The image is my Fabric bill; you saw it earlier.")
@@ -681,6 +642,7 @@ def architecture_slide():
 
 
 # 1. title: the template's own first slide
+
 t = prs.slides[0]
 t.shapes.title.text = "Getting Started with Python Notebooks in Microsoft Fabric"
 for p in t.shapes.title.text_frame.paragraphs:
@@ -688,10 +650,13 @@ for p in t.shapes.title.text_frame.paragraphs:
         r.font.size = Pt(48)
 t.placeholders[1].text = "Mimoune Djouallah"
 
-# 2. Fabric is a lakehouse: the animation
+# why care
 lakehouse_slide()
+money_slide()
 
-# 3-5. a token is all you need, attach the catalog, query
+
+# get started
+toolbox_slide()
 two("A token is all you need", C / "notebooks/attach_02.png", C / "notebooks/attach_07.png",
     "Left: in Fabric, upgrade DuckDB once. Right: the token. In Fabric it is already there; anywhere else it comes from az login. "
     "The problem: from a laptop it is slow and you pay egress. Use the laptop only for development.")
@@ -701,17 +666,18 @@ one("Attach the catalog", HERE / "shots/duckdb_UI.png",
 files_slide()
 blob_slide()
 
-# 5-8. don't write code, except for ingestion
-two("Same answer: 209 lines of Python, or 5 lines of SQL", C / "excerpts/x_overkill_py.png", C / "workflow/overkill_sql.png",
-    "Left: what AI writes if you don't give it limits, here 18 lines just to divide by 12. Right: the same result in SQL. "
-    "Nobody will understand the left one in a couple of months.")
+
+# where code goes
 three_jobs_slide()
-toolbox_slide()
 one("Ingestion: the one place where writing code is fine", HERE / "ingestion_code.png",
     "The exception: getting data in. Here a Python function downloads ZIP files, retries what is transient, "
     "and extracts the CSVs. This is hard in SQL and easy in Python.")
+two("Same answer: 209 lines of Python, or 5 lines of SQL", C / "excerpts/x_overkill_py.png", C / "workflow/overkill_sql.png",
+    "Left: what AI writes if you don't give it limits, here 18 lines just to divide by 12. Right: the same result in SQL. "
+    "Nobody will understand the left one in a couple of months.")
 
-# 10-16. the workflow: the story first, then the real files
+
+# build it
 workflow_slide()
 one("Step 1: what I have and what I want", C / "excerpts/x_spec_want.png",
     "Start VS Code, a new folder, an agent (Copilot, Claude, whatever). Write a spec in plain English.")
@@ -725,24 +691,19 @@ one("Step 4: the tests, before any SQL", C / "excerpts/x_tests.png",
 two("Step 5: AI writes the SQL", C / "workflow/stg_sales.png", C / "workflow/sales_by_city.png",
     "Two short SELECTs. dbt runs them in order, then the tests.")
 dag_slide()
+
+
+# trust it
+break_rule_slide()
+rollback_slide()
+
+
+# ship it
 one("Step 6: git and the Fabric CLI, from day one", C / "excerpts/x_fab.png",
     "Even alone: everything in git. One script deploys with the Fabric CLI: the lakehouse, the notebook, the pipeline, "
     "the files, a run and a daily schedule.")
 two("A notebook launches dbt, a pipeline adds a timeout", C / "notebooks/launcher_04.png", C / "excerpts/x_pipeline.png",
     "The notebook has no logic. dbt builds on Polars, and the run fails if any test fails.")
-
-# 16. break a rule
-break_rule_slide()
-rollback_slide()
-
-# 17. pick your engine
-engines_slide()
-one("Seven engines, one lakehouse, in production", HERE / "engines.png",
-    "From the lakehouse benchmark: the same pipeline, 185 GB of CSV, incremental tables, each engine with 16 GB of RAM, "
-    "all through the OneLake catalog. Every dot is an engine that builds that table, every day.")
-spark_dwh_slide()
-
-# 18. when you're a team
 team_slide()
 two("OIDC: no secret stored anywhere", HERE / "oicd_app.png", HERE / "oicd_github.png",
     "Top: the Entra app behind the deploy. Zero client secrets, zero certificates: three federated credentials, "
@@ -751,11 +712,16 @@ two("OIDC: no secret stored anywhere", HERE / "oicd_app.png", HERE / "oicd_githu
     "GitHub Actions asks GitHub for a short-lived token, Entra checks it came from that repo and branch. "
     "There is no secret to lose or to renew.")
 
-# 19-20. the close
-monday_slide()
 
-# 21. show me the money
-money_slide()
+# choose
+engines_slide()
+one("Seven engines, one lakehouse, in production", HERE / "engines.png",
+    "From the lakehouse benchmark: the same pipeline, 185 GB of CSV, incremental tables, each engine with 16 GB of RAM, "
+    "all through the OneLake catalog. Every dot is an engine that builds that table, every day.")
+
+
+# close
+monday_slide()
 
 # 22. thanks
 s = prs.slides.add_slide(LAYOUT["Blank"])
