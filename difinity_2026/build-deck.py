@@ -383,29 +383,6 @@ def team_slide():
     return s
 
 
-def three_jobs_slide():
-    s = titled("Python in a notebook has three jobs",
-               "Click 1: ingestion, getting data in; the one place where you write code. "
-               "Click 2: orchestration; the notebook runs dbt, and the SQL runs in Spark or the Warehouse. "
-               "Click 3: the engine itself; the notebook runs dbt and the SQL runs right there, in DuckDB or Polars. "
-               "Transformations are never Python: they are SQL, run by dbt.")
-    jobs = [("1", "Ingestion", "Get data in: download, unzip, call an API.", "The one place you write code.", "#DB2777"),
-            ("2", "Orchestration", "Run dbt. The SQL runs in Spark (dbt-fabricspark) or the Warehouse (dbt-fabric).", "The notebook only sends the SQL.", "#CA8A04"),
-            ("3", "The engine", "Run dbt. The SQL runs in the notebook itself.", "DuckDB or Polars.", "#0D9488")]
-    gap = 0.35
-    w = (RIGHT - LEFT - 2 * gap) / 3
-    for i, (n, name, what, note, c) in enumerate(jobs):
-        x, k = LEFT + i * (w + gap), i + 1
-        box(s, f"a{k}_card", x, 2.2, w, 3.9, fill="#FFFFFF", line=c, width=2.5, radius=0.22)
-        box(s, f"a{k}_num", x + 0.3, 2.5, 0.7, 0.7, fill=c, kind=MSO_SHAPE.OVAL)
-        text(s, f"a{k}_num_t", x + 0.3, 2.5, 0.7, 0.7, n, 24, "#FFFFFF", True, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-        text(s, f"a{k}_name", x + 0.3, 3.4, w - 0.6, 0.6, name, 28, "#1F2937", True)
-        text(s, f"a{k}_what", x + 0.3, 4.1, w - 0.6, 1.0, what, 17, "#374151")
-        text(s, f"a{k}_note", x + 0.3, 5.25, w - 0.6, 0.6, note, 16, c, True)
-    text(s, "a4_line", 0.6, 6.3, 12.2, 0.5, "Transformations are SQL. Always.", 26, "#15803D", True, PP_ALIGN.CENTER)
-    return s
-
-
 def dag_slide():
     s = titled("dbt runs the models in the right order (DAG)",
                "The real project. Click 1: the source, the raw CSV the tills drop in the lakehouse Files. "
@@ -504,23 +481,24 @@ def money_slide():
 
 
 def files_slide():
-    s = titled("Files: read with a glob, write with COPY",
-               "Click 1: once, on your laptop: a persistent secret. It stores no token, it says use az login, so you never do it again. "
+    s = titled("Files: read and write",
+               "Click 1: get a file into the Files section: read_blob reads a local file, COPY with FORMAT blob writes it there unchanged. "
                "Click 2: every CSV in the folder, with a glob: here 2,020 rows from Files/stores. "
                "Click 3: COPY writes it back to the lakehouse Files as Parquet, and reads it back. Plain SQL, from a laptop. "
                "Tested against the workshop demo lakehouse.")
     K, S, F, D, N = "#1D4ED8", "#047857", "#7C3AED", "#6B7280", "#1F2937"
     path = "'abfss://workshop@onelake.dfs.fabric.microsoft.com/demo.Lakehouse/Files"
     blocks = [
-        (1, "ONCE, ON YOUR LAPTOP", 1.95, 0.75,
-         [[("CREATE PERSISTENT SECRET IF NOT EXISTS ", K, True), ("onelake", N, False)],
-          [("    (", N, False), ("TYPE ", K, True), ("azure, ", N, False), ("PROVIDER ", K, True), ("credential_chain, ", N, False),
-           ("CHAIN ", K, True), ("'cli'", S, False), (", ", N, False), ("ACCOUNT_NAME ", K, True), ("'onelake'", S, False), (");", N, False)]]),
-        (2, "EVERY CSV IN THE FOLDER", 3.15, 0.75,
+        (1, "UPLOAD A FILE FROM YOUR LAPTOP, UNCHANGED", 1.61, 0.75,
+         [[("COPY ", K, True), ("(", N, False), ("SELECT ", K, True), ("content ", N, False), ("FROM ", K, True), ("read_blob", F, False),
+           ("(", N, False), ("'fabric_cost.png'", S, False), ("))", N, False)],
+          [("  TO ", K, True), (path + "/images/fabric_cost.png'", S, False), (" (", N, False), ("FORMAT ", K, True), ("blob", N, False),
+           (");", N, False)]]),
+        (2, "EVERY CSV IN THE FOLDER", 2.86, 0.75,
          [[("SELECT ", K, True), ("filename, ", N, False), ("count", F, False), ("(*) ", N, False), ("AS ", K, True), ("rows", N, False)],
           [("FROM ", K, True), ("read_csv", F, False), ("(", N, False), (path + "/stores/*.csv'", S, False),
            (", filename = true) ", N, False), ("GROUP BY ALL", K, True), (";", N, False)]]),
-        (3, "COPY BACK TO THE LAKEHOUSE, AS PARQUET", 4.75, 0.75,
+        (3, "COPY BACK TO THE LAKEHOUSE, AS PARQUET", 4.46, 0.75,
          [[("COPY ", K, True), ("(", N, False), ("FROM ", K, True), ("read_csv", F, False), ("(", N, False),
            (path + "/stores/*.csv'", S, False), ("))", N, False)],
           [("  TO ", K, True), (path + "/copy/sales.parquet'", S, False), (";", N, False)]]),
@@ -529,40 +507,12 @@ def files_slide():
         text(s, f"a{k}_lbl", LEFT, y - 0.02, 8, 0.3, lbl, 11, D, True)
         box(s, f"a{k}_box", LEFT, y + 0.3, RIGHT - LEFT, h, fill="#F6F8FA", line="#E5E7EB", width=1, radius=0.1)
         text(s, f"a{k}_code", LEFT + 0.15, y + 0.3, RIGHT - LEFT - 0.3, h, code, 11.5, font="Consolas", anchor=MSO_ANCHOR.MIDDLE)
-    text(s, "a2_out", LEFT + 0.15, 4.18, RIGHT - LEFT - 0.3, 0.35,
+    text(s, "a2_out", LEFT + 0.15, 3.91, RIGHT - LEFT - 0.3, 0.35,
          [[("→ ", D, False), (".../Files/stores/sales.csv", N, False), ("   2020 rows", "#15803D", True)]], 12, font="Consolas")
-    text(s, "a3_out", LEFT + 0.15, 5.78, RIGHT - LEFT - 0.3, 0.35,
+    text(s, "a3_out", LEFT + 0.15, 5.51, RIGHT - LEFT - 0.3, 0.35,
          [[("→ ", D, False), ("SELECT count(*) FROM '.../Files/copy/*.parquet'", N, False), ("   2020 rows", "#15803D", True)]], 12,
          font="Consolas")
-    text(s, "a3_line", 0.6, 6.3, 12.2, 0.5, "You can query lakehouse files with SQL from your laptop.", 20, "#15803D", True,
-         PP_ALIGN.CENTER)
-    return s
-
-
-def blob_slide():
-    s = titled("Copy a file from your laptop to the lakehouse Files",
-               "Not only CSV and Parquet: any file, byte for byte. Click 1: read_blob reads a local PNG, COPY with FORMAT blob writes it "
-               "to the lakehouse Files unchanged. Click 2: read_blob with a glob lists what is there, with the size. "
-               "Tested: copied up and back down, byte-identical. The image is my Fabric bill; you saw it earlier.")
-    K, S, F, D, N = "#1D4ED8", "#047857", "#7C3AED", "#6B7280", "#1F2937"
-    path = "'abfss://workshop@onelake.dfs.fabric.microsoft.com/demo.Lakehouse/Files/images"
-    blocks = [
-        (1, "A LOCAL IMAGE, UP TO THE LAKEHOUSE, UNCHANGED", 2.0,
-         [[("COPY ", K, True), ("(", N, False), ("SELECT ", K, True), ("content ", N, False), ("FROM ", K, True), ("read_blob", F, False),
-           ("(", N, False), ("'fabric_cost.png'", S, False), ("))", N, False)],
-          [("  TO ", K, True), (path + "/fabric_cost.png'", S, False), (" (", N, False), ("FORMAT ", K, True), ("blob", N, False),
-           (");", N, False)]]),
-        (2, "WHAT IS THERE", 3.75,
-         [[("SELECT ", K, True), ("filename, size ", N, False), ("FROM ", K, True), ("read_blob", F, False), ("(", N, False),
-           (path + "/*.png'", S, False), (");", N, False)]]),
-    ]
-    for k, lbl, y, code in blocks:
-        text(s, f"a{k}_lbl", LEFT, y - 0.02, 8, 0.3, lbl, 11, D, True)
-        box(s, f"a{k}_box", LEFT, y + 0.3, RIGHT - LEFT, 0.75, fill="#F6F8FA", line="#E5E7EB", width=1, radius=0.1)
-        text(s, f"a{k}_code", LEFT + 0.15, y + 0.3, RIGHT - LEFT - 0.3, 0.75, code, 11.5, font="Consolas", anchor=MSO_ANCHOR.MIDDLE)
-    text(s, "a2_out", LEFT + 0.15, 4.85, RIGHT - LEFT - 0.3, 0.35,
-         [[("→ ", D, False), (".../Files/images/fabric_cost.png", N, False), ("   121,147 bytes", "#15803D", True)]], 12, font="Consolas")
-    text(s, "a3_line", 0.6, 5.9, 12.2, 0.5, "You can upload and download any file without changing it.", 22, "#15803D", True,
+    text(s, "a3_line", 0.6, 6.15, 12.2, 0.5, "You can upload, query and write lakehouse files with SQL from your laptop.", 20, "#15803D", True,
          PP_ALIGN.CENTER)
     return s
 
@@ -664,11 +614,9 @@ one("Attach the catalog", HERE / "shots/duckdb_UI.png",
     "DuckDB's own UI, on my laptop. One ATTACH, and every schema and table of the lakehouse is there. "
     "Friendly names work: workspace/lakehouse.Lakehouse. The token comes from az login, through an environment variable.")
 files_slide()
-blob_slide()
 
 
 # where code goes
-three_jobs_slide()
 one("Ingestion: the one place where writing code is fine", HERE / "ingestion_code.png",
     "The exception: getting data in. Here a Python function downloads ZIP files, retries what is transient, "
     "and extracts the CSVs. This is hard in SQL and easy in Python.")
