@@ -384,7 +384,7 @@ def team_slide():
 
 
 def dag_slide():
-    s = titled("8. Run it: dbt picks the order",
+    s = titled("6. Run it: dbt picks the order",
                "The real project. Click 1: the source, the raw CSV the tills drop in the lakehouse Files. "
                "Click 2: stg_sales applies the business rules; it is ephemeral, inlined into the next step. "
                "Click 3: sales_by_city, the table Power BI reads. Each model names what it reads with ref(); from that, dbt builds the graph and the run order. "
@@ -410,7 +410,7 @@ def dag_slide():
 
 
 def break_rule_slide():
-    s = titled("8. Run it: what if a rule is missing?",
+    s = titled("6. Run it: what if a rule is missing?",
                "Click 1: the rule. Click and collect: the till logs a Sale, the warehouse logs the same coffee again as a Fulfilment. "
                "Click 2: same coffee, same money, count only the Sale. Click 3: remove that rule from the SQL and run dbt build. "
                "The obvious test, unique id, passes: different ids, no duplicate. Click 4: only the business-rule test fails, "
@@ -481,7 +481,7 @@ def money_slide():
 
 
 def files_slide():
-    s = titled("4. Load a file, and read it",
+    s = titled("Load a file, and read it",
                "Click 1: get a file into the Files section: read_blob reads a local file, COPY with FORMAT blob writes it there unchanged. "
                "Click 2: every CSV in the folder, with a glob: here 2,020 rows from Files/stores. "
                "Click 3: COPY writes it back to the lakehouse Files as Parquet, and reads it back. Plain SQL, from a laptop. "
@@ -539,7 +539,7 @@ def toolbox_slide():
 
 
 def rollback_slide():
-    s = titled("10. Refresh Power BI only if all passed",
+    s = titled("7. Refresh Power BI only if all passed",
                "Click 1: the Warehouse has multi-table transactions: BEGIN TRAN, COMMIT, ROLLBACK. But dbt commits model by model, "
                "so a failed run does not undo the models before it. The lakehouse has no multi-table transaction. "
                "Click 2: so the simple fix is to not refresh the report. Turn off 'Keep your Direct Lake data up to date' in the semantic model "
@@ -587,22 +587,40 @@ def monday_slide():
 
 
 def architecture_slide():
-    return one("5. The spec: which tools to use", C / "excerpts/x_spec_ship.png",
+    return one("3. The spec: which tools to use", C / "excerpts/x_spec_ship.png",
                "I chose dbt, Polars and the Fabric CLI in the spec. If you leave this out, the agent chooses for you.")
 
 
 def goal_slide():
-    s = titled("What you will be able to do",
-               "This is a tutorial: one file, from your laptop to a tested table in Power BI, running every day. Ten steps.")
+    s = titled("Now let's build something on it",
+               "The rest is a tutorial: one file, from your laptop to a tested table in Power BI, running every day. Seven steps.")
     text(s, "goal", LEFT, 1.95, RIGHT - LEFT, 0.8, "Go from a CSV on your laptop to a tested table in Power BI, refreshed every day.",
          22, "#15803D", True)
-    steps = ["Install the tools", "Sign in", "See your tables", "Load a file", "Write the spec",
-             "Write the tests", "Generate the SQL", "Run it", "Deploy it", "Refresh Power BI"]
+    steps = ["Install the tools", "Load the data", "Write the spec", "Write the tests",
+             "Generate the SQL", "Run it", "Deploy and refresh"]
     for i, step in enumerate(steps):
-        x, y = LEFT + (i // 5) * 6.1, 3.0 + (i % 5) * 0.7
+        x, y = LEFT + (i // 4) * 6.1, 3.1 + (i % 4) * 0.8
         box(s, f"num{i}", x, y, 0.52, 0.52, fill="#15803D", kind=MSO_SHAPE.OVAL)
         text(s, f"num{i}_t", x - 0.05, y, 0.62, 0.52, str(i + 1), 16, "#FFFFFF", True, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
         text(s, f"step{i}", x + 0.75, y, 5.0, 0.52, step, 22, anchor=MSO_ANCHOR.MIDDLE)
+    return s
+
+
+def why_slide():
+    s = titled("Not the only way: why I prefer SQL and dbt",
+               "There are other good ways to do this. This is my personal preference, and these are the reasons. "
+               "Click 1: freedom to switch engine. Dialects differ a little, but moving SQL is much easier than moving code. "
+               "Click 2: SQL is a small language and AI knows it very well, so there is less to get wrong and less to check. "
+               "Click 3: you say what you want, and the engine decides how to do it. When the engine gets faster, you do too.")
+    items = [("You can switch engine", "DuckDB, Polars, Spark or the Warehouse: the project moves with you", "#0D9488"),
+             ("SQL is small, and AI knows it well", "less to get wrong, and easier for you to check", "#7C3AED"),
+             ("The engine does the optimisation", "you write what you want, not how to do it", "#CA8A04")]
+    for k, (head, sub_, c) in enumerate(items, 1):
+        y = 2.15 + (k - 1) * 1.45
+        box(s, f"a{k}_card", LEFT, y, RIGHT - LEFT, 1.2, fill="#F9FAFB", line="#E5E7EB", width=1, radius=0.15)
+        box(s, f"a{k}_bar", LEFT, y, 0.14, 1.2, fill=c, kind=MSO_SHAPE.RECTANGLE)
+        text(s, f"a{k}_head", LEFT + 0.4, y + 0.17, 11.4, 0.5, head, 26, "#1F2937", True)
+        text(s, f"a{k}_sub", LEFT + 0.4, y + 0.7, 11.4, 0.4, sub_, 17, "#6B7280")
     return s
 
 
@@ -620,48 +638,51 @@ for p in t.shapes.title.text_frame.paragraphs:
         r.font.size = Pt(48)
 t.placeholders[1].text = "Mimoune Djouallah"
 
-# why care
-goal_slide()
+# the core idea
 lakehouse_slide()
 
 
-# get started
-toolbox_slide()
-two("2. Sign in: get an Azure token", C / "notebooks/attach_02.png", C / "notebooks/attach_07.png",
+# the proof: any engine reaches the data
+two("Sign in: get an Azure token", C / "notebooks/attach_02.png", C / "notebooks/attach_07.png",
     "Left: in Fabric, upgrade DuckDB once. Right: the token. In Fabric it is already there; anywhere else it comes from az login. "
     "The problem: from a laptop it is slow and you pay egress. Use the laptop only for development.")
-one("3. See your tables", HERE / "shots/duckdb_UI.png",
+one("See your tables", HERE / "shots/duckdb_UI.png",
     "DuckDB's own UI, on my laptop. One ATTACH, and every schema and table of the lakehouse is there. "
     "Friendly names work: workspace/lakehouse.Lakehouse. The token comes from az login, through an environment variable.")
 files_slide()
 
+# the tutorial
+goal_slide()
+toolbox_slide()
+
 
 # where code goes
-one("4. Loading is the one place for Python", HERE / "ingestion_code.png",
+one("2. Load the data: the one place for Python", HERE / "ingestion_code.png",
     "The exception: getting data in. Here a Python function downloads ZIP files, retries what is transient, "
     "and extracts the CSVs. This is hard in SQL and easy in Python.")
 # build it
+why_slide()
 workflow_slide()
-one("5. The spec: what I have and what I want", C / "excerpts/x_spec_want.png",
+one("3. The spec: what I have and what I want", C / "excerpts/x_spec_want.png",
     "Start VS Code, a new folder, an agent (Copilot, Claude, whatever). Write a spec in plain English.")
-one("5. The spec: the business rules", C / "excerpts/x_spec_rules.png",
+one("3. The spec: the business rules", C / "excerpts/x_spec_rules.png",
     "AI cannot guess these rules: click and collect is logged twice, test transactions have no store.")
 architecture_slide()
-one("6. Write the tests before the SQL", C / "excerpts/x_tests.png",
+one("4. Write the tests before the SQL", C / "excerpts/x_tests.png",
     "The rules, written down as tests. You check the tests. You don't need to read all the SQL. From the spec: every transaction once; no Fulfilment rows; "
     "every sale has a store and one of the six cities; amount never negative; one row per city, category and month; "
     "the totals add up.")
-two("7. AI writes the SQL", C / "workflow/stg_sales.png", C / "workflow/sales_by_city.png",
+two("5. AI writes the SQL", C / "workflow/stg_sales.png", C / "workflow/sales_by_city.png",
     "Two short SELECTs. dbt runs them in order, then the tests.")
 dag_slide()
 
 
 # run it, deploy it, refresh
 break_rule_slide()
-one("9. Deploy: git and the Fabric CLI", C / "excerpts/x_fab.png",
+one("7. Deploy: git and the Fabric CLI", C / "excerpts/x_fab.png",
     "Even alone: everything in git. One script deploys with the Fabric CLI: the lakehouse, the notebook, the pipeline, "
     "the files, a run and a daily schedule.")
-two("9. Deploy: a notebook and a pipeline", C / "notebooks/launcher_04.png", C / "excerpts/x_pipeline.png",
+two("7. Deploy: a notebook and a pipeline", C / "notebooks/launcher_04.png", C / "excerpts/x_pipeline.png",
     "The notebook has no logic. dbt builds on Polars, and the run fails if any test fails.")
 rollback_slide()
 
